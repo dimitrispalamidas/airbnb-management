@@ -4,6 +4,7 @@ import * as React from "react";
 import * as Dropdown from "@radix-ui/react-dropdown-menu";
 import { LogOut, ShieldCheck, User } from "lucide-react";
 import Link from "next/link";
+import { toast } from "sonner";
 import { signOut } from "@/app/actions/auth";
 
 export function UserMenu({
@@ -23,6 +24,24 @@ export function UserMenu({
     .slice(0, 2)
     .map((s) => s[0]?.toUpperCase())
     .join("");
+
+  const [signingOut, startSignOut] = React.useTransition();
+
+  const handleSignOut = React.useCallback(() => {
+    startSignOut(async () => {
+      try {
+        await signOut();
+      } catch (error) {
+        if (
+          error instanceof Error &&
+          error.message.includes("NEXT_REDIRECT")
+        ) {
+          return;
+        }
+        toast.error("Could not sign out. Try again.");
+      }
+    });
+  }, []);
 
   return (
     <Dropdown.Root>
@@ -83,17 +102,17 @@ export function UserMenu({
 
           <Dropdown.Separator className="my-1 h-px bg-[var(--color-admin-border)]" />
 
-          <form action={signOut}>
-            <Dropdown.Item asChild>
-              <button
-                type="submit"
-                className="flex w-full cursor-pointer items-center gap-2 rounded-md px-3 py-2 text-left text-[var(--color-danger)] outline-none transition-colors hover:bg-[var(--color-admin-muted)] focus:bg-[var(--color-admin-muted)]"
-              >
-                <LogOut className="h-4 w-4" />
-                Sign out
-              </button>
-            </Dropdown.Item>
-          </form>
+          <Dropdown.Item
+            disabled={signingOut}
+            onSelect={(event) => {
+              event.preventDefault();
+              handleSignOut();
+            }}
+            className="flex w-full cursor-pointer items-center gap-2 rounded-md px-3 py-2 text-left text-[var(--color-danger)] outline-none transition-colors hover:bg-[var(--color-admin-muted)] focus:bg-[var(--color-admin-muted)] data-[disabled]:cursor-wait data-[disabled]:opacity-60"
+          >
+            <LogOut className="h-4 w-4" />
+            {signingOut ? "Signing out…" : "Sign out"}
+          </Dropdown.Item>
         </Dropdown.Content>
       </Dropdown.Portal>
     </Dropdown.Root>

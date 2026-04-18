@@ -1,7 +1,16 @@
 import type { MetadataRoute } from "next";
-import { publicEnv } from "@/lib/env";
+import { headers } from "next/headers";
+import {
+  BOOKING_ORIGIN,
+  MARKETING_ORIGIN,
+  surfaceForHost,
+} from "@/lib/urls";
 
-export default function robots(): MetadataRoute.Robots {
+export default async function robots(): Promise<MetadataRoute.Robots> {
+  const reqHeaders = await headers();
+  const surface = surfaceForHost(reqHeaders.get("host"));
+  const origin = surface === "booking" ? BOOKING_ORIGIN : MARKETING_ORIGIN;
+
   return {
     rules: [
       {
@@ -10,7 +19,7 @@ export default function robots(): MetadataRoute.Robots {
         disallow: ["/admin", "/api", "/_next/"],
       },
     ],
-    sitemap: `${publicEnv.NEXT_PUBLIC_SITE_URL}/sitemap.xml`,
-    host: publicEnv.NEXT_PUBLIC_SITE_URL,
+    sitemap: `${origin}/sitemap.xml`,
+    host: origin,
   };
 }

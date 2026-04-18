@@ -1,4 +1,5 @@
 import type { Metadata, Viewport } from "next";
+import { headers } from "next/headers";
 import { Geist, Geist_Mono, Fraunces } from "next/font/google";
 import { NextIntlClientProvider, hasLocale } from "next-intl";
 import { getMessages, getTranslations, setRequestLocale } from "next-intl/server";
@@ -6,6 +7,11 @@ import { notFound } from "next/navigation";
 import { Toaster } from "sonner";
 import { routing } from "@/i18n/routing";
 import { publicEnv } from "@/lib/env";
+import {
+  BOOKING_ORIGIN,
+  MARKETING_ORIGIN,
+  surfaceForHost,
+} from "@/lib/urls";
 import { CookieConsentClient } from "@/components/public/cookie-consent-mount";
 import { ConsentAwareAnalytics } from "@/components/public/analytics";
 import "../globals.css";
@@ -39,30 +45,36 @@ export const viewport: Viewport = {
   maximumScale: 5,
 };
 
-export const metadata: Metadata = {
-  metadataBase: new URL(publicEnv.NEXT_PUBLIC_SITE_URL),
-  title: {
-    default: publicEnv.NEXT_PUBLIC_SITE_NAME,
-    template: `%s · ${publicEnv.NEXT_PUBLIC_SITE_NAME}`,
-  },
-  applicationName: publicEnv.NEXT_PUBLIC_SITE_NAME,
-  authors: [{ name: publicEnv.NEXT_PUBLIC_SITE_NAME }],
-  creator: publicEnv.NEXT_PUBLIC_SITE_NAME,
-  publisher: publicEnv.NEXT_PUBLIC_SITE_NAME,
-  formatDetection: { telephone: false, email: false, address: false },
-  robots: {
-    index: true,
-    follow: true,
-    googleBot: {
+export async function generateMetadata(): Promise<Metadata> {
+  const reqHeaders = await headers();
+  const surface = surfaceForHost(reqHeaders.get("host"));
+  const origin = surface === "booking" ? BOOKING_ORIGIN : MARKETING_ORIGIN;
+
+  return {
+    metadataBase: new URL(origin),
+    title: {
+      default: publicEnv.NEXT_PUBLIC_SITE_NAME,
+      template: `%s · ${publicEnv.NEXT_PUBLIC_SITE_NAME}`,
+    },
+    applicationName: publicEnv.NEXT_PUBLIC_SITE_NAME,
+    authors: [{ name: publicEnv.NEXT_PUBLIC_SITE_NAME }],
+    creator: publicEnv.NEXT_PUBLIC_SITE_NAME,
+    publisher: publicEnv.NEXT_PUBLIC_SITE_NAME,
+    formatDetection: { telephone: false, email: false, address: false },
+    robots: {
       index: true,
       follow: true,
-      "max-snippet": -1,
-      "max-image-preview": "large",
-      "max-video-preview": -1,
+      googleBot: {
+        index: true,
+        follow: true,
+        "max-snippet": -1,
+        "max-image-preview": "large",
+        "max-video-preview": -1,
+      },
     },
-  },
-  icons: { icon: "/favicon.ico" },
-};
+    icons: { icon: "/favicon.ico" },
+  };
+}
 
 export function generateStaticParams() {
   return routing.locales.map((locale) => ({ locale }));
@@ -88,7 +100,10 @@ export default async function LocaleRootLayout({
       suppressHydrationWarning
       className={`${geistSans.variable} ${geistMono.variable} ${fraunces.variable}`}
     >
-      <body className="min-h-screen bg-background text-foreground">
+      <body
+        className="min-h-screen bg-background text-foreground"
+        suppressHydrationWarning
+      >
         <a
           href="#main"
           className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[100] focus:rounded-md focus:bg-[var(--color-foreground)] focus:px-3 focus:py-2 focus:text-sm focus:text-white"

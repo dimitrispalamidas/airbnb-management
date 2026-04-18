@@ -1,11 +1,13 @@
 import Image from "next/image";
-import { getTranslations } from "next-intl/server";
+import { getLocale, getTranslations } from "next-intl/server";
 import { Link } from "@/i18n/navigation";
 import { Button } from "@/components/ui/button";
+import { bookingUrl } from "@/lib/urls";
 import { ArrowRight } from "lucide-react";
 
 export async function Hero() {
   const t = await getTranslations("home.hero");
+  const locale = await getLocale();
 
   return (
     <section className="relative isolate overflow-hidden">
@@ -40,7 +42,7 @@ export async function Hero() {
             variant="outline"
             className="border-white/40 text-white hover:bg-white/10"
           >
-            <Link href="/properties">{t("ctaSecondary")}</Link>
+            <a href={bookingUrl(locale, "/properties")}>{t("ctaSecondary")}</a>
           </Button>
         </div>
       </div>

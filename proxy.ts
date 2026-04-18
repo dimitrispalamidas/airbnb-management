@@ -2,8 +2,13 @@ import createIntlMiddleware from "next-intl/middleware";
 import { type NextRequest, NextResponse } from "next/server";
 import { routing } from "./i18n/routing";
 import { updateSession } from "./lib/supabase/middleware";
+import { surfaceForHost } from "./lib/urls";
 
 const intlMiddleware = createIntlMiddleware(routing);
+
+const LOCALE_PREFIX_RE = /^\/(?:el|en)(?=\/|$)/;
+const NAMESPACED_PATH_RE = /^\/(?:el|en)\/(?:marketing|booking)(?:\/|$)/;
+const SHARED_PATH_RE = /^\/(?:el|en)\/legal(?:\/|$)/;
 
 export default async function proxy(request: NextRequest) {
   const { pathname } = request.nextUrl;
@@ -35,7 +40,40 @@ export default async function proxy(request: NextRequest) {
     return NextResponse.next();
   }
 
-  return intlMiddleware(request);
+  // The internal namespace folders (/marketing, /booking) are implementation details;
+  // they must never be reachable as canonical URLs (would cause duplicate content).
+  if (NAMESPACED_PATH_RE.test(pathname)) {
+    return new NextResponse(null, { status: 404 });
+  }
+
+  // Run i18n middleware first so that:
+  //   '/'        -> redirect to '/el'
+  //   '/about'   -> redirect to '/el/about'
+  //   '/el/...'  -> passthrough (we'll mutate its rewrite header below)
+  const intlResponse = intlMiddleware(request);
+
+  const localeMatch = pathname.match(LOCALE_PREFIX_RE);
+  if (!localeMatch) {
+    return intlResponse;
+  }
+
+  // Legal pages are intentionally shared between marketing and booking surfaces
+  // (the layout switches header/footer based on host).
+  if (SHARED_PATH_RE.test(pathname)) {
+    return intlResponse;
+  }
+
+  const surface = surfaceForHost(request.headers.get("host"));
+  const localePrefix = localeMatch[0];
+  const rest = pathname.slice(localePrefix.length);
+  const rewrittenPath = `${localePrefix}/${surface}${rest}`;
+
+  const rewriteUrl = request.nextUrl.clone();
+  rewriteUrl.pathname = rewrittenPath;
+
+  // Override the rewrite target while preserving cookies/headers set by intlMiddleware.
+  intlResponse.headers.set("x-middleware-rewrite", rewriteUrl.toString());
+  return intlResponse;
 }
 
 export const config = {

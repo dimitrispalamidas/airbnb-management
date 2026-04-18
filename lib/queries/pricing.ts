@@ -118,6 +118,54 @@ export async function quoteStay(input: {
   };
 }
 
+export type UnavailableRange = {
+  start: string;
+  end: string;
+  source: "booking" | "block";
+};
+
+export async function getUnavailableRanges(input: {
+  property_id: string;
+  from: string;
+  to: string;
+}): Promise<UnavailableRange[]> {
+  const supabase = await createSupabaseServerClient();
+
+  const [bookingsRes, blocksRes] = await Promise.all([
+    supabase
+      .from("bookings")
+      .select("check_in, check_out")
+      .eq("property_id", input.property_id)
+      .neq("status", "cancelled")
+      .lt("check_in", input.to)
+      .gt("check_out", input.from),
+    supabase
+      .from("availability_blocks")
+      .select("start_date, end_date")
+      .eq("property_id", input.property_id)
+      .neq("source", "cleaning")
+      .lt("start_date", input.to)
+      .gt("end_date", input.from),
+  ]);
+
+  const ranges: UnavailableRange[] = [];
+  for (const b of bookingsRes.data ?? []) {
+    ranges.push({
+      start: b.check_in as string,
+      end: b.check_out as string,
+      source: "booking",
+    });
+  }
+  for (const b of blocksRes.data ?? []) {
+    ranges.push({
+      start: b.start_date as string,
+      end: b.end_date as string,
+      source: "block",
+    });
+  }
+  return ranges;
+}
+
 export async function isPropertyAvailable(input: {
   property_id: string;
   check_in: string;

@@ -4,7 +4,12 @@ import { headers } from "next/headers";
 import { z } from "zod";
 import { createSupabaseServiceRoleClient } from "@/lib/supabase/server";
 import { checkLimit, getClientIp, limiters } from "@/lib/rate-limit";
-import { quoteStay, isPropertyAvailable } from "@/lib/queries/pricing";
+import {
+  quoteStay,
+  isPropertyAvailable,
+  getUnavailableRanges,
+  type UnavailableRange,
+} from "@/lib/queries/pricing";
 import {
   createPaymentOrder,
   isVivaConfigured,
@@ -66,6 +71,22 @@ export async function quotePublicBooking(
     total_eur: quote.total_eur,
     available,
   };
+}
+
+const rangesSchema = z.object({
+  property_id: z.string().uuid(),
+  from: z.string().regex(dateRe),
+  to: z.string().regex(dateRe),
+});
+
+export async function fetchUnavailableRanges(input: {
+  property_id: string;
+  from: string;
+  to: string;
+}): Promise<UnavailableRange[]> {
+  const parsed = rangesSchema.safeParse(input);
+  if (!parsed.success) return [];
+  return getUnavailableRanges(parsed.data);
 }
 
 const checkoutSchema = z.object({

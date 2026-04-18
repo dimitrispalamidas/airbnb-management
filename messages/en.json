@@ -44,6 +44,235 @@
     "rights": "All rights reserved.",
     "memberOf": "Member of STAMA Greece"
   },
+  "marketing": {
+    "header": {
+      "valuation": "Free valuation"
+    },
+    "footer": {
+      "tagline": "End-to-end short-term rental management in Messinia and the wider Peloponnese.",
+      "services": "Services",
+      "company": "Company",
+      "areas": "Areas",
+      "areasList": {
+        "kalamata": "Kalamata",
+        "stoupa": "Stoupa",
+        "kardamyli": "Kardamyli",
+        "koroni": "Koroni",
+        "pylos": "Pylos",
+        "finikounta": "Finikounta"
+      },
+      "newsletter": {
+        "title": "Stay in the loop",
+        "subtitle": "Owner tips, market data and new partnerships — once a month, no spam.",
+        "placeholder": "Your email",
+        "submit": "Subscribe",
+        "consent": "By subscribing you accept our privacy policy."
+      }
+    },
+    "hero": {
+      "badge": "#1 in owner satisfaction in Messinia",
+      "title": "Hand us your property.",
+      "titleAccent": "Get back time and revenue.",
+      "subtitle": "We handle photography, pricing, bookings, cleanings, guest support and tax compliance. You just collect at the end of the month.",
+      "ctaPrimary": "Free revenue estimate",
+      "ctaSecondary": "How we work",
+      "trustChip": "Registered with AADE · myDATA compliant"
+    },
+    "calculator": {
+      "title": "How much can your property earn?",
+      "subtitle": "Live estimate in 10 seconds — indicative, based on Messinia 2025 market data.",
+      "regionLabel": "Area",
+      "sqmLabel": "Square meters (m²)",
+      "typeLabel": "Property type",
+      "qualityLabel": "Refurbishment level",
+      "estimatedAnnual": "Estimated annual revenue",
+      "estimatedOccupancy": "Occupancy",
+      "estimatedAdr": "Average ADR",
+      "disclaimer": "Indicative estimate. A precise quote requires an on-site visit.",
+      "cta": "Get a detailed quote",
+      "regions": {
+        "kalamata": "Kalamata",
+        "stoupa": "Stoupa",
+        "kardamyli": "Kardamyli",
+        "koroni": "Koroni",
+        "pylos": "Pylos",
+        "finikounta": "Finikounta",
+        "other": "Other Messinia area"
+      },
+      "types": {
+        "studio": "Studio / 1 BR",
+        "apartment": "Apartment 2-3 BR",
+        "maisonette": "Maisonette",
+        "villa": "Villa with pool"
+      },
+      "qualities": {
+        "basic": "Basic",
+        "premium": "Premium",
+        "luxury": "Luxury"
+      }
+    },
+    "trust": {
+      "channels": "We publish on every major channel",
+      "aade": "AADE Registry & myDATA compliant"
+    },
+    "stats": {
+      "kicker": "By the numbers",
+      "title": "Numbers that matter",
+      "items": {
+        "properties": { "value": "47", "label": "Properties under management" },
+        "occupancy": { "value": "78%", "label": "Average occupancy" },
+        "rating": { "value": "4.9★", "label": "Average guest rating" },
+        "uplift": { "value": "+34%", "label": "Average revenue uplift (vs. self-managed)" }
+      }
+    },
+    "services": {
+      "kicker": "What we handle",
+      "title": "Everything your property needs,",
+      "titleAccent": "in one place",
+      "subtitle": "From photography to AADE registration — one point of contact, one invoice, no surprises.",
+      "items": {
+        "channel": {
+          "title": "Channel management",
+          "desc": "Airbnb, Booking, Vrbo, Expedia. Synced calendars, zero double-bookings."
+        },
+        "pricing": {
+          "title": "Dynamic pricing",
+          "desc": "Daily price adjustments based on demand, seasonality and local events."
+        },
+        "photography": {
+          "title": "Editorial photography",
+          "desc": "Editorial-style shoots, drone, twilight. Photos that lift CTR."
+        },
+        "guests": {
+          "title": "Guest experience 24/7",
+          "desc": "Multilingual chat, check-in/out, welcome guide, all-day support."
+        },
+        "cleaning": {
+          "title": "Cleaning & linen",
+          "desc": "Professional crews, hotel-grade linen, consumables, quality checks."
+        },
+        "maintenance": {
+          "title": "Maintenance & repairs",
+          "desc": "Minor repairs, plumbing, electrical. Vetted technician network."
+        },
+        "compliance": {
+          "title": "AADE & myDATA",
+          "desc": "Short-term rental declarations, city tax, electronic invoicing."
+        },
+        "reporting": {
+          "title": "Owner dashboard",
+          "desc": "Live revenue, bookings, statistics. Transparency on every euro."
+        }
+      }
+    },
+    "process": {
+      "kicker": "How we work",
+      "title": "From first message to first payout in 14 days",
+      "steps": {
+        "evaluate": {
+          "number": "01",
+          "title": "Valuation & contract",
+          "desc": "Site visit, revenue estimate, partnership signed. All in 3-5 days."
+        },
+        "onboard": {
+          "number": "02",
+          "title": "Property onboarding",
+          "desc": "Photography, listings, AADE registration, channel sync."
+        },
+        "operate": {
+          "number": "03",
+          "title": "Operations & payouts",
+          "desc": "From here on you're a spectator. Monthly payout with detailed report."
+        }
+      }
+    },
+    "dashboard": {
+      "kicker": "Owner Portal",
+      "title": "See your revenue in real time, from anywhere",
+      "subtitle": "Free owner dashboard for every partner. Bookings, payouts, reviews, KPIs — without asking anyone.",
+      "bullets": {
+        "live": "Live bookings & occupancy",
+        "payouts": "Monthly payouts & reports",
+        "calendar": "Unified multi-channel calendar",
+        "block": "Block your own dates with one click"
+      },
+      "cta": "See dashboard demo"
+    },
+    "testimonials": {
+      "kicker": "What owners say",
+      "title": "Real owners, real numbers",
+      "items": {
+        "maria": {
+          "quote": "I self-managed the apartment for 2 years. Since they took over, my revenue is up 40% and I have zero stress. Monthly report, clean invoice, direct communication.",
+          "name": "Maria S.",
+          "role": "2BR apartment, Kalamata",
+          "uplift": "+40% revenue"
+        },
+        "kostas": {
+          "quote": "I have a villa in Stoupa and live in Athens. Self-managing wasn't an option. Setup in 10 days, I come out ahead even after their fee.",
+          "name": "Kostas P.",
+          "role": "4BR villa, Stoupa",
+          "uplift": "92% occupancy"
+        },
+        "elena": {
+          "quote": "I really value how seriously they take the tax side. I know everything is properly filed with the AADE registry and myDATA. I don't need an accountant for this.",
+          "name": "Elena V.",
+          "role": "Maisonette, Kardamyli",
+          "uplift": "AADE ✓"
+        }
+      }
+    },
+    "compliance": {
+      "kicker": "Greek compliance",
+      "title": "Forget AADE, myDATA, taxes and surprises",
+      "subtitle": "We are professional short-term rental providers under Law 4179/2013, 4446/2016 and 5073/2023. Every document, every declaration — handled by us.",
+      "items": {
+        "registry": "Every booking declared in the AADE registry",
+        "mydata": "Electronic invoices & myDATA integration",
+        "city": "Collection & remittance of city tax",
+        "vat": "Calculation of new 2024 fees (Law 5073/2023)",
+        "reports": "Monthly income/expense report with breakdown",
+        "contract": "Owner-protective contract template"
+      }
+    },
+    "faq": {
+      "kicker": "Frequently asked",
+      "title": "What owners ask before they start",
+      "items": [
+        {
+          "q": "What's your fee?",
+          "a": "18-22% of net guest payout (after OTA fees & VAT). No hidden charges. Cleanings are billed directly to guests."
+        },
+        {
+          "q": "Am I locked into a long contract?",
+          "a": "First engagement is 12 months. After that it auto-renews month-to-month with a 30-day notice from either side."
+        },
+        {
+          "q": "When do I get paid?",
+          "a": "On the 1st of each month for the previous month, with a detailed report of bookings, income, expenses and taxes."
+        },
+        {
+          "q": "Can I stay in the property whenever I want?",
+          "a": "Of course. From your owner dashboard you block your own dates with one click — they're auto-blocked across every channel."
+        },
+        {
+          "q": "What if something breaks during a stay?",
+          "a": "We handle it via our technician network. Minor repairs under €80 happen without bothering you. Above that we get your approval first."
+        },
+        {
+          "q": "Which channels do you use?",
+          "a": "Airbnb, Booking, Vrbo, Expedia, plus direct bookings from our own site (commission-free). All synchronized — zero double-bookings."
+        }
+      ]
+    },
+    "ctaBanner": {
+      "kicker": "Let's get started",
+      "title": "Request a free revenue estimate",
+      "subtitle": "We send you a detailed proposal within 24 hours. No commitment.",
+      "ctaPrimary": "Send property details",
+      "ctaSecondary": "Call us"
+    }
+  },
   "home": {
     "hero": {
       "kicker": "Airbnb & Booking management",
@@ -272,6 +501,15 @@
     "selectDates": "Select dates",
     "minNights": "Minimum stay",
     "unavailable": "Selected dates are unavailable.",
+    "available": "Available",
+    "continueToBooking": "Continue to booking",
+    "showCalendar": "Show calendar",
+    "hideCalendar": "Hide calendar",
+    "calendarLegendBooked": "Booked",
+    "calendarLegendAvailable": "Available",
+    "calendarLegendSelected": "Selected",
+    "tryOtherDates": "Try different dates",
+    "estimatedTotal": "Estimated total",
     "success": {
       "title": "Booking confirmed",
       "subtitle": "Thank you! Your reservation has been received and a confirmation email is on its way.",

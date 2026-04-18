@@ -2,19 +2,23 @@
 
 import * as React from "react";
 import * as Dialog from "@radix-ui/react-dialog";
-import { Menu, X } from "lucide-react";
+import { ArrowRight, ArrowUpRight, Menu, X } from "lucide-react";
 import { Link } from "@/i18n/navigation";
 import { LocaleSwitcher } from "./locale-switcher";
 import { Button } from "@/components/ui/button";
 
-type Link = { href: string; label: string };
+type NavLink = { href: string; label: string };
 
 export function MobileNav({
   links,
   ownersLabel,
+  propertiesLabel,
+  propertiesHref,
 }: {
-  links: readonly Link[];
+  links: readonly NavLink[];
   ownersLabel: string;
+  propertiesLabel?: string;
+  propertiesHref?: string;
 }) {
   const [open, setOpen] = React.useState(false);
 
@@ -33,7 +37,9 @@ export function MobileNav({
         <Dialog.Overlay className="fixed inset-0 z-[60] bg-black/40 backdrop-blur-sm data-[state=open]:animate-in data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=open]:fade-in-0" />
         <Dialog.Content className="fixed inset-y-0 right-0 z-[70] flex w-full max-w-sm flex-col bg-[var(--color-background)] p-6 shadow-2xl outline-none">
           <div className="flex items-center justify-between">
-            <Dialog.Title className="font-serif text-lg">Menu</Dialog.Title>
+            <Dialog.Title className="text-base font-semibold tracking-tight">
+              Menu
+            </Dialog.Title>
             <Dialog.Close asChild>
               <button
                 type="button"
@@ -45,28 +51,43 @@ export function MobileNav({
             </Dialog.Close>
           </div>
 
-          <nav className="mt-10 flex flex-col gap-5">
+          <nav className="mt-10 flex flex-col gap-2">
             {links.map((link) => (
               <Link
                 key={link.href}
                 href={link.href}
                 onClick={() => setOpen(false)}
-                className="font-serif text-3xl tracking-tight text-[var(--color-foreground)] hover:text-[var(--color-primary)]"
+                className="rounded-2xl px-4 py-3 text-2xl font-semibold tracking-tight text-[var(--color-foreground)] transition-colors hover:bg-[var(--color-muted)]"
               >
                 {link.label}
               </Link>
             ))}
+            {propertiesHref && propertiesLabel ? (
+              <a
+                href={propertiesHref}
+                onClick={() => setOpen(false)}
+                className="inline-flex items-center justify-between gap-2 rounded-2xl px-4 py-3 text-2xl font-semibold tracking-tight text-[var(--color-foreground)] transition-colors hover:bg-[var(--color-muted)]"
+              >
+                <span className="inline-flex items-center gap-2">
+                  {propertiesLabel}
+                  <ArrowUpRight className="h-5 w-5" />
+                </span>
+              </a>
+            ) : null}
           </nav>
 
-          <div className="mt-auto flex items-center justify-between gap-3 pt-8">
+          <div className="mt-auto flex flex-col gap-3 pt-8">
             <LocaleSwitcher />
             <Button
               asChild
-              variant="dark"
-              size="sm"
+              variant="primary"
+              size="lg"
               onClick={() => setOpen(false)}
             >
-              <Link href="/contact">{ownersLabel}</Link>
+              <Link href="/contact">
+                {ownersLabel}
+                <ArrowRight className="h-4 w-4" />
+              </Link>
             </Button>
           </div>
         </Dialog.Content>

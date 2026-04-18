@@ -43,7 +43,10 @@ export default function AdminRootLayout({
       suppressHydrationWarning
       className={`${geistSans.variable} ${geistMono.variable}`}
     >
-      <body className="admin-scope min-h-screen antialiased">
+      <body
+        className="admin-scope min-h-screen antialiased"
+        suppressHydrationWarning
+      >
         {children}
         <Toaster position="top-right" theme="dark" richColors closeButton />
       </body>
