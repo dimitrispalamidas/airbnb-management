@@ -3,14 +3,21 @@ import Image from "next/image";
 import { hasLocale } from "next-intl";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { notFound } from "next/navigation";
-import { ShieldCheck, Sparkles, Cpu } from "lucide-react";
+import {
+  ShieldCheck,
+  Sparkles,
+  Cpu,
+  MapPin,
+  Scale,
+  Receipt,
+  ArrowRight,
+} from "lucide-react";
 import { routing } from "@/i18n/routing";
 
-import { MarketingPageHero } from "@/components/marketing/page-hero";
 import { CtaBanner } from "@/components/marketing/cta-banner";
-import { StatsSection } from "@/components/marketing/stats";
 import { BreadcrumbJsonLd } from "@/components/seo/json-ld";
 import { marketingUrl } from "@/lib/urls";
+import { Link } from "@/i18n/navigation";
 
 export async function generateMetadata({
   params,
@@ -39,6 +46,12 @@ const VALUE_KEYS = [
   { key: "tech", icon: Cpu },
 ] as const;
 
+const WHY_KEYS = [
+  { key: "local", icon: MapPin },
+  { key: "legal", icon: Scale },
+  { key: "single", icon: Receipt },
+] as const;
+
 export default async function AboutPage({
   params,
 }: {
@@ -60,33 +73,144 @@ export default async function AboutPage({
         ]}
       />
 
-      <MarketingPageHero
-        kicker={t("kicker")}
-        title={t("title")}
-        subtitle={t("subtitle")}
-      />
+      {/* ── Hero ── */}
+      <section className="border-b border-[var(--color-border)] bg-[var(--color-background)]">
+        <div className="container-prose grid gap-12 py-16 md:grid-cols-2 md:items-center md:py-24">
+          <div>
+            <p className="kicker mb-5">{t("kicker")}</p>
+            <h1 className="display-1 text-balance">{t("title")}</h1>
+            <p className="lead mt-5 max-w-lg">{t("subtitle")}</p>
+            <Link
+              href="/contact"
+              className="mt-8 inline-flex items-center gap-2 rounded-full bg-[var(--color-foreground)] px-5 py-2.5 text-sm font-medium text-[var(--color-background)] hover:opacity-90"
+            >
+              {tNav("contact")}
+              <ArrowRight className="h-4 w-4" />
+            </Link>
+          </div>
+          <div className="relative aspect-[4/3] overflow-hidden rounded-2xl">
+            <Image
+              src="https://images.unsplash.com/photo-1613977257363-707ba9348227?auto=format&fit=crop&w=1400&q=80"
+              alt="Messinia property"
+              fill
+              sizes="(min-width: 768px) 50vw, 100vw"
+              className="object-cover"
+              priority
+            />
+          </div>
+        </div>
+      </section>
 
+      {/* ── Stats bar ── */}
+      <section className="border-b border-[var(--color-border)]">
+        <div className="container-prose grid grid-cols-2 divide-x divide-[var(--color-border)] md:grid-cols-4">
+          {[
+            { value: "47", label: locale === "el" ? "Ακίνητα" : "Properties" },
+            { value: "78%", label: locale === "el" ? "Μέση πληρότητα" : "Avg occupancy" },
+            { value: "4.9★", label: locale === "el" ? "Βαθμολογία" : "Rating" },
+            { value: "+34%", label: locale === "el" ? "Αύξηση εσόδων" : "Revenue uplift" },
+          ].map((s) => (
+            <div key={s.label} className="px-6 py-8 text-center">
+              <p className="text-3xl font-bold tracking-tight text-[var(--color-foreground)]">
+                {s.value}
+              </p>
+              <p className="mt-1 text-xs text-[var(--color-muted-foreground)]">
+                {s.label}
+              </p>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      {/* ── Mission ── */}
       <section className="section">
-        <div className="container-prose grid gap-12 md:grid-cols-12 md:gap-16">
-          <div className="md:col-span-5">
-            <div className="relative aspect-[3/4] overflow-hidden rounded-[2rem]">
-              <Image
-                src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=1200&q=80"
-                alt=""
-                fill
-                sizes="(min-width: 768px) 40vw, 100vw"
-                className="object-cover"
-              />
-              <div
-                aria-hidden
-                className="absolute inset-0 ring-1 ring-inset ring-[var(--color-foreground)]/10"
-              />
+        <div className="container-prose grid gap-12 md:grid-cols-12 md:items-start">
+          <div className="md:col-span-4">
+            <p className="kicker mb-4">{t("mission.kicker")}</p>
+            <h2 className="display-2 text-balance">{t("mission.title")}</h2>
+          </div>
+          <div className="md:col-span-7 md:col-start-6">
+            <p className="text-base leading-relaxed text-[var(--color-muted-foreground)] md:text-lg">
+              {t("mission.body")}
+            </p>
+            <div className="mt-8 grid grid-cols-2 gap-px overflow-hidden rounded-2xl bg-[var(--color-border)]">
+              {[
+                {
+                  n: "2021",
+                  l: locale === "el" ? "Ιδρύθηκε" : "Founded",
+                },
+                {
+                  n: "8+",
+                  l: locale === "el" ? "OTA κανάλια" : "OTA channels",
+                },
+                {
+                  n: "6",
+                  l: locale === "el" ? "Περιοχές Μεσσηνίας" : "Messinia areas",
+                },
+                {
+                  n: "24/7",
+                  l: locale === "el" ? "Guest support" : "Guest support",
+                },
+              ].map((item) => (
+                <div
+                  key={item.n}
+                  className="bg-[var(--color-muted)] px-6 py-5"
+                >
+                  <p className="text-2xl font-bold tabular-nums text-[var(--color-foreground)]">
+                    {item.n}
+                  </p>
+                  <p className="mt-0.5 text-xs text-[var(--color-muted-foreground)]">
+                    {item.l}
+                  </p>
+                </div>
+              ))}
             </div>
           </div>
-          <div className="md:col-span-7">
+        </div>
+      </section>
+
+      {/* ── Values ── */}
+      <section className="section border-y border-[var(--color-border)] bg-[var(--color-muted)]">
+        <div className="container-prose">
+          <div className="mb-10 flex flex-col gap-2 md:flex-row md:items-end md:justify-between">
+            <p className="kicker">{t("values.title")}</p>
+          </div>
+          <div className="grid gap-4 md:grid-cols-3">
+            {VALUE_KEYS.map(({ key, icon: Icon }) => (
+              <div
+                key={key}
+                className="flex flex-col gap-4 rounded-2xl bg-[var(--color-background)] p-6"
+              >
+                <span className="icon-chip">
+                  <Icon className="h-5 w-5" />
+                </span>
+                <div>
+                  <h3 className="font-semibold">{t(`values.items.${key}.title`)}</h3>
+                  <p className="mt-2 text-sm leading-relaxed text-[var(--color-muted-foreground)]">
+                    {t(`values.items.${key}.desc`)}
+                  </p>
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* ── Story + photo ── */}
+      <section className="section">
+        <div className="container-prose grid gap-12 md:grid-cols-2 md:items-center">
+          <div className="relative aspect-[4/3] overflow-hidden rounded-2xl">
+            <Image
+              src="https://images.unsplash.com/photo-1506905925346-21bda4d32df4?auto=format&fit=crop&w=1400&q=80"
+              alt="Messinia landscape"
+              fill
+              sizes="(min-width: 768px) 50vw, 100vw"
+              className="object-cover"
+            />
+          </div>
+          <div>
             <p className="kicker mb-4">{t("story.title")}</p>
-            <h2 className="display-2 text-balance">{t("title")}</h2>
-            <div className="lead mt-8 space-y-5">
+            <div className="space-y-4 text-base leading-relaxed text-[var(--color-muted-foreground)]">
               <p>{t("story.p1")}</p>
               <p>{t("story.p2")}</p>
             </div>
@@ -94,26 +218,22 @@ export default async function AboutPage({
         </div>
       </section>
 
-      <StatsSection />
-
-      <section className="section">
+      {/* ── Why us ── */}
+      <section className="section surface-warm">
         <div className="container-prose">
-          <div className="mb-12 max-w-2xl">
-            <p className="kicker mb-4">{t("values.title")}</p>
-            <h2 className="display-2">{t("values.title")}</h2>
-          </div>
-          <div className="grid gap-5 md:grid-cols-3">
-            {VALUE_KEYS.map(({ key, icon: Icon }) => (
-              <div key={key} className="card-soft p-7">
-                <span className="icon-chip">
+          <p className="kicker mb-10">{t("whyUs.kicker")}</p>
+          <div className="grid gap-6 md:grid-cols-3">
+            {WHY_KEYS.map(({ key, icon: Icon }) => (
+              <div key={key} className="flex gap-4">
+                <span className="icon-chip flex-shrink-0">
                   <Icon className="h-5 w-5" />
                 </span>
-                <h3 className="mt-5 text-xl font-semibold tracking-tight">
-                  {t(`values.items.${key}.title`)}
-                </h3>
-                <p className="mt-3 text-sm leading-relaxed text-[var(--color-muted-foreground)]">
-                  {t(`values.items.${key}.desc`)}
-                </p>
+                <div>
+                  <h3 className="font-semibold">{t(`whyUs.items.${key}.title`)}</h3>
+                  <p className="mt-2 text-sm leading-relaxed text-[var(--color-muted-foreground)]">
+                    {t(`whyUs.items.${key}.desc`)}
+                  </p>
+                </div>
               </div>
             ))}
           </div>

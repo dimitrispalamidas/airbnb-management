@@ -16,6 +16,7 @@ import { TestimonialsSection } from "@/components/marketing/testimonials";
 import { ComplianceSection } from "@/components/marketing/compliance";
 import { FaqSectionServer } from "@/components/marketing/faq-server";
 import { CtaBanner } from "@/components/marketing/cta-banner";
+import { IntegrationsSection } from "@/components/marketing/integrations";
 import { OrganizationJsonLd, LocalBusinessJsonLd } from "@/components/seo/json-ld";
 
 export async function generateMetadata({
@@ -68,6 +69,7 @@ export default async function MarketingHomePage({
       <DashboardPreview />
       <TestimonialsSection />
       <ComplianceSection />
+      <IntegrationsSection />
       <FaqSectionServer />
       <CtaBanner />
     </>

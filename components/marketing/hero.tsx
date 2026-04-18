@@ -2,7 +2,7 @@ import { getTranslations } from "next-intl/server";
 import { Link } from "@/i18n/navigation";
 import { Button } from "@/components/ui/button";
 import { RevenueCalculator } from "./revenue-calculator";
-import { ArrowRight, Sparkles, ShieldCheck, Star } from "lucide-react";
+import { ArrowRight, Sparkles, ShieldCheck, Star, Check } from "lucide-react";
 
 export async function MarketingHero() {
   const t = await getTranslations("marketing");
@@ -77,8 +77,20 @@ export async function MarketingHero() {
               </Button>
             </div>
 
+            {/* Feature chips */}
+            <ul className="mt-8 flex flex-col gap-2">
+              {(["chip1", "chip2", "chip3"] as const).map((key) => (
+                <li key={key} className="flex items-center gap-2.5 text-sm text-[var(--color-foreground)]">
+                  <span className="flex h-5 w-5 flex-shrink-0 items-center justify-center rounded-full bg-[var(--color-accent)]/10">
+                    <Check className="h-3 w-3 text-[var(--color-accent)]" />
+                  </span>
+                  {t(`hero.${key}`)}
+                </li>
+              ))}
+            </ul>
+
             {/* Trust micro-row */}
-            <div className="mt-10 flex flex-wrap items-center gap-x-8 gap-y-3 text-sm text-[var(--color-muted-foreground)]">
+            <div className="mt-8 flex flex-wrap items-center gap-x-8 gap-y-3 text-sm text-[var(--color-muted-foreground)]">
               <span className="inline-flex items-center gap-2">
                 <ShieldCheck className="h-4 w-4 text-[var(--color-accent-deep)]" />
                 {t("hero.trustChip")}

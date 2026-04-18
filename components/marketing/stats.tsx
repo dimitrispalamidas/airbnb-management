@@ -1,9 +1,24 @@
 import { getTranslations } from "next-intl/server";
+import { StatsGrid } from "./stats-grid";
 
-const KEYS = ["properties", "occupancy", "rating", "uplift"] as const;
+// numeric config to drive animated counters
+const STAT_CONFIG = [
+  { key: "properties", prefix: "", value: 47, suffix: "+", decimals: 0 },
+  { key: "occupancy", prefix: "", value: 78, suffix: "%", decimals: 0 },
+  { key: "rating", prefix: "", value: 4.9, suffix: "★", decimals: 1 },
+  { key: "uplift", prefix: "+", value: 34, suffix: "%", decimals: 0 },
+] as const;
 
 export async function StatsSection() {
   const t = await getTranslations("marketing.stats");
+
+  const stats = STAT_CONFIG.map((cfg) => ({
+    prefix: cfg.prefix,
+    value: cfg.value,
+    suffix: cfg.suffix,
+    decimals: cfg.decimals,
+    label: t(`items.${cfg.key}.label`),
+  }));
 
   return (
     <section className="section-tight bg-[var(--color-foreground)] text-[var(--color-background)]">
@@ -19,21 +34,7 @@ export async function StatsSection() {
           </div>
         </div>
 
-        <div className="grid gap-px overflow-hidden rounded-2xl bg-white/10 sm:grid-cols-2 lg:grid-cols-4">
-          {KEYS.map((k) => (
-            <div
-              key={k}
-              className="bg-[var(--color-foreground)] p-6 md:p-8"
-            >
-              <p className="text-5xl font-semibold tracking-tight text-[var(--color-accent)] md:text-6xl">
-                {t(`items.${k}.value`)}
-              </p>
-              <p className="mt-3 text-sm text-white/70">
-                {t(`items.${k}.label`)}
-              </p>
-            </div>
-          ))}
-        </div>
+        <StatsGrid stats={stats} />
       </div>
     </section>
   );

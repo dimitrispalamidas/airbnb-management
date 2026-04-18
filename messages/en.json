@@ -76,7 +76,10 @@
       "subtitle": "We handle photography, pricing, bookings, cleanings, guest support and tax compliance. You just collect at the end of the month.",
       "ctaPrimary": "Free revenue estimate",
       "ctaSecondary": "How we work",
-      "trustChip": "Registered with AADE · myDATA compliant"
+      "trustChip": "Registered with AADE · myDATA compliant",
+      "chip1": "No setup fee — pay only when you earn",
+      "chip2": "Free revenue estimate within 24 hours",
+      "chip3": "Live on all channels in 14 days"
     },
     "calculator": {
       "title": "How much can your property earn?",
@@ -201,6 +204,8 @@
     "testimonials": {
       "kicker": "What owners say",
       "title": "Real owners, real numbers",
+      "googleReviews": "47 Google reviews",
+      "airbnbReviews": "200+ Airbnb reviews",
       "items": {
         "maria": {
           "quote": "I self-managed the apartment for 2 years. Since they took over, my revenue is up 40% and I have zero stress. Monthly report, clean invoice, direct communication.",
@@ -271,6 +276,11 @@
       "subtitle": "We send you a detailed proposal within 24 hours. No commitment.",
       "ctaPrimary": "Send property details",
       "ctaSecondary": "Call us"
+    },
+    "integrations": {
+      "kicker": "Our tech stack",
+      "title": "Connected to everything",
+      "subtitle": "We use the best tools so you don't have to think about them. Dynamic pricing, channel sync, tax compliance and payments — fully automated."
     }
   },
   "home": {
@@ -405,26 +415,48 @@
   "about": {
     "kicker": "About us",
     "title": "Hospitality with soul — and know-how",
-    "subtitle": "A team passionate about hospitality, deeply rooted in the Greek market, with one bold vision: to make managing your property genuinely effortless.",
+    "subtitle": "We started in Messinia with one simple belief: property owners deserve a reliable partner who handles everything — and does it right.",
+    "mission": {
+      "kicker": "Our mission",
+      "title": "Making short-term rentals simple, profitable and stress-free",
+      "body": "We work with owners who have great properties but no time or appetite to manage them alone. We take care of everything — from the first photoshoot to the monthly payout — and give them full transparency at every step."
+    },
     "story": {
       "title": "Our story",
-      "p1": "We started in 2020 in a tiny apartment in Plaka, with one simple belief: short-term rentals can be done professionally, ethically and profitably.",
-      "p2": "Today we manage properties across Greece — from the heart of Athens and Thessaloniki to the islands of the Aegean and Ionian — with the same attention to detail."
+      "p1": "We started with one property in Kalamata and the conviction that short-term rental management could be done professionally, ethically and profitably.",
+      "p2": "Today we manage properties in Kalamata, Stoupa, Kardamyli, Koroni, Pylos and Finikounta — with the same attention to detail we had on day one."
     },
     "values": {
-      "title": "Our values",
+      "title": "What makes us different",
       "items": {
         "transparency": {
-          "title": "Transparency",
-          "desc": "Real data, no asterisks. Every booking, every expense, visible to you."
+          "title": "Full transparency",
+          "desc": "Every booking, every revenue, every expense — visible in your owner dashboard in real time. No asterisks, no surprises."
         },
         "craft": {
-          "title": "Craft",
-          "desc": "From photography to the welcome basket — every guest leaves with a positive impression."
+          "title": "Attention to detail",
+          "desc": "From editorial photography to the welcome guide and premium linen — every guest leaves a 5-star review."
         },
         "tech": {
-          "title": "Technology",
-          "desc": "Modern automation, dynamic pricing and real-time sync — because information is power."
+          "title": "Technology that works",
+          "desc": "Dynamic pricing, 8+ channel sync, AADE registry and myDATA — automated, not managed in a spreadsheet."
+        }
+      }
+    },
+    "whyUs": {
+      "kicker": "Why us",
+      "items": {
+        "local": {
+          "title": "Local expertise",
+          "desc": "We know Messinia: seasonality, events, pricing by area. We don't apply an algorithm — we apply experience."
+        },
+        "legal": {
+          "title": "Legal compliance",
+          "desc": "We handle AMA, AADE registry, city tax and myDATA. The owner doesn't deal with any of it."
+        },
+        "single": {
+          "title": "One invoice, one contact",
+          "desc": "No separate fees for a photographer, channel manager or accountant. One percentage covers everything."
         }
       }
     }
