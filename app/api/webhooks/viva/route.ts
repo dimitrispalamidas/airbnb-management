@@ -1,0 +1,258 @@
+import { NextResponse } from "next/server";
+import { createSupabaseServiceRoleClient } from "@/lib/supabase/server";
+import {
+  VIVA_EVENT_PAYMENT_CREATED,
+  VIVA_EVENT_TRANSACTION_FAILED,
+  VIVA_EVENT_TRANSACTION_REVERSAL,
+  getWebhookVerificationKey,
+  verifyWebhookSignature,
+} from "@/lib/viva";
+import {
+  bookingCancellationGuestEmail,
+  bookingConfirmationAdminEmail,
+  bookingConfirmationGuestEmail,
+  sendEmail,
+} from "@/lib/email";
+import { serverEnv } from "@/lib/env";
+import { localizedField } from "@/lib/queries/properties";
+import type { Locale } from "@/lib/supabase/types";
+
+export const runtime = "nodejs";
+export const dynamic = "force-dynamic";
+
+export async function GET(): Promise<NextResponse> {
+  const key = getWebhookVerificationKey();
+  if (!key) {
+    return NextResponse.json(
+      { error: "VIVA_WEBHOOK_VERIFICATION_KEY not configured" },
+      { status: 500 },
+    );
+  }
+  return NextResponse.json({ Key: key });
+}
+
+type VivaWebhookBody = {
+  EventTypeId?: number;
+  MessageId?: string;
+  EventData?: {
+    OrderCode?: number | string;
+    TransactionId?: string;
+    StateId?: number;
+    StatusId?: string;
+    Amount?: number;
+    MerchantTrns?: string;
+    CustomerTrns?: string;
+    Email?: string;
+    FullName?: string;
+  };
+};
+
+function bookingIdFromMerchantTrns(value?: string): string | null {
+  if (!value) return null;
+  const m = value.match(/BOOKING:([0-9a-f-]{36})/i);
+  return m ? m[1] : null;
+}
+
+export async function POST(request: Request): Promise<NextResponse> {
+  const raw = await request.text();
+  const hashHeader =
+    request.headers.get("Hash") ?? request.headers.get("hash");
+
+  if (!verifyWebhookSignature(raw, hashHeader)) {
+    return NextResponse.json(
+      { ok: false, error: "invalid_signature" },
+      { status: 401 },
+    );
+  }
+
+  let payload: VivaWebhookBody;
+  try {
+    payload = JSON.parse(raw) as VivaWebhookBody;
+  } catch {
+    return NextResponse.json(
+      { ok: false, error: "invalid_json" },
+      { status: 400 },
+    );
+  }
+
+  const event = payload.EventData ?? {};
+  const eventType = payload.EventTypeId ?? 0;
+  const orderCode = event.OrderCode != null ? String(event.OrderCode) : null;
+  const merchantBookingId = bookingIdFromMerchantTrns(event.MerchantTrns);
+
+  const supabase = createSupabaseServiceRoleClient();
+
+  type BookingRow = {
+    id: string;
+    status: string;
+    total_eur: number;
+    locale: Locale;
+    guest_email: string;
+    guest_name: string;
+    check_in: string;
+    check_out: string;
+    nights: number;
+    property_id: string;
+    viva_order_code: string | null;
+  };
+
+  const bookingFields =
+    "id, status, total_eur, locale, guest_email, guest_name, check_in, check_out, nights, property_id, viva_order_code";
+
+  let booking: BookingRow | null = null;
+
+  if (merchantBookingId) {
+    const { data } = await supabase
+      .from("bookings")
+      .select(bookingFields)
+      .eq("id", merchantBookingId)
+      .maybeSingle();
+    booking = (data as BookingRow | null) ?? null;
+  }
+
+  if (!booking && orderCode) {
+    const { data } = await supabase
+      .from("bookings")
+      .select(bookingFields)
+      .eq("viva_order_code", orderCode)
+      .maybeSingle();
+    booking = (data as BookingRow | null) ?? null;
+  }
+
+  if (!booking) {
+    return NextResponse.json({ ok: true, ignored: "booking_not_found" });
+  }
+
+  const amountEur =
+    typeof event.Amount === "number" ? Number(event.Amount) : 0;
+
+  if (event.TransactionId) {
+    await supabase.from("payments").insert({
+      booking_id: booking.id,
+      amount_eur: amountEur,
+      currency: "EUR",
+      status:
+        eventType === VIVA_EVENT_PAYMENT_CREATED
+          ? "succeeded"
+          : eventType === VIVA_EVENT_TRANSACTION_FAILED
+            ? "failed"
+            : eventType === VIVA_EVENT_TRANSACTION_REVERSAL
+              ? "refunded"
+              : "unknown",
+      viva_transaction_id: event.TransactionId,
+      raw_webhook: payload as unknown as object,
+    });
+  }
+
+  if (eventType === VIVA_EVENT_PAYMENT_CREATED) {
+    if (booking.status === "pending") {
+      await supabase
+        .from("bookings")
+        .update({
+          status: "confirmed",
+          viva_order_code: booking.viva_order_code ?? orderCode,
+        })
+        .eq("id", booking.id);
+
+      const { data: property } = await supabase
+        .from("properties")
+        .select("name, slug, city")
+        .eq("id", booking.property_id)
+        .maybeSingle();
+
+      const propertyName = property
+        ? localizedField(
+            (property as { name?: { el?: string; en?: string } }).name,
+            booking.locale,
+            (property as { slug?: string }).slug ?? "",
+          )
+        : "";
+
+      await sendEmail({
+        to: booking.guest_email,
+        subject:
+          booking.locale === "el"
+            ? `Επιβεβαίωση κράτησης · ${propertyName}`
+            : `Booking confirmed · ${propertyName}`,
+        html: bookingConfirmationGuestEmail({
+          guest_name: booking.guest_name,
+          property_name: propertyName,
+          check_in: booking.check_in,
+          check_out: booking.check_out,
+          nights: booking.nights,
+          total_eur: booking.total_eur,
+          locale: booking.locale,
+        }),
+      });
+
+      await sendEmail({
+        to: serverEnv.ADMIN_NOTIFY_EMAIL,
+        subject: `New booking · ${booking.guest_name} · ${propertyName}`,
+        html: bookingConfirmationAdminEmail({
+          guest_name: booking.guest_name,
+          guest_email: booking.guest_email,
+          property_name: propertyName,
+          check_in: booking.check_in,
+          check_out: booking.check_out,
+          nights: booking.nights,
+          total_eur: booking.total_eur,
+          booking_id: booking.id,
+        }),
+      });
+    }
+  } else if (
+    eventType === VIVA_EVENT_TRANSACTION_FAILED ||
+    eventType === VIVA_EVENT_TRANSACTION_REVERSAL
+  ) {
+    if (
+      booking.status === "pending" ||
+      eventType === VIVA_EVENT_TRANSACTION_REVERSAL
+    ) {
+      const wasConfirmed = booking.status === "confirmed";
+
+      await supabase
+        .from("bookings")
+        .update({ status: "cancelled" })
+        .eq("id", booking.id);
+
+      await supabase
+        .from("availability_blocks")
+        .delete()
+        .eq("property_id", booking.property_id)
+        .eq("source", "direct")
+        .eq("start_date", booking.check_in)
+        .eq("end_date", booking.check_out);
+
+      if (wasConfirmed && eventType === VIVA_EVENT_TRANSACTION_REVERSAL) {
+        const { data: property } = await supabase
+          .from("properties")
+          .select("name, slug")
+          .eq("id", booking.property_id)
+          .maybeSingle();
+        const propertyName = property
+          ? localizedField(
+              (property as { name?: { el?: string; en?: string } }).name,
+              booking.locale,
+              (property as { slug?: string }).slug ?? "",
+            )
+          : "";
+        await sendEmail({
+          to: booking.guest_email,
+          subject:
+            booking.locale === "el"
+              ? `Ακύρωση κράτησης · ${propertyName}`
+              : `Booking cancelled · ${propertyName}`,
+          html: bookingCancellationGuestEmail({
+            guest_name: booking.guest_name,
+            property_name: propertyName,
+            check_in: booking.check_in,
+            check_out: booking.check_out,
+            locale: booking.locale,
+          }),
+        });
+      }
+    }
+  }
+
+  return NextResponse.json({ ok: true });
+}

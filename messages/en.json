@@ -1,0 +1,384 @@
+{
+  "common": {
+    "brand": "Aegean Stays",
+    "skipToContent": "Skip to content",
+    "tagline": "Stress-free short-term rental management",
+    "loading": "Loading…",
+    "submit": "Submit",
+    "cancel": "Cancel",
+    "confirm": "Confirm",
+    "back": "Back",
+    "next": "Next",
+    "from": "from",
+    "perNight": "/ night",
+    "guests": "guests",
+    "bedrooms": "bedrooms",
+    "bathrooms": "bathrooms",
+    "viewAll": "View all properties",
+    "bookNow": "Book now",
+    "checkAvailability": "Check availability",
+    "learnMore": "Learn more",
+    "contactUs": "Contact us",
+    "language": "Language",
+    "switchToEnglish": "Ελληνικά"
+  },
+  "nav": {
+    "home": "Home",
+    "services": "Services",
+    "properties": "Stays",
+    "about": "About",
+    "blog": "Journal",
+    "journalTitle": "Journal",
+    "journalSubtitle": "Notes, tips and dispatches from the field.",
+    "contact": "Contact",
+    "owners": "For owners"
+  },
+  "footer": {
+    "tagline": "Professional short-term rental management across Greece.",
+    "explore": "Explore",
+    "company": "Company",
+    "legal": "Legal",
+    "privacy": "Privacy policy",
+    "terms": "Terms of service",
+    "cookies": "Cookie policy",
+    "rights": "All rights reserved.",
+    "memberOf": "Member of STAMA Greece"
+  },
+  "home": {
+    "hero": {
+      "kicker": "Airbnb & Booking management",
+      "title": "Your property, in the best of hands.",
+      "subtitle": "From editorial photography to guest communication — we handle every detail so you collect the rewards stress-free.",
+      "ctaPrimary": "Get a free valuation",
+      "ctaSecondary": "Browse our stays"
+    },
+    "stats": {
+      "properties": "Properties under management",
+      "occupancy": "Average occupancy",
+      "rating": "Average rating",
+      "income": "Income increase"
+    },
+    "services": {
+      "kicker": "What we do",
+      "title": "End-to-end property management",
+      "subtitle": "Every service your property needs, delivered as one seamless package.",
+      "items": {
+        "listing": {
+          "title": "Listing & Photography",
+          "desc": "Editorial photography, copywriting and listing optimization for Airbnb, Booking and Vrbo."
+        },
+        "marketing": {
+          "title": "Marketing & SEO",
+          "desc": "Dynamic pricing, distribution strategy and direct bookings from your own website."
+        },
+        "operations": {
+          "title": "Cleaning & Maintenance",
+          "desc": "Professional housekeeping, consumables, repairs and continuous quality control."
+        },
+        "guest": {
+          "title": "24/7 Guest Care",
+          "desc": "Check-in, check-out, multilingual communication and instant guest support."
+        },
+        "legal": {
+          "title": "Legal & Tax",
+          "desc": "Short-term rental declarations, AMA, city tax, monthly statements."
+        },
+        "tech": {
+          "title": "Tech & Reporting",
+          "desc": "Real-time calendar sync, KPI dashboard and full transparency on every booking."
+        }
+      }
+    },
+    "process": {
+      "kicker": "How we work",
+      "title": "Four simple steps to get started",
+      "steps": {
+        "evaluate": {
+          "title": "01 · Valuation",
+          "desc": "Free revenue estimate and tailored proposal for your property."
+        },
+        "onboard": {
+          "title": "02 · Onboarding",
+          "desc": "Photography, listing setup, calendar integrations."
+        },
+        "operate": {
+          "title": "03 · Operations",
+          "desc": "We handle guests, cleanings, pricing and reviews."
+        },
+        "report": {
+          "title": "04 · Reporting",
+          "desc": "Monthly payout & detailed report — you simply collect."
+        }
+      }
+    },
+    "featured": {
+      "kicker": "Stays",
+      "title": "Selected properties",
+      "subtitle": "A glimpse of the homes we manage across Greece."
+    },
+    "testimonials": {
+      "kicker": "What they say",
+      "title": "Owners & guests who trust us"
+    },
+    "ctaBanner": {
+      "title": "Ready to grow your rental income?",
+      "subtitle": "Book a 15-minute intro call — zero commitment.",
+      "cta": "Book a call"
+    }
+  },
+  "services": {
+    "kicker": "Services",
+    "title": "Full management, zero hassle",
+    "subtitle": "End-to-end short-term rental services for owners who want results without the noise.",
+    "pricing": {
+      "title": "Transparent pricing model",
+      "subtitle": "A single percentage of revenue — no hidden fees.",
+      "items": {
+        "essentials": {
+          "name": "Essentials",
+          "price": "15%",
+          "desc": "Listing setup, marketing, cleanings, 24/7 guest support."
+        },
+        "premium": {
+          "name": "Premium",
+          "price": "20%",
+          "desc": "Everything in Essentials + dynamic pricing, professional photography, copywriting."
+        },
+        "fullService": {
+          "name": "Full Service",
+          "price": "25%",
+          "desc": "Everything in Premium + legal/tax support, repairs, equipment refresh."
+        }
+      }
+    },
+    "faq": {
+      "title": "Frequently asked questions",
+      "items": [
+        {
+          "q": "How quickly can I get started?",
+          "a": "Once we sign, we need 7-14 days for photography, listing setup and onboarding."
+        },
+        {
+          "q": "Am I locked in by contract?",
+          "a": "We start with a 12-month engagement. After that, it auto-renews month-to-month with a 30-day notice."
+        },
+        {
+          "q": "When do I get paid?",
+          "a": "On the 1st of each month, with a detailed income & expense report for the previous month."
+        },
+        {
+          "q": "Can I use my own property?",
+          "a": "Of course. Just give us notice and we'll block the dates across all channels."
+        }
+      ]
+    }
+  },
+  "about": {
+    "kicker": "About us",
+    "title": "Hospitality with soul — and know-how",
+    "subtitle": "A team passionate about hospitality, deeply rooted in the Greek market, with one bold vision: to make managing your property genuinely effortless.",
+    "story": {
+      "title": "Our story",
+      "p1": "We started in 2020 in a tiny apartment in Plaka, with one simple belief: short-term rentals can be done professionally, ethically and profitably.",
+      "p2": "Today we manage properties across Greece — from the heart of Athens and Thessaloniki to the islands of the Aegean and Ionian — with the same attention to detail."
+    },
+    "values": {
+      "title": "Our values",
+      "items": {
+        "transparency": {
+          "title": "Transparency",
+          "desc": "Real data, no asterisks. Every booking, every expense, visible to you."
+        },
+        "craft": {
+          "title": "Craft",
+          "desc": "From photography to the welcome basket — every guest leaves with a positive impression."
+        },
+        "tech": {
+          "title": "Technology",
+          "desc": "Modern automation, dynamic pricing and real-time sync — because information is power."
+        }
+      }
+    }
+  },
+  "properties": {
+    "title": "Stays",
+    "subtitle": "Discover the properties we manage — with live availability.",
+    "filters": {
+      "city": "City",
+      "guests": "Guests",
+      "bedrooms": "Bedrooms",
+      "all": "All"
+    },
+    "empty": "No properties found.",
+    "emptyHint": "Try adjusting filters or browse all available stays.",
+    "resetFilters": "Clear filters",
+    "amenities": "Amenities",
+    "location": "Location",
+    "description": "About this place",
+    "policies": "Policies",
+    "showingCount": "{count, plural, =0 {No stays} =1 {1 stay} other {# stays}}",
+    "amenityKeys": {
+      "wifi": "Wi-Fi",
+      "pool": "Swimming pool",
+      "parking": "Parking",
+      "ac": "Air conditioning",
+      "kitchen": "Full kitchen",
+      "washer": "Washer",
+      "tv": "TV",
+      "workspace": "Dedicated workspace",
+      "seaview": "Sea view",
+      "balcony": "Balcony",
+      "heating": "Heating",
+      "elevator": "Elevator",
+      "petsAllowed": "Pets allowed",
+      "smokeAlarm": "Smoke alarm",
+      "firstAid": "First-aid kit"
+    }
+  },
+  "contact": {
+    "title": "Contact",
+    "subtitle": "Send us a message — we reply within 24 hours.",
+    "form": {
+      "name": "Full name",
+      "email": "Email",
+      "phone": "Phone",
+      "message": "Message",
+      "submit": "Send message",
+      "success": "Thanks! We will get back to you shortly.",
+      "error": "Something went wrong. Please try again."
+    },
+    "info": {
+      "title": "Contact details",
+      "address": "Address"
+    }
+  },
+  "booking": {
+    "title": "Booking",
+    "checkIn": "Check-in",
+    "checkOut": "Check-out",
+    "guests": "Guests",
+    "nights": "nights",
+    "nightly": "Nightly",
+    "cleaning": "Cleaning fee",
+    "total": "Total",
+    "guestDetails": "Guest details",
+    "fullName": "Full name",
+    "email": "Email",
+    "phone": "Phone",
+    "notes": "Notes (optional)",
+    "agreeTerms": "I agree to the Terms of Service and Privacy Policy.",
+    "payAndBook": "Pay & book",
+    "secure": "Secure payment by Viva Wallet",
+    "selectDates": "Select dates",
+    "minNights": "Minimum stay",
+    "unavailable": "Selected dates are unavailable.",
+    "success": {
+      "title": "Booking confirmed",
+      "subtitle": "Thank you! Your reservation has been received and a confirmation email is on its way.",
+      "reference": "Reference",
+      "checkIn": "Check-in",
+      "checkOut": "Check-out",
+      "viewProperty": "View property"
+    },
+    "failure": {
+      "title": "Payment was not completed",
+      "subtitle": "No charge was made. You can try again or pick different dates.",
+      "tryAgain": "Try again",
+      "browse": "Browse stays"
+    }
+  },
+  "errors": {
+    "notFound": "Not found.",
+    "rateLimit": "Too many requests. Please try again shortly.",
+    "generic": "Something went wrong."
+  },
+  "consent": {
+    "title": "Cookies",
+    "body": "We use strictly necessary cookies to keep the site running. With your permission we also load privacy-friendly analytics. Read our cookie policy for details.",
+    "accept": "Accept all",
+    "reject": "Necessary only",
+    "manage": "Cookie policy",
+    "settings": "Cookie settings"
+  },
+  "legal": {
+    "lastUpdated": "Last updated",
+    "privacy": {
+      "title": "Privacy policy",
+      "intro": "We respect your privacy and only process the data we need to deliver our services. This policy explains what we collect, why, and your rights under GDPR.",
+      "sections": {
+        "controller": {
+          "title": "Data controller",
+          "body": "Aegean Stays is the data controller for personal information collected on this website. You can reach us at the contact email below."
+        },
+        "data": {
+          "title": "What we collect",
+          "body": "Booking and inquiry forms: name, email, phone, message, dates, guest count. Payments are processed by Viva Wallet — we receive only a transaction reference and amount, not card details. Server logs include IP addresses for security and rate limiting."
+        },
+        "purposes": {
+          "title": "Why we use it",
+          "body": "To answer your inquiries, fulfil bookings, send transactional emails, and comply with Greek short-term rental obligations."
+        },
+        "retention": {
+          "title": "How long we keep it",
+          "body": "Inquiries are kept for 12 months. Booking and payment records are kept for 5 years for tax and legal compliance, then deleted or anonymised."
+        },
+        "rights": {
+          "title": "Your rights",
+          "body": "You may request access, correction, deletion, or portability of your data at any time by emailing us. You can also lodge a complaint with the Hellenic Data Protection Authority."
+        },
+        "contact": {
+          "title": "Contact",
+          "body": "For privacy questions, write to us at the contact email below."
+        }
+      }
+    },
+    "terms": {
+      "title": "Terms of service",
+      "intro": "By booking through this website you agree to the following terms. They are written in plain language; if anything is unclear, get in touch.",
+      "sections": {
+        "booking": {
+          "title": "Bookings",
+          "body": "A booking is confirmed only after successful payment via Viva Wallet. Until then, dates are held for a short window and may be released."
+        },
+        "payment": {
+          "title": "Payment",
+          "body": "Payment is processed by Viva Wallet. Prices include VAT where applicable. Currency is Euro (EUR)."
+        },
+        "cancellation": {
+          "title": "Cancellation & refunds",
+          "body": "Cancellations are accepted until 7 days before check-in for a full refund. Within 7 days the booking is non-refundable, except for force majeure."
+        },
+        "checkin": {
+          "title": "Check-in & house rules",
+          "body": "Check-in is from 15:00, check-out by 11:00. Smoking, parties and unregistered guests are not permitted."
+        },
+        "liability": {
+          "title": "Liability",
+          "body": "We are not liable for indirect damages. Our maximum liability is limited to the booking amount you paid."
+        },
+        "law": {
+          "title": "Governing law",
+          "body": "These terms are governed by Greek law. Disputes are subject to the courts of Athens."
+        }
+      }
+    },
+    "cookies": {
+      "title": "Cookie policy",
+      "intro": "We use a minimal set of cookies. You can manage your consent at any time from the cookie banner.",
+      "sections": {
+        "necessary": {
+          "title": "Strictly necessary",
+          "body": "Authentication, security, language preference and consent state. These cannot be disabled."
+        },
+        "analytics": {
+          "title": "Analytics",
+          "body": "If you opt in, we load Plausible (privacy-friendly, no personal data) and Vercel Analytics to count page views. Aggregated only — no cross-site tracking."
+        },
+        "manage": {
+          "title": "Managing your consent",
+          "body": "You can change or withdraw consent any time using the button in the cookie banner. Withdrawing consent does not affect the lawfulness of past processing."
+        }
+      }
+    }
+  }
+}

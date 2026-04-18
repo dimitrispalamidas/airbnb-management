@@ -1,0 +1,126 @@
+import { getTranslations } from "next-intl/server";
+import { Link } from "@/i18n/navigation";
+import { publicEnv } from "@/lib/env";
+import { CookieSettingsButton } from "@/components/public/cookie-consent";
+import { AtSign, Mail, Phone } from "lucide-react";
+
+export async function Footer() {
+  const t = await getTranslations();
+  const year = new Date().getFullYear();
+
+  return (
+    <footer className="border-t border-[var(--color-border)] bg-[var(--color-muted)]">
+      <div className="container-prose grid gap-12 py-16 md:grid-cols-4">
+        <div className="md:col-span-2">
+          <Link
+            href="/"
+            className="font-serif text-2xl tracking-tight text-[var(--color-foreground)]"
+          >
+            {publicEnv.NEXT_PUBLIC_SITE_NAME}
+          </Link>
+          <p className="mt-4 max-w-sm text-sm leading-relaxed text-[var(--color-muted-foreground)]">
+            {t("footer.tagline")}
+          </p>
+          <p className="mt-6 text-xs uppercase tracking-wider text-[var(--color-muted-foreground)]">
+            {t("footer.memberOf")}
+          </p>
+        </div>
+
+        <div>
+          <p className="kicker mb-4">{t("footer.explore")}</p>
+          <ul className="space-y-2.5 text-sm">
+            <li>
+              <Link href="/services" className="hover:text-[var(--color-primary)]">
+                {t("nav.services")}
+              </Link>
+            </li>
+            <li>
+              <Link href="/properties" className="hover:text-[var(--color-primary)]">
+                {t("nav.properties")}
+              </Link>
+            </li>
+            <li>
+              <Link href="/blog" className="hover:text-[var(--color-primary)]">
+                {t("nav.blog")}
+              </Link>
+            </li>
+            <li>
+              <Link href="/about" className="hover:text-[var(--color-primary)]">
+                {t("nav.about")}
+              </Link>
+            </li>
+            <li>
+              <Link href="/contact" className="hover:text-[var(--color-primary)]">
+                {t("nav.contact")}
+              </Link>
+            </li>
+          </ul>
+        </div>
+
+        <div>
+          <p className="kicker mb-4">{t("footer.legal")}</p>
+          <ul className="space-y-2.5 text-sm">
+            <li>
+              <Link href="/legal/privacy" className="hover:text-[var(--color-primary)]">
+                {t("footer.privacy")}
+              </Link>
+            </li>
+            <li>
+              <Link href="/legal/terms" className="hover:text-[var(--color-primary)]">
+                {t("footer.terms")}
+              </Link>
+            </li>
+            <li>
+              <Link href="/legal/cookies" className="hover:text-[var(--color-primary)]">
+                {t("footer.cookies")}
+              </Link>
+            </li>
+          </ul>
+          <ul className="mt-6 space-y-2.5 text-sm text-[var(--color-muted-foreground)]">
+            <li className="flex items-center gap-2">
+              <Mail className="h-4 w-4" />
+              <a
+                href={`mailto:${publicEnv.NEXT_PUBLIC_COMPANY_EMAIL}`}
+                className="hover:text-[var(--color-foreground)]"
+              >
+                {publicEnv.NEXT_PUBLIC_COMPANY_EMAIL}
+              </a>
+            </li>
+            <li className="flex items-center gap-2">
+              <Phone className="h-4 w-4" />
+              <a
+                href={`tel:${publicEnv.NEXT_PUBLIC_COMPANY_PHONE.replace(/\s/g, "")}`}
+                className="hover:text-[var(--color-foreground)]"
+              >
+                {publicEnv.NEXT_PUBLIC_COMPANY_PHONE}
+              </a>
+            </li>
+            <li className="flex items-center gap-2">
+              <AtSign className="h-4 w-4" />
+              <a
+                href="https://instagram.com"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="hover:text-[var(--color-foreground)]"
+              >
+                @aegeanstays
+              </a>
+            </li>
+          </ul>
+        </div>
+      </div>
+      <div className="border-t border-[var(--color-border)]">
+        <div className="container-prose flex flex-col gap-2 py-6 text-xs text-[var(--color-muted-foreground)] md:flex-row md:items-center md:justify-between">
+          <span>
+            © {year} {publicEnv.NEXT_PUBLIC_SITE_NAME}. {t("footer.rights")}
+          </span>
+          <span className="flex items-center gap-3">
+            <CookieSettingsButton />
+            <span aria-hidden>·</span>
+            <span>Made with care in Greece</span>
+          </span>
+        </div>
+      </div>
+    </footer>
+  );
+}

@@ -1,0 +1,110 @@
+import type { Metadata, Viewport } from "next";
+import { Geist, Geist_Mono, Fraunces } from "next/font/google";
+import { NextIntlClientProvider, hasLocale } from "next-intl";
+import { getMessages, getTranslations, setRequestLocale } from "next-intl/server";
+import { notFound } from "next/navigation";
+import { Toaster } from "sonner";
+import { routing } from "@/i18n/routing";
+import { publicEnv } from "@/lib/env";
+import { CookieConsentClient } from "@/components/public/cookie-consent-mount";
+import { ConsentAwareAnalytics } from "@/components/public/analytics";
+import "../globals.css";
+
+const geistSans = Geist({
+  variable: "--font-geist-sans",
+  subsets: ["latin"],
+  display: "swap",
+});
+
+const geistMono = Geist_Mono({
+  variable: "--font-geist-mono",
+  subsets: ["latin"],
+  display: "swap",
+});
+
+const fraunces = Fraunces({
+  variable: "--font-fraunces",
+  subsets: ["latin"],
+  display: "swap",
+  axes: ["opsz"],
+});
+
+export const viewport: Viewport = {
+  themeColor: [
+    { media: "(prefers-color-scheme: light)", color: "#fbf9f4" },
+    { media: "(prefers-color-scheme: dark)", color: "#0b0c10" },
+  ],
+  width: "device-width",
+  initialScale: 1,
+  maximumScale: 5,
+};
+
+export const metadata: Metadata = {
+  metadataBase: new URL(publicEnv.NEXT_PUBLIC_SITE_URL),
+  title: {
+    default: publicEnv.NEXT_PUBLIC_SITE_NAME,
+    template: `%s · ${publicEnv.NEXT_PUBLIC_SITE_NAME}`,
+  },
+  applicationName: publicEnv.NEXT_PUBLIC_SITE_NAME,
+  authors: [{ name: publicEnv.NEXT_PUBLIC_SITE_NAME }],
+  creator: publicEnv.NEXT_PUBLIC_SITE_NAME,
+  publisher: publicEnv.NEXT_PUBLIC_SITE_NAME,
+  formatDetection: { telephone: false, email: false, address: false },
+  robots: {
+    index: true,
+    follow: true,
+    googleBot: {
+      index: true,
+      follow: true,
+      "max-snippet": -1,
+      "max-image-preview": "large",
+      "max-video-preview": -1,
+    },
+  },
+  icons: { icon: "/favicon.ico" },
+};
+
+export function generateStaticParams() {
+  return routing.locales.map((locale) => ({ locale }));
+}
+
+export default async function LocaleRootLayout({
+  children,
+  params,
+}: {
+  children: React.ReactNode;
+  params: Promise<{ locale: string }>;
+}) {
+  const { locale } = await params;
+  if (!hasLocale(routing.locales, locale)) notFound();
+  setRequestLocale(locale);
+
+  const messages = await getMessages();
+  const tCommon = await getTranslations({ locale, namespace: "common" });
+
+  return (
+    <html
+      lang={locale}
+      suppressHydrationWarning
+      className={`${geistSans.variable} ${geistMono.variable} ${fraunces.variable}`}
+    >
+      <body className="min-h-screen bg-background text-foreground">
+        <a
+          href="#main"
+          className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[100] focus:rounded-md focus:bg-[var(--color-foreground)] focus:px-3 focus:py-2 focus:text-sm focus:text-white"
+        >
+          {tCommon("skipToContent")}
+        </a>
+        <NextIntlClientProvider locale={locale} messages={messages}>
+          {children}
+          <CookieConsentClient />
+        </NextIntlClientProvider>
+        <Toaster position="top-center" richColors closeButton />
+        <ConsentAwareAnalytics
+          plausibleDomain={publicEnv.NEXT_PUBLIC_PLAUSIBLE_DOMAIN}
+          plausibleScriptUrl={publicEnv.NEXT_PUBLIC_PLAUSIBLE_SCRIPT_URL}
+        />
+      </body>
+    </html>
+  );
+}
