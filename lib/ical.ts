@@ -74,7 +74,7 @@ export function buildICalFeed(opts: {
   prodId?: string;
 }): string {
   const { propertyName, blocks } = opts;
-  const prodId = opts.prodId ?? "-//Aegean Stays//Property Calendar 1.0//EN";
+  const prodId = opts.prodId ?? "-//Messinian Stays//Property Calendar 1.0//EN";
 
   const events: EventAttributes[] = blocks.map((b) => {
     const start = parseDateOnly(b.start_date);

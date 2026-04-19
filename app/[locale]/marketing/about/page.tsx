@@ -105,10 +105,10 @@ export default async function AboutPage({
       <section className="border-b border-[var(--color-border)]">
         <div className="container-prose grid grid-cols-2 divide-x divide-[var(--color-border)] md:grid-cols-4">
           {[
-            { value: "47", label: locale === "el" ? "Ακίνητα" : "Properties" },
-            { value: "78%", label: locale === "el" ? "Μέση πληρότητα" : "Avg occupancy" },
-            { value: "4.9★", label: locale === "el" ? "Βαθμολογία" : "Rating" },
-            { value: "+34%", label: locale === "el" ? "Αύξηση εσόδων" : "Revenue uplift" },
+            { value: "14", label: locale === "el" ? "Μέρες έως live listing" : "Days to live listing" },
+            { value: "+38%", label: locale === "el" ? "Τυπική αύξηση εσόδων (αγορά Μεσσηνίας)" : "Typical revenue uplift (Messinia market)" },
+            { value: "8+", label: locale === "el" ? "OTA κανάλια, συγχρονισμένα" : "OTA channels, synced" },
+            { value: "100%", label: locale === "el" ? "Συμμόρφωση ΑΑΔΕ & myDATA" : "AADE & myDATA compliance" },
           ].map((s) => (
             <div key={s.label} className="px-6 py-8 text-center">
               <p className="text-3xl font-bold tracking-tight text-[var(--color-foreground)]">
@@ -136,20 +136,20 @@ export default async function AboutPage({
             <div className="mt-8 grid grid-cols-2 gap-px overflow-hidden rounded-2xl bg-[var(--color-border)]">
               {[
                 {
-                  n: "2021",
-                  l: locale === "el" ? "Ιδρύθηκε" : "Founded",
+                  n: "€0",
+                  l: locale === "el" ? "Setup fee — πληρώνεις μόνο όταν κερδίζεις" : "Setup fee — you pay only when you earn",
                 },
                 {
                   n: "8+",
-                  l: locale === "el" ? "OTA κανάλια" : "OTA channels",
+                  l: locale === "el" ? "OTA κανάλια, συγχρονισμένα" : "OTA channels, synced",
                 },
                 {
                   n: "6",
-                  l: locale === "el" ? "Περιοχές Μεσσηνίας" : "Messinia areas",
+                  l: locale === "el" ? "Περιοχές Μεσσηνίας" : "Areas in Messinia",
                 },
                 {
                   n: "24/7",
-                  l: locale === "el" ? "Guest support" : "Guest support",
+                  l: locale === "el" ? "Υποστήριξη επισκεπτών" : "Guest support",
                 },
               ].map((item) => (
                 <div

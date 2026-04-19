@@ -1,4 +1,4 @@
-# Aegean Stays — Airbnb management platform
+# Messinian Stays — Airbnb management platform
 
 Bilingual (EL/EN) **dual-surface** site (marketing + direct booking) plus an admin back-office for a Greek short-term rental management business. Built with Next.js 16 (App Router, Turbopack), React 19, Tailwind v4, Supabase, Viva Wallet and Resend.
 

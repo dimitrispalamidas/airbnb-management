@@ -44,9 +44,13 @@ export function LocalBusinessJsonLd() {
         address: {
           "@type": "PostalAddress",
           addressCountry: "GR",
-          addressLocality: "Athens",
+          addressRegion: "Messinia",
+          addressLocality: "Kalamata",
         },
-        areaServed: { "@type": "Country", name: "Greece" },
+        areaServed: [
+          { "@type": "AdministrativeArea", name: "Messinia" },
+          { "@type": "City", name: "Kalamata" },
+        ],
       }}
     />
   );

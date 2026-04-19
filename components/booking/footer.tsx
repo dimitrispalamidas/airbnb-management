@@ -53,7 +53,7 @@ export async function BookingFooter() {
                 href={marketingUrl(locale, "/contact")}
                 className="inline-flex items-center gap-1 hover:text-[var(--color-primary)]"
               >
-                {t("nav.owners")}
+                {t("nav.contact")}
                 <ArrowUpRight className="h-3 w-3" />
               </a>
             </li>

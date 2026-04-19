@@ -134,7 +134,10 @@ export function CalendarGrid({
           ].sort((a, b) => a.start - b.start);
 
           const lanes = packIntoLanes(segments);
-          const rowHeight = Math.max(1, lanes.length) * 26 + 16;
+          // Lane stack: bars start at top 8px, 22px tall, 26px per lane; +16px bottom padding.
+          const calendarBodyHeight = Math.max(1, lanes.length) * 26 + 16;
+          // Property column needs title + slug (~52px) + padding; calendar-only rows were ~42px and clipped text.
+          const rowHeight = Math.max(76, calendarBodyHeight);
 
           return (
             <div
@@ -143,16 +146,16 @@ export function CalendarGrid({
               style={{ gridTemplateColumns: `220px repeat(${totalDays}, minmax(34px, 1fr))` }}
             >
               <div
-                className="sticky left-0 z-10 flex flex-col justify-center gap-1 border-b border-r border-[var(--color-admin-border)] bg-[var(--color-admin-surface)] px-4 py-2"
-                style={{ height: rowHeight }}
+                className="sticky left-0 z-10 flex min-h-[76px] flex-col justify-center gap-1 border-b border-r border-[var(--color-admin-border)] bg-[var(--color-admin-surface)] px-4 py-2.5 leading-normal"
+                style={{ minHeight: rowHeight, height: rowHeight }}
               >
                 <Link
                   href={`/admin/properties/${property.id}`}
-                  className="line-clamp-1 text-sm font-medium text-[var(--color-admin-foreground)] hover:text-[var(--color-admin-accent)]"
+                  className="line-clamp-1 text-sm font-medium leading-snug text-[var(--color-admin-foreground)] hover:text-[var(--color-admin-accent)]"
                 >
                   {property.name?.en ?? property.name?.el ?? property.slug}
                 </Link>
-                <p className="truncate text-[10px] uppercase tracking-wider text-[var(--color-admin-muted-foreground)]">
+                <p className="truncate text-[10px] uppercase leading-normal tracking-wider text-[var(--color-admin-muted-foreground)]">
                   /{property.slug}
                 </p>
               </div>

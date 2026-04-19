@@ -2,7 +2,7 @@ import { ImageResponse } from "next/og";
 import { publicEnv } from "@/lib/env";
 
 export const runtime = "edge";
-export const alt = "Aegean Stays — Short-term rental management";
+export const alt = "Messinian Stays — Short-term rental management";
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 

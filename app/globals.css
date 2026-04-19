@@ -25,13 +25,15 @@
   --color-warning: #d97706;
   --color-danger: #dc2626;
 
-  --color-admin-bg: #0b0c10;
-  --color-admin-surface: #14161d;
-  --color-admin-border: #232634;
-  --color-admin-foreground: #e9eaee;
-  --color-admin-muted: #1a1d27;
-  --color-admin-muted-foreground: #8b90a3;
-  --color-admin-accent: #4f8cff;
+  /* Admin — light surface aligned with marketing (warm bg, navy text, coral accents) */
+  --color-admin-bg: #fbf9f4;
+  --color-admin-surface: #ffffff;
+  --color-admin-border: #e6e8ee;
+  --color-admin-foreground: #0b1220;
+  --color-admin-muted: #f6f7f9;
+  --color-admin-muted-foreground: #5b6577;
+  --color-admin-accent: #ff6b3d;
+  --color-admin-nav-active: #fff1ec;
 
   --font-sans: var(--font-geist-sans);
   --font-serif: var(--font-fraunces);
@@ -343,5 +345,5 @@
 .admin-scope {
   background: var(--color-admin-bg);
   color: var(--color-admin-foreground);
-  color-scheme: dark;
+  color-scheme: light;
 }

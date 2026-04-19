@@ -1,6 +1,6 @@
 {
   "common": {
-    "brand": "Aegean Stays",
+    "brand": "Messinian Stays",
     "skipToContent": "Skip to content",
     "tagline": "Stress-free short-term rental management",
     "loading": "Loading…",
@@ -31,10 +31,11 @@
     "journalTitle": "Journal",
     "journalSubtitle": "Notes, tips and dispatches from the field.",
     "contact": "Contact",
-    "owners": "For owners"
+    "owners": "For owners",
+    "admin": "Admin"
   },
   "footer": {
-    "tagline": "Professional short-term rental management across Greece.",
+    "tagline": "Hand-picked stays in Messinia and the Peloponnese — book online with secure checkout.",
     "explore": "Explore",
     "company": "Company",
     "legal": "Legal",
@@ -70,7 +71,7 @@
       }
     },
     "hero": {
-      "badge": "#1 in owner satisfaction in Messinia",
+      "badge": "Founding owners · Messinia 2025",
       "title": "Hand us your property.",
       "titleAccent": "Get back time and revenue.",
       "subtitle": "We handle photography, pricing, bookings, cleanings, guest support and tax compliance. You just collect at the end of the month.",
@@ -119,13 +120,13 @@
       "aade": "AADE Registry & myDATA compliant"
     },
     "stats": {
-      "kicker": "By the numbers",
-      "title": "Numbers that matter",
+      "kicker": "Our commitments",
+      "title": "Numbers we're accountable to",
       "items": {
-        "properties": { "value": "47", "label": "Properties under management" },
-        "occupancy": { "value": "78%", "label": "Average occupancy" },
-        "rating": { "value": "4.9★", "label": "Average guest rating" },
-        "uplift": { "value": "+34%", "label": "Average revenue uplift (vs. self-managed)" }
+        "launch": { "label": "Days from signing to live listing" },
+        "uplift": { "label": "Typical revenue uplift vs. self-managed (Messinia market)" },
+        "channels": { "label": "OTA channels, synced in real time" },
+        "compliance": { "label": "AADE & myDATA compliance per booking" }
       }
     },
     "services": {
@@ -202,30 +203,24 @@
       "cta": "See dashboard demo"
     },
     "testimonials": {
-      "kicker": "What owners say",
-      "title": "Real owners, real numbers",
-      "googleReviews": "47 Google reviews",
-      "airbnbReviews": "200+ Airbnb reviews",
+      "kicker": "Founding Owners",
+      "title": "We're looking for our first owners",
+      "subtitle": "We are a new company with deep knowledge of the Messinia market. The first properties that trust us receive our full personal involvement — and special partnership terms.",
       "items": {
-        "maria": {
-          "quote": "I self-managed the apartment for 2 years. Since they took over, my revenue is up 40% and I have zero stress. Monthly report, clean invoice, direct communication.",
-          "name": "Maria S.",
-          "role": "2BR apartment, Kalamata",
-          "uplift": "+40% revenue"
+        "founders": {
+          "title": "Founder involvement on every property",
+          "desc": "Our first properties are not assigned to 'the team' — we take full personal ownership, from the photoshoot to the very first guest check-in."
         },
-        "kostas": {
-          "quote": "I have a villa in Stoupa and live in Athens. Self-managing wasn't an option. Setup in 10 days, I come out ahead even after their fee.",
-          "name": "Kostas P.",
-          "role": "4BR villa, Stoupa",
-          "uplift": "92% occupancy"
+        "rate": {
+          "title": "Founding rate — locked in for 3 years",
+          "desc": "The first owners' fee is locked at our lowest tier for three years, regardless of any future pricing changes."
         },
-        "elena": {
-          "quote": "I really value how seriously they take the tax side. I know everything is properly filed with the AADE registry and myDATA. I don't need an accountant for this.",
-          "name": "Elena V.",
-          "role": "Maisonette, Kardamyli",
-          "uplift": "AADE ✓"
+        "transparency": {
+          "title": "Open-book from day one",
+          "desc": "Dashboard, monthly reports, open accounting. Every booking and every euro visible in real time — no asterisks, no surprises."
         }
-      }
+      },
+      "cta": "Express interest"
     },
     "compliance": {
       "kicker": "Greek compliance",
@@ -352,8 +347,8 @@
     },
     "featured": {
       "kicker": "Stays",
-      "title": "Selected properties",
-      "subtitle": "A glimpse of the homes we manage across Greece."
+      "title": "Selected stays",
+      "subtitle": "Unique places to unwind — comfort, location and warm hospitality."
     },
     "testimonials": {
       "kicker": "What they say",
@@ -424,7 +419,7 @@
     "story": {
       "title": "Our story",
       "p1": "We started with one property in Kalamata and the conviction that short-term rental management could be done professionally, ethically and profitably.",
-      "p2": "Today we manage properties in Kalamata, Stoupa, Kardamyli, Koroni, Pylos and Finikounta — with the same attention to detail we had on day one."
+      "p2": "We're now building our network across Kalamata, Stoupa, Kardamyli, Koroni, Pylos and Finikounta — looking for owners who share the same vision for professional hospitality."
     },
     "values": {
       "title": "What makes us different",
@@ -463,7 +458,18 @@
   },
   "properties": {
     "title": "Stays",
-    "subtitle": "Discover the properties we manage — with live availability.",
+    "subtitle": "Find your perfect stay — real-time availability and secure online booking.",
+    "heroBadge": "Book instantly",
+    "heroSearchCity": "Destination",
+    "heroSearchDates": "Dates",
+    "heroSearchGuests": "Guests",
+    "bookingCtaTitle": "Ready to book?",
+    "bookingCtaSubtitle": "Pick your dates, see the total and pay securely in a few steps.",
+    "searchCta": "Search",
+    "heroClearDates": "Clear",
+    "heroDatesDone": "Done",
+    "searchDatesBanner": "Trip dates",
+    "clearTripDates": "Remove dates",
     "filters": {
       "city": "City",
       "guests": "Guests",
@@ -542,6 +548,8 @@
     "calendarLegendSelected": "Selected",
     "tryOtherDates": "Try different dates",
     "estimatedTotal": "Estimated total",
+    "noChargeYet": "You won't be charged yet",
+    "freeCancellation": "Free cancellation",
     "success": {
       "title": "Booking confirmed",
       "subtitle": "Thank you! Your reservation has been received and a confirmation email is on its way.",
@@ -578,7 +586,7 @@
       "sections": {
         "controller": {
           "title": "Data controller",
-          "body": "Aegean Stays is the data controller for personal information collected on this website. You can reach us at the contact email below."
+          "body": "Messinian Stays is the data controller for personal information collected on this website. You can reach us at the contact email below."
         },
         "data": {
           "title": "What we collect",
@@ -628,7 +636,7 @@
         },
         "law": {
           "title": "Governing law",
-          "body": "These terms are governed by Greek law. Disputes are subject to the courts of Athens."
+          "body": "These terms are governed by Greek law. Disputes are subject to the courts of Kalamata."
         }
       }
     },

@@ -27,7 +27,7 @@ export function AuthCard({
           </p>
         </div>
 
-        <div className="rounded-2xl border border-[var(--color-admin-border)] bg-[var(--color-admin-surface)] p-7 shadow-2xl shadow-black/40">
+        <div className="rounded-2xl border border-[var(--color-admin-border)] bg-[var(--color-admin-surface)] p-7 shadow-[var(--shadow-card)]">
           <h1 className="font-serif text-2xl tracking-tight">{title}</h1>
           {subtitle ? (
             <p className="mt-1 text-sm text-[var(--color-admin-muted-foreground)]">

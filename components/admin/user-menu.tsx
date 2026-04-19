@@ -69,7 +69,7 @@ export function UserMenu({
         <Dropdown.Content
           align="end"
           sideOffset={8}
-          className="z-50 min-w-56 rounded-xl border border-[var(--color-admin-border)] bg-[var(--color-admin-surface)] p-1.5 text-sm shadow-2xl shadow-black/40"
+          className="z-50 min-w-56 rounded-xl border border-[var(--color-admin-border)] bg-[var(--color-admin-surface)] p-1.5 text-sm shadow-[var(--shadow-float)]"
         >
           <div className="px-3 py-2">
             <p className="text-sm font-medium text-[var(--color-admin-foreground)]">

@@ -17,7 +17,7 @@ const geistMono = Geist_Mono({
 });
 
 export const viewport: Viewport = {
-  themeColor: "#0b0c10",
+  themeColor: "#fbf9f4",
   width: "device-width",
   initialScale: 1,
 };
@@ -48,7 +48,7 @@ export default function AdminRootLayout({
         suppressHydrationWarning
       >
         {children}
-        <Toaster position="top-right" theme="dark" richColors closeButton />
+        <Toaster position="top-right" theme="light" richColors closeButton />
       </body>
     </html>
   );

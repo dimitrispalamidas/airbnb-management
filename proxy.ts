@@ -2,7 +2,7 @@ import createIntlMiddleware from "next-intl/middleware";
 import { type NextRequest, NextResponse } from "next/server";
 import { routing } from "./i18n/routing";
 import { updateSession } from "./lib/supabase/middleware";
-import { surfaceForHost } from "./lib/urls";
+import { surfaceForRequest } from "./lib/urls";
 
 const intlMiddleware = createIntlMiddleware(routing);
 
@@ -63,7 +63,7 @@ export default async function proxy(request: NextRequest) {
     return intlResponse;
   }
 
-  const surface = surfaceForHost(request.headers.get("host"));
+  const surface = surfaceForRequest(request.headers.get("host"), pathname);
   const localePrefix = localeMatch[0];
   const rest = pathname.slice(localePrefix.length);
   const rewrittenPath = `${localePrefix}/${surface}${rest}`;

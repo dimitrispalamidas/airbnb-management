@@ -54,8 +54,8 @@ export const POSTS: BlogPost[] = [
     slug: "welcome",
     date: "2026-04-18",
     title: {
-      el: "Καλώς ήρθατε στο journal της Aegean Stays",
-      en: "Welcome to the Aegean Stays journal",
+      el: "Καλώς ήρθατε στο journal της Messinian Stays",
+      en: "Welcome to the Messinian Stays journal",
     },
     excerpt: {
       el: "Γιατί ξεκινήσαμε ένα blog για την βραχυχρόνια μίσθωση και τι θα βρείτε εδώ.",

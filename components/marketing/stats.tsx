@@ -3,10 +3,10 @@ import { StatsGrid } from "./stats-grid";
 
 // numeric config to drive animated counters
 const STAT_CONFIG = [
-  { key: "properties", prefix: "", value: 47, suffix: "+", decimals: 0 },
-  { key: "occupancy", prefix: "", value: 78, suffix: "%", decimals: 0 },
-  { key: "rating", prefix: "", value: 4.9, suffix: "★", decimals: 1 },
-  { key: "uplift", prefix: "+", value: 34, suffix: "%", decimals: 0 },
+  { key: "launch", prefix: "", value: 14, suffix: "", decimals: 0 },
+  { key: "uplift", prefix: "+", value: 38, suffix: "%", decimals: 0 },
+  { key: "channels", prefix: "", value: 8, suffix: "+", decimals: 0 },
+  { key: "compliance", prefix: "", value: 100, suffix: "%", decimals: 0 },
 ] as const;
 
 export async function StatsSection() {

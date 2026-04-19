@@ -14,11 +14,13 @@ export function MobileNav({
   ownersLabel,
   propertiesLabel,
   propertiesHref,
+  adminLabel,
 }: {
   links: readonly NavLink[];
   ownersLabel: string;
   propertiesLabel?: string;
   propertiesHref?: string;
+  adminLabel?: string;
 }) {
   const [open, setOpen] = React.useState(false);
 
@@ -72,6 +74,15 @@ export function MobileNav({
                   {propertiesLabel}
                   <ArrowUpRight className="h-5 w-5" />
                 </span>
+              </a>
+            ) : null}
+            {adminLabel ? (
+              <a
+                href="/admin"
+                onClick={() => setOpen(false)}
+                className="rounded-2xl px-4 py-3 text-2xl font-semibold tracking-tight text-[var(--color-foreground)] transition-colors hover:bg-[var(--color-muted)]"
+              >
+                {adminLabel}
               </a>
             ) : null}
           </nav>

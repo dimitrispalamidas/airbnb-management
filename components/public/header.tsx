@@ -67,6 +67,7 @@ export async function Header() {
           propertiesHref={propertiesHref}
           valuationLabel={t("marketing.header.valuation")}
           propertiesLabel={t("nav.properties")}
+          adminLabel={t("nav.admin")}
           servicesLabel={t("nav.services")}
           blogLabel={t("nav.blog")}
           aboutLabel={t("nav.about")}
@@ -85,6 +86,7 @@ export async function Header() {
           ownersLabel={t("marketing.header.valuation")}
           propertiesLabel={t("nav.properties")}
           propertiesHref={propertiesHref}
+          adminLabel={t("nav.admin")}
         />
       </div>
     </header>

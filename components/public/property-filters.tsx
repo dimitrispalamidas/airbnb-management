@@ -1,11 +1,14 @@
 "use client";
 
 import * as React from "react";
+import { format, parseISO } from "date-fns";
+import { el as elLocale, enUS } from "date-fns/locale";
 import { useRouter, usePathname } from "@/i18n/navigation";
 import { useSearchParams } from "next/navigation";
-import { useTranslations } from "next-intl";
+import { useLocale, useTranslations } from "next-intl";
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
+import type { Locale } from "@/lib/supabase/types";
 
 type Props = {
   cities: string[];
@@ -19,11 +22,19 @@ export function PropertyFilters({ cities }: Props) {
   const pathname = usePathname();
   const searchParams = useSearchParams();
   const t = useTranslations("properties");
+  const locale = useLocale() as Locale;
+  const dfnsLocale = locale === "el" ? elLocale : enUS;
 
   const currentCity = searchParams.get("city") ?? "";
   const currentGuests = Number(searchParams.get("guests") ?? "0");
   const currentBedrooms = Number(searchParams.get("bedrooms") ?? "0");
-  const hasFilters = currentCity || currentGuests || currentBedrooms;
+  const checkIn = searchParams.get("check_in") ?? "";
+  const checkOut = searchParams.get("check_out") ?? "";
+  const hasFilters =
+    currentCity ||
+    currentGuests ||
+    currentBedrooms ||
+    (checkIn && checkOut);
 
   const setParam = React.useCallback(
     (key: string, value: string | null) => {
@@ -38,8 +49,42 @@ export function PropertyFilters({ cities }: Props) {
     [pathname, router, searchParams],
   );
 
+  const tripDatesLine =
+    checkIn && checkOut
+      ? (() => {
+          try {
+            const a = format(parseISO(checkIn), "d MMM", { locale: dfnsLocale });
+            const b = format(parseISO(checkOut), "d MMM yyyy", {
+              locale: dfnsLocale,
+            });
+            return `${a} → ${b}`;
+          } catch {
+            return `${checkIn} → ${checkOut}`;
+          }
+        })()
+      : null;
+
   return (
     <div className="flex flex-col gap-6 rounded-2xl border border-[var(--color-border)] bg-[var(--color-card)] p-6">
+      {tripDatesLine ? (
+        <div className="rounded-xl border border-[var(--color-border)] bg-[var(--color-muted)]/50 p-4">
+          <p className="kicker mb-1">{t("searchDatesBanner")}</p>
+          <p className="text-sm font-medium text-[var(--color-foreground)]">
+            {tripDatesLine}
+          </p>
+          <button
+            type="button"
+            className="mt-2 text-xs text-[var(--color-muted-foreground)] underline-offset-2 hover:text-[var(--color-foreground)] hover:underline"
+            onClick={() => {
+              setParam("check_in", null);
+              setParam("check_out", null);
+            }}
+          >
+            {t("clearTripDates")}
+          </button>
+        </div>
+      ) : null}
+
       <FilterGroup label={t("filters.city")}>
         <FilterChip
           active={!currentCity}

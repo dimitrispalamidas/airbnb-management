@@ -84,8 +84,8 @@ export function SidebarNav({ role }: { role: UserRole }) {
                       className={cn(
                         "flex items-center gap-3 rounded-lg px-3 py-2 text-sm transition-colors",
                         active
-                          ? "bg-[var(--color-admin-muted)] text-[var(--color-admin-foreground)]"
-                          : "text-[var(--color-admin-muted-foreground)] hover:bg-[var(--color-admin-muted)]/60 hover:text-[var(--color-admin-foreground)]",
+                          ? "bg-[var(--color-admin-nav-active)] font-medium text-[var(--color-primary)]"
+                          : "text-[var(--color-admin-muted-foreground)] hover:bg-[var(--color-admin-muted)] hover:text-[var(--color-admin-foreground)]",
                       )}
                     >
                       <Icon className="h-4 w-4" />

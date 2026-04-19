@@ -47,6 +47,7 @@ type NavMenuProps = {
   propertiesHref: string;
   valuationLabel: string;
   propertiesLabel: string;
+  adminLabel: string;
   blogLabel: string;
   aboutLabel: string;
   contactLabel: string;
@@ -63,6 +64,7 @@ export function NavMenu({
   propertiesHref,
   valuationLabel,
   propertiesLabel,
+  adminLabel,
   blogLabel,
   aboutLabel,
   contactLabel,
@@ -177,6 +179,17 @@ export function NavMenu({
             >
               {propertiesLabel}
               <ArrowUpRight className="h-3.5 w-3.5" />
+            </a>
+          </NavigationMenu.Link>
+        </NavigationMenu.Item>
+
+        <NavigationMenu.Item>
+          <NavigationMenu.Link asChild>
+            <a
+              href="/admin"
+              className="ml-0.5 inline-flex items-center rounded-full px-3 py-1.5 text-sm text-[var(--color-foreground)]/80 transition-colors hover:bg-[var(--color-muted)] hover:text-[var(--color-foreground)]"
+            >
+              {adminLabel}
             </a>
           </NavigationMenu.Link>
         </NavigationMenu.Item>

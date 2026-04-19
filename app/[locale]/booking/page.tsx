@@ -3,12 +3,14 @@ import Image from "next/image";
 import { hasLocale } from "next-intl";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { notFound } from "next/navigation";
-import { ArrowRight, Search } from "lucide-react";
+import { ArrowRight } from "lucide-react";
 import { routing } from "@/i18n/routing";
 import { Link } from "@/i18n/navigation";
 import { Button } from "@/components/ui/button";
-import { FeaturedProperties } from "@/components/sections/featured-properties";
+import { BookingHeroSearch } from "@/components/booking/hero-search";
+import { FeaturedProperties } from "@/components/booking/featured-properties";
 import { OrganizationJsonLd } from "@/components/seo/json-ld";
+import { listCities } from "@/lib/queries/properties";
 import { bookingUrl } from "@/lib/urls";
 
 export async function generateMetadata({
@@ -51,6 +53,7 @@ export default async function BookingHomePage({
 
   const t = await getTranslations("properties");
   const tCommon = await getTranslations("common");
+  const cities = await listCities();
 
   return (
     <>
@@ -66,22 +69,21 @@ export default async function BookingHomePage({
             sizes="100vw"
             className="object-cover"
           />
-          <div className="absolute inset-0 bg-gradient-to-b from-black/30 via-black/20 to-[var(--color-background)]" />
+          <div className="absolute inset-0 bg-gradient-to-b from-black/50 via-black/35 to-[var(--color-background)]" />
         </div>
 
-        <div className="container-prose flex min-h-[72vh] flex-col justify-end pb-16 pt-32 md:pb-24">
-          <h1 className="editorial-h1 max-w-4xl text-white">{t("title")}</h1>
-          <p className="mt-6 max-w-xl text-base leading-relaxed text-white/90 md:text-lg">
+        <div className="container-prose flex min-h-[min(88vh,920px)] flex-col justify-end pb-14 pt-28 md:pb-20 md:pt-36">
+          <p className="mb-4 inline-flex w-fit items-center rounded-full border border-white/25 bg-white/10 px-3 py-1.5 text-[11px] font-semibold uppercase tracking-[0.14em] text-white/95 backdrop-blur-sm">
+            {t("heroBadge")}
+          </p>
+          <h1 className="editorial-h1 max-w-4xl text-white drop-shadow-sm">
+            {t("title")}
+          </h1>
+          <p className="mt-5 max-w-2xl text-base leading-relaxed text-white/92 md:text-lg">
             {t("subtitle")}
           </p>
-          <div className="mt-10 flex flex-wrap items-center gap-3">
-            <Button asChild size="lg" variant="accent">
-              <Link href="/properties">
-                <Search className="h-4 w-4" />
-                {tCommon("viewAll")}
-              </Link>
-            </Button>
-          </div>
+
+          <BookingHeroSearch cities={cities} />
         </div>
       </section>
 
@@ -94,10 +96,10 @@ export default async function BookingHomePage({
             <div className="relative flex flex-col items-start gap-8 md:flex-row md:items-center md:justify-between">
               <div className="max-w-xl">
                 <h2 className="editorial-h2 text-[var(--color-primary-foreground)]">
-                  {t("title")}
+                  {t("bookingCtaTitle")}
                 </h2>
                 <p className="mt-4 text-base text-white/85 md:text-lg">
-                  {t("subtitle")}
+                  {t("bookingCtaSubtitle")}
                 </p>
               </div>
               <Button asChild size="lg" variant="accent">

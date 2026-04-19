@@ -10,7 +10,7 @@ const publicSchema = z.object({
   NEXT_PUBLIC_SITE_URL: emptyToUndefined(
     z.string().url().default("http://localhost:3000"),
   ),
-  NEXT_PUBLIC_SITE_NAME: emptyToUndefined(z.string().default("Aegean Stays")),
+  NEXT_PUBLIC_SITE_NAME: emptyToUndefined(z.string().default("Messinian Stays")),
   NEXT_PUBLIC_COMPANY_EMAIL: emptyToUndefined(
     z.string().email().default("hello@example.com"),
   ),
@@ -48,7 +48,7 @@ const serverSchema = publicSchema.extend({
   VIVA_WEBHOOK_VERIFICATION_KEY: emptyToUndefined(z.string().optional()),
   RESEND_API_KEY: emptyToUndefined(z.string().optional()),
   RESEND_FROM: emptyToUndefined(
-    z.string().default("Aegean Stays <noreply@example.com>"),
+    z.string().default("Messinian Stays <noreply@example.com>"),
   ),
   ADMIN_NOTIFY_EMAIL: emptyToUndefined(
     z.string().email().default("admin@example.com"),

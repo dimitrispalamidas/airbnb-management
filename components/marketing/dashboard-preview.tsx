@@ -75,14 +75,14 @@ export async function DashboardPreview() {
                   {/* big metric */}
                   <div className="md:col-span-3">
                     <p className="text-xs text-[var(--color-muted-foreground)]">
-                      Έσοδα Οκτωβρίου 2025
+                      Έσοδα Μαΐου 2026 · Καλαμάτα · Μεσσηνία
                     </p>
                     <p className="mt-1 text-4xl font-semibold tabular-nums">
-                      €4.820
+                      €5.180
                     </p>
                     <div className="mt-2 inline-flex items-center gap-1 rounded-full bg-[var(--color-tint-mint)] px-2.5 py-1 text-xs font-medium text-emerald-700">
                       <TrendingUp className="h-3 w-3" />
-                      +18% vs Σεπτ
+                      +14% vs Απρ
                     </div>
                     {/* fake chart */}
                     <div className="mt-4 flex h-24 items-end gap-1.5 rounded-xl bg-[var(--color-muted)] p-3">
@@ -102,7 +102,7 @@ export async function DashboardPreview() {
                       Πληρότητα
                     </p>
                     <p className="mt-1 text-xl font-semibold tabular-nums">
-                      82%
+                      79%
                     </p>
                   </div>
                   <div className="rounded-xl border border-[var(--color-border)] p-4">
@@ -110,7 +110,7 @@ export async function DashboardPreview() {
                       ADR
                     </p>
                     <p className="mt-1 text-xl font-semibold tabular-nums">
-                      €124
+                      €108
                     </p>
                   </div>
                   <div className="rounded-xl border border-[var(--color-border)] p-4">
@@ -129,25 +129,49 @@ export async function DashboardPreview() {
                     </p>
                     <ul className="space-y-2.5">
                       {[
-                        { g: "Anna L.", d: "23-27 Οκτ", a: "€520", c: "Airbnb" },
-                        { g: "Marc D.", d: "30 Οκτ - 3 Νοε", a: "€640", c: "Booking" },
-                        { g: "Sofia P.", d: "8-12 Νοε", a: "€480", c: "Direct" },
+                        {
+                          g: "Thomas K.",
+                          area: "Μεζονέτα · Στούπα",
+                          d: "23–27 Μαΐ",
+                          a: "€520",
+                          c: "Airbnb",
+                        },
+                        {
+                          g: "Claire M.",
+                          area: "Βίλα · Καρδαμύλη",
+                          d: "30 Μαΐ – 3 Ιουν",
+                          a: "€640",
+                          c: "Booking",
+                        },
+                        {
+                          g: "Μαρία Κ.",
+                          area: "Διαμέρισμα · κέντρο Καλαμάτας",
+                          d: "8–12 Ιουν",
+                          a: "€480",
+                          c: "Direct",
+                        },
                       ].map((row, i) => (
-                        <li key={i} className="flex items-center justify-between gap-3 text-sm">
-                          <span className="flex items-center gap-2">
-                            <CheckCircle2 className="h-4 w-4 text-emerald-500" />
-                            <span className="font-medium">{row.g}</span>
-                            <span className="text-[var(--color-muted-foreground)]">
-                              · {row.d}
+                        <li
+                          key={i}
+                          className="flex flex-col gap-1 border-b border-[var(--color-border)] pb-2.5 text-sm last:border-0 last:pb-0 sm:flex-row sm:items-center sm:justify-between sm:gap-3"
+                        >
+                          <span className="min-w-0">
+                            <span className="flex flex-wrap items-center gap-x-2 gap-y-0.5">
+                              <CheckCircle2 className="h-4 w-4 shrink-0 text-emerald-500" />
+                              <span className="font-medium">{row.g}</span>
+                              <span className="text-[var(--color-muted-foreground)]">
+                                · {row.d}
+                              </span>
+                            </span>
+                            <span className="mt-0.5 block pl-6 text-xs text-[var(--color-muted-foreground)]">
+                              {row.area}
                             </span>
                           </span>
-                          <span className="flex items-center gap-3">
+                          <span className="flex shrink-0 items-center justify-end gap-3 pl-6 sm:pl-0">
                             <span className="text-xs text-[var(--color-muted-foreground)]">
                               {row.c}
                             </span>
-                            <span className="font-semibold tabular-nums">
-                              {row.a}
-                            </span>
+                            <span className="font-semibold tabular-nums">{row.a}</span>
                           </span>
                         </li>
                       ))}
