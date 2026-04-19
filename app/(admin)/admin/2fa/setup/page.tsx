@@ -4,8 +4,9 @@ import { createSupabaseServerClient } from "@/lib/supabase/server";
 import { AuthCard } from "@/components/admin/auth-card";
 import { MfaSetup } from "@/components/admin/mfa-setup";
 import { LogoutLink } from "@/components/admin/logout-link";
+import { AD } from "@/lib/admin/strings";
 
-export const metadata: Metadata = { title: "Set up two-factor" };
+export const metadata: Metadata = { title: AD.meta.mfaSetup };
 
 export default async function MfaSetupPage() {
   const supabase = await createSupabaseServerClient();
@@ -20,9 +21,9 @@ export default async function MfaSetupPage() {
 
   return (
     <AuthCard
-      title="Set up two-factor authentication"
-      subtitle="Scan the QR with Google Authenticator, 1Password, Authy, or similar."
-      footer={<LogoutLink>Sign out</LogoutLink>}
+      title={AD.auth.mfaSetupCardTitle}
+      subtitle={AD.auth.mfaSetupCardSubtitle}
+      footer={<LogoutLink>{AD.userMenu.signOut}</LogoutLink>}
     >
       <MfaSetup />
     </AuthCard>

@@ -5,8 +5,13 @@ import { toast } from "sonner";
 import { Check } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
-import { AMENITY_KEYS, AMENITY_LABELS_EN, type AmenityKey } from "@/lib/amenities";
+import {
+  AMENITY_KEYS,
+  AMENITY_LABELS_EL,
+  type AmenityKey,
+} from "@/lib/amenities";
 import { updateAmenities } from "@/app/actions/properties";
+import { AD } from "@/lib/admin/strings";
 
 export function AmenityPicker({
   propertyId,
@@ -35,9 +40,9 @@ export function AmenityPicker({
       const result = await updateAmenities(propertyId, Array.from(picked));
       if (result.ok) {
         initialRef.current = picked.size;
-        toast.success("Amenities updated.");
+        toast.success(AD.amenityPicker.saved);
       } else {
-        toast.error("Could not save amenities.");
+        toast.error(AD.amenityPicker.saveFailed);
       }
     });
   }
@@ -59,7 +64,7 @@ export function AmenityPicker({
                     : "border-[var(--color-admin-border)] bg-[var(--color-admin-muted)] text-[var(--color-admin-muted-foreground)] hover:text-[var(--color-admin-foreground)]",
                 )}
               >
-                {AMENITY_LABELS_EN[key]}
+                {AMENITY_LABELS_EL[key]}
                 {active ? (
                   <Check className="h-4 w-4 text-[var(--color-admin-accent)]" />
                 ) : null}
@@ -70,7 +75,7 @@ export function AmenityPicker({
       </ul>
       <div className="flex justify-end">
         <Button type="button" size="sm" onClick={save} disabled={pending}>
-          {pending ? "Saving…" : "Save amenities"}
+          {pending ? AD.common.saving : AD.amenityPicker.save}
         </Button>
       </div>
     </div>

@@ -5,8 +5,9 @@ import { requireRole } from "@/lib/auth";
 import { listBookingProperties } from "@/lib/queries/admin-bookings";
 import { PageHeader } from "@/components/admin/page-header";
 import { BookingForm } from "@/components/admin/booking-form";
+import { AD } from "@/lib/admin/strings";
 
-export const metadata: Metadata = { title: "New booking" };
+export const metadata: Metadata = { title: AD.meta.bookingNew };
 export const dynamic = "force-dynamic";
 
 export default async function NewBookingPage() {
@@ -18,18 +19,18 @@ export default async function NewBookingPage() {
       <div className="space-y-6">
         <PageHeader
           crumbs={[
-            { label: "Bookings", href: "/admin/bookings" },
-            { label: "New" },
+            { label: AD.crumbs.bookings, href: "/admin/bookings" },
+            { label: AD.crumbs.new },
           ]}
-          title="New booking"
+          title={AD.bookings.new}
         />
         <div className="rounded-xl border border-dashed border-[var(--color-admin-border)] bg-[var(--color-admin-surface)] px-6 py-12 text-center text-sm text-[var(--color-admin-muted-foreground)]">
-          Activate at least one property before creating a booking.{" "}
+          {AD.bookings.needActiveProperty}{" "}
           <Link
             href="/admin/properties"
             className="text-[var(--color-admin-accent)] hover:underline"
           >
-            Go to properties →
+            {AD.bookings.goToProperties}
           </Link>
         </div>
       </div>
@@ -40,11 +41,11 @@ export default async function NewBookingPage() {
     <div className="space-y-6">
       <PageHeader
         crumbs={[
-          { label: "Bookings", href: "/admin/bookings" },
-          { label: "New" },
+          { label: AD.crumbs.bookings, href: "/admin/bookings" },
+          { label: AD.crumbs.new },
         ]}
-        title="New booking"
-        description="Manual booking entry for direct, returning or external guests."
+        title={AD.bookings.new}
+        description={AD.bookings.newDescription}
       />
       <BookingForm mode="create" properties={properties} />
     </div>

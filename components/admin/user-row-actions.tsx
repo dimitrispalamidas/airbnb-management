@@ -10,14 +10,15 @@ import {
   type ActionState,
 } from "@/app/actions/users";
 import type { UserRole } from "@/lib/supabase/types";
+import { AD, adminRoleLabel } from "@/lib/admin/strings";
 
 const INITIAL: ActionState = { ok: false };
 
 const ERROR_MAP: Record<string, string> = {
-  cannot_demote_self: "You can't demote yourself.",
-  cannot_delete_self: "You can't delete yourself.",
-  validation_error: "Invalid input.",
-  server_error: "Action failed. Try again.",
+  cannot_demote_self: AD.userRowActions.errors.cannot_demote_self,
+  cannot_delete_self: AD.userRowActions.errors.cannot_delete_self,
+  validation_error: AD.userRowActions.errors.validation_error,
+  server_error: AD.userRowActions.errors.server_error,
 };
 
 export function UserRoleSelect({
@@ -35,11 +36,13 @@ export function UserRoleSelect({
   React.useEffect(() => {
     if (state === INITIAL) return;
     if (state.ok) {
-      toast.success("Role updated.");
+      toast.success(AD.userRowActions.roleUpdated);
     } else if (state.message) {
-      toast.error(ERROR_MAP[state.message] ?? "Something went wrong.");
+      toast.error(ERROR_MAP[state.message] ?? AD.userRowActions.genericError);
     }
   }, [state]);
+
+  const roles: UserRole[] = ["admin", "staff", "cleaner"];
 
   return (
     <form ref={formRef} action={formAction} className="inline-flex">
@@ -53,9 +56,11 @@ export function UserRoleSelect({
         }}
         className="h-8 rounded-md border border-[var(--color-admin-border)] bg-[var(--color-admin-muted)] px-2 text-xs text-[var(--color-admin-foreground)] disabled:opacity-50"
       >
-        <option value="admin">Admin</option>
-        <option value="staff">Staff</option>
-        <option value="cleaner">Cleaner</option>
+        {roles.map((r) => (
+          <option key={r} value={r}>
+            {adminRoleLabel(r)}
+          </option>
+        ))}
       </select>
     </form>
   );
@@ -75,9 +80,9 @@ export function DeleteUserButton({
   React.useEffect(() => {
     if (state === INITIAL) return;
     if (state.ok) {
-      toast.success("User deleted.");
+      toast.success(AD.userRowActions.userDeleted);
     } else if (state.message) {
-      toast.error(ERROR_MAP[state.message] ?? "Something went wrong.");
+      toast.error(ERROR_MAP[state.message] ?? AD.userRowActions.genericError);
     }
   }, [state]);
 
@@ -85,7 +90,11 @@ export function DeleteUserButton({
     <form
       action={formAction}
       onSubmit={(e) => {
-        if (!confirm(`Delete ${email}? This cannot be undone.`)) {
+        if (
+          !confirm(
+            AD.userRowActions.deleteConfirm.replace("{email}", email),
+          )
+        ) {
           e.preventDefault();
         }
       }}
@@ -95,7 +104,7 @@ export function DeleteUserButton({
         type="submit"
         disabled={disabled || pending}
         className="inline-flex h-8 w-8 items-center justify-center rounded-md text-[var(--color-admin-muted-foreground)] transition-colors hover:bg-[var(--color-admin-muted)] hover:text-[var(--color-danger)] disabled:opacity-30"
-        aria-label={`Delete ${email}`}
+        aria-label={AD.userRowActions.deleteAria.replace("{email}", email)}
       >
         <Trash2 className="h-4 w-4" />
       </button>

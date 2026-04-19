@@ -16,6 +16,7 @@ import {
   type ActionState,
 } from "@/app/actions/cleaning-tasks";
 import type { Assignee, TaskPropertyRef } from "@/lib/queries/admin-tasks";
+import { AD, adminRoleLabel } from "@/lib/admin/strings";
 
 const INITIAL: ActionState = { ok: false };
 
@@ -36,12 +37,12 @@ export function NewTaskDialog({
   React.useEffect(() => {
     if (state === INITIAL) return;
     if (state.ok) {
-      toast.success("Task scheduled.");
+      toast.success(AD.newTaskDialog.success);
       formRef.current?.reset();
       const id = setTimeout(() => setOpen(false), 0);
       return () => clearTimeout(id);
     }
-    if (state.message) toast.error("Could not create task.");
+    if (state.message) toast.error(AD.newTaskDialog.createFailed);
   }, [state]);
 
   return (
@@ -49,7 +50,7 @@ export function NewTaskDialog({
       <Dialog.Trigger asChild>
         <Button size="sm">
           <Plus className="h-4 w-4" />
-          New task
+          {AD.newTaskDialog.trigger}
         </Button>
       </Dialog.Trigger>
       <Dialog.Portal>
@@ -60,10 +61,10 @@ export function NewTaskDialog({
         >
           <div className="flex items-center justify-between">
             <Dialog.Title className="font-serif text-xl">
-              New cleaning task
+              {AD.newTaskDialog.title}
             </Dialog.Title>
             <Dialog.Close
-              aria-label="Close"
+              aria-label={AD.common.close}
               className="inline-flex h-8 w-8 items-center justify-center rounded-md hover:bg-[var(--color-admin-muted)]"
             >
               <X className="h-4 w-4" />
@@ -75,7 +76,7 @@ export function NewTaskDialog({
             action={formAction}
             className="mt-5 space-y-4"
           >
-            <Field label="Property" htmlFor="property_id">
+            <Field label={AD.newTaskDialog.property} htmlFor="property_id">
               <select
                 id="property_id"
                 name="property_id"
@@ -89,7 +90,7 @@ export function NewTaskDialog({
                 ))}
               </select>
             </Field>
-            <Field label="Scheduled date" htmlFor="scheduled_date">
+            <Field label={AD.newTaskDialog.scheduledDate} htmlFor="scheduled_date">
               <input
                 id="scheduled_date"
                 name="scheduled_date"
@@ -98,22 +99,25 @@ export function NewTaskDialog({
                 className={adminInputClass}
               />
             </Field>
-            <Field label="Assignee (optional)" htmlFor="assigned_to">
+            <Field
+              label={AD.newTaskDialog.assigneeOptional}
+              htmlFor="assigned_to"
+            >
               <select
                 id="assigned_to"
                 name="assigned_to"
                 defaultValue=""
                 className={adminInputClass}
               >
-                <option value="">Unassigned</option>
+                <option value="">{AD.newTaskDialog.unassigned}</option>
                 {assignees.map((a) => (
                   <option key={a.id} value={a.id}>
-                    {a.full_name} · {a.role}
+                    {a.full_name} · {adminRoleLabel(a.role)}
                   </option>
                 ))}
               </select>
             </Field>
-            <Field label="Notes (optional)" htmlFor="notes">
+            <Field label={AD.newTaskDialog.notesOptional} htmlFor="notes">
               <textarea
                 id="notes"
                 name="notes"
@@ -125,11 +129,11 @@ export function NewTaskDialog({
             <div className="flex justify-end gap-2 pt-2">
               <Dialog.Close asChild>
                 <Button type="button" variant="ghost" size="sm">
-                  Cancel
+                  {AD.newTaskDialog.cancel}
                 </Button>
               </Dialog.Close>
               <Button type="submit" size="sm" disabled={pending}>
-                {pending ? "Creating…" : "Create task"}
+                {pending ? AD.newTaskDialog.creating : AD.newTaskDialog.submit}
               </Button>
             </div>
           </form>

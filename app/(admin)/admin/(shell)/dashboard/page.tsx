@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { format } from "date-fns";
+import { el } from "date-fns/locale";
 import {
   ArrowDownToLine,
   ArrowUpFromLine,
@@ -16,8 +17,9 @@ import { requireUser } from "@/lib/auth";
 import { getDashboardKpis } from "@/lib/queries/admin-stats";
 import { formatCurrencyEUR } from "@/lib/utils";
 import { KpiCard } from "@/components/admin/kpi-card";
+import { AD } from "@/lib/admin/strings";
 
-export const metadata: Metadata = { title: "Dashboard" };
+export const metadata: Metadata = { title: AD.meta.dashboard };
 export const dynamic = "force-dynamic";
 
 export default async function DashboardPage() {
@@ -29,10 +31,11 @@ export default async function DashboardPage() {
       <div className="flex flex-wrap items-end justify-between gap-3">
         <div>
           <p className="text-xs uppercase tracking-wider text-[var(--color-admin-muted-foreground)]">
-            {format(new Date(), "EEEE · d MMM yyyy")}
+            {format(new Date(), "EEEE · d MMM yyyy", { locale: el })}
           </p>
           <h1 className="mt-2 font-serif text-3xl tracking-tight md:text-4xl">
-            Welcome back, {user.profile.full_name?.split(" ")[0] || "there"}.
+            {AD.dashboard.welcome},{" "}
+            {user.profile.full_name?.split(" ")[0] || AD.dashboard.welcomeThere}.
           </h1>
         </div>
         <div className="flex items-center gap-2">
@@ -41,35 +44,35 @@ export default async function DashboardPage() {
             className="inline-flex items-center gap-2 rounded-lg border border-[var(--color-admin-border)] bg-[var(--color-admin-muted)] px-3 py-2 text-sm hover:bg-[var(--color-admin-border)]"
           >
             <Sparkles className="h-4 w-4" />
-            New property
+            {AD.dashboard.newProperty}
           </Link>
         </div>
       </div>
 
       <section className="grid gap-4 md:grid-cols-2 xl:grid-cols-4">
         <KpiCard
-          label="Active properties"
+          label={AD.dashboard.kpiActiveProperties}
           value={String(kpis.activeProperties)}
           icon={Sparkles}
         />
         <KpiCard
-          label="Occupancy MTD"
+          label={AD.dashboard.kpiOccupancy}
           value={`${kpis.occupancyPct}%`}
-          hint="confirmed bookings · this month"
+          hint={AD.dashboard.kpiOccupancyHint}
           icon={TrendingUp}
           tone={kpis.occupancyPct >= 60 ? "success" : "default"}
         />
         <KpiCard
-          label="Revenue MTD"
-          value={formatCurrencyEUR(kpis.revenueMtdEur, "en-GB")}
-          hint="check-ins this month"
+          label={AD.dashboard.kpiRevenue}
+          value={formatCurrencyEUR(kpis.revenueMtdEur, "el-GR")}
+          hint={AD.dashboard.kpiRevenueHint}
           icon={Wallet}
           tone="success"
         />
         <KpiCard
-          label="Pending tasks"
+          label={AD.dashboard.kpiPendingTasks}
           value={String(kpis.pendingTasks)}
-          hint="cleanings to schedule / complete"
+          hint={AD.dashboard.kpiPendingTasksHint}
           icon={Bath}
           tone={kpis.pendingTasks > 0 ? "warning" : "default"}
         />
@@ -77,50 +80,50 @@ export default async function DashboardPage() {
 
       <section className="grid gap-4 md:grid-cols-3">
         <KpiCard
-          label="New inquiries"
+          label={AD.dashboard.kpiNewInquiries}
           value={String(kpis.newInquiries)}
           icon={Mail}
           tone={kpis.newInquiries > 0 ? "warning" : "default"}
         />
         <KpiCard
-          label="Upcoming check-ins"
+          label={AD.dashboard.kpiUpcomingIn}
           value={String(kpis.upcomingCheckIns.length)}
-          hint="next 14 days"
+          hint={AD.dashboard.hint14days}
           icon={ArrowDownToLine}
         />
         <KpiCard
-          label="Upcoming check-outs"
+          label={AD.dashboard.kpiUpcomingOut}
           value={String(kpis.upcomingCheckOuts.length)}
-          hint="next 14 days"
+          hint={AD.dashboard.hint14days}
           icon={ArrowUpFromLine}
         />
       </section>
 
       <section className="grid gap-6 lg:grid-cols-2">
         <Panel
-          title="Upcoming check-ins"
+          title={AD.dashboard.panelIn}
           icon={ArrowDownToLine}
-          empty="No check-ins in the next 14 days."
+          empty={AD.dashboard.emptyIn}
           items={kpis.upcomingCheckIns.map((b) => ({
             id: b.id,
             primary: b.guest_name,
             secondary:
-              b.property?.name?.en ?? b.property?.name?.el ?? "—",
-            meta: format(new Date(b.check_in), "EEE d MMM"),
-            extra: `${b.nights}n · ${formatCurrencyEUR(Number(b.total_eur), "en-GB")}`,
+              b.property?.name?.en ?? b.property?.name?.el ?? AD.common.dash,
+            meta: format(new Date(b.check_in), "EEE d MMM", { locale: el }),
+            extra: `${b.nights}${AD.dashboard.nightsShort} · ${formatCurrencyEUR(Number(b.total_eur), "el-GR")}`,
             href: `/admin/bookings/${b.id}`,
           }))}
         />
         <Panel
-          title="Upcoming check-outs"
+          title={AD.dashboard.panelOut}
           icon={ArrowUpFromLine}
-          empty="No check-outs in the next 14 days."
+          empty={AD.dashboard.emptyOut}
           items={kpis.upcomingCheckOuts.map((b) => ({
             id: b.id,
             primary: b.guest_name,
             secondary:
-              b.property?.name?.en ?? b.property?.name?.el ?? "—",
-            meta: format(new Date(b.check_out), "EEE d MMM"),
+              b.property?.name?.en ?? b.property?.name?.el ?? AD.common.dash,
+            meta: format(new Date(b.check_out), "EEE d MMM", { locale: el }),
             href: `/admin/bookings/${b.id}`,
           }))}
         />
@@ -130,29 +133,29 @@ export default async function DashboardPage() {
         <div className="flex items-center gap-2">
           <CalendarRange className="h-4 w-4 text-[var(--color-admin-muted-foreground)]" />
           <h2 className="text-sm uppercase tracking-wider text-[var(--color-admin-muted-foreground)]">
-            Quick actions
+            {AD.dashboard.quickActions}
           </h2>
         </div>
         <div className="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
           <QuickAction
             href="/admin/calendar"
-            title="Open calendar"
-            description="Multi-property availability."
+            title={AD.dashboard.qaCalendar}
+            description={AD.dashboard.qaCalendarDesc}
           />
           <QuickAction
             href="/admin/bookings"
-            title="View bookings"
-            description="All direct & OTA bookings."
+            title={AD.dashboard.qaBookings}
+            description={AD.dashboard.qaBookingsDesc}
           />
           <QuickAction
             href="/admin/inquiries"
-            title="Triage inquiries"
-            description="Reply within 24h."
+            title={AD.dashboard.qaInquiries}
+            description={AD.dashboard.qaInquiriesDesc}
           />
           <QuickAction
             href="/admin/tasks"
-            title="Cleaning board"
-            description="Schedule & assign."
+            title={AD.dashboard.qaTasks}
+            description={AD.dashboard.qaTasksDesc}
           />
         </div>
       </section>

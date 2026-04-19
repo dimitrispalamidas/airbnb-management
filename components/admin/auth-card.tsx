@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { publicEnv } from "@/lib/env";
+import { AD } from "@/lib/admin/strings";
 
 export function AuthCard({
   title,
@@ -23,7 +24,7 @@ export function AuthCard({
             {publicEnv.NEXT_PUBLIC_SITE_NAME}
           </Link>
           <p className="mt-1 text-[10px] uppercase tracking-[0.2em] text-[var(--color-admin-muted-foreground)]">
-            Admin Console
+            {AD.auth.consoleSubtitle}
           </p>
         </div>
 

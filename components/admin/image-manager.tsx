@@ -22,13 +22,14 @@ import {
   uploadPropertyImages,
 } from "@/app/actions/property-images";
 import type { PropertyImage } from "@/lib/supabase/types";
+import { AD } from "@/lib/admin/strings";
 
 const ERROR_MAP: Record<string, string> = {
-  no_files: "Choose at least one image.",
-  invalid_type: "Only JPEG, PNG, WebP and AVIF are allowed.",
-  too_large: "Each image must be under 10 MB.",
-  upload_failed: "Upload failed. Try again.",
-  server_error: "Could not save images.",
+  no_files: AD.imageManager.errors.no_files,
+  invalid_type: AD.imageManager.errors.invalid_type,
+  too_large: AD.imageManager.errors.too_large,
+  upload_failed: AD.imageManager.errors.upload_failed,
+  server_error: AD.imageManager.errors.server_error,
 };
 
 export function ImageManager({
@@ -56,9 +57,18 @@ export function ImageManager({
     const result = await uploadPropertyImages(propertyId, fd);
     setUploading(false);
     if (result.ok) {
-      toast.success(`${files.length} image${files.length > 1 ? "s" : ""} uploaded.`);
+      toast.success(
+        files.length === 1
+          ? AD.imageManager.uploadSuccessOne
+          : AD.imageManager.uploadSuccessMany.replace(
+              "{n}",
+              String(files.length),
+            ),
+      );
     } else {
-      toast.error(ERROR_MAP[result.message ?? ""] ?? "Upload failed.");
+      toast.error(
+        ERROR_MAP[result.message ?? ""] ?? AD.imageManager.uploadFailed,
+      );
     }
     if (inputRef.current) inputRef.current.value = "";
   }
@@ -73,7 +83,7 @@ export function ImageManager({
     const ids = next.map((i) => i.id);
     const result = await reorderImages(propertyId, ids);
     if (!result.ok) {
-      toast.error("Could not reorder.");
+      toast.error(AD.imageManager.reorderFailed);
       setOrder(order);
     }
   }
@@ -90,7 +100,7 @@ export function ImageManager({
       >
         <UploadCloud className="h-6 w-6 text-[var(--color-admin-muted-foreground)]" />
         <p className="text-sm text-[var(--color-admin-foreground)]">
-          Drag &amp; drop images, or
+          {AD.imageManager.dragDropHint}
         </p>
         <input
           ref={inputRef}
@@ -108,10 +118,10 @@ export function ImageManager({
           disabled={uploading}
         >
           <ImagePlus className="h-4 w-4" />
-          {uploading ? "Uploading…" : "Choose files"}
+          {uploading ? AD.imageManager.uploading : AD.imageManager.chooseFiles}
         </Button>
         <p className="text-[11px] text-[var(--color-admin-muted-foreground)]">
-          JPEG, PNG, WebP, AVIF · max 10 MB each
+          {AD.imageManager.formatsHint}
         </p>
       </div>
 
@@ -125,14 +135,14 @@ export function ImageManager({
               <div className="relative aspect-[4/3] bg-[var(--color-admin-muted)]">
                 <Image
                   src={publicImageUrl(img.storage_path)}
-                  alt={img.alt?.en || "Property image"}
+                  alt={img.alt?.en || AD.imageManager.altDefault}
                   fill
                   sizes="(min-width:1024px) 25vw, 50vw"
                   className="object-cover"
                 />
                 {img.is_cover ? (
                   <span className="absolute left-2 top-2 inline-flex items-center gap-1 rounded-full bg-black/60 px-2 py-0.5 text-[10px] uppercase tracking-wider text-white">
-                    <Star className="h-3 w-3" /> Cover
+                    <Star className="h-3 w-3" /> {AD.imageManager.cover}
                   </span>
                 ) : null}
               </div>
@@ -146,7 +156,7 @@ export function ImageManager({
                       type="button"
                       onClick={() => move(img.id, -1)}
                       disabled={i === 0}
-                      aria-label="Move up"
+                      aria-label={AD.imageManager.moveUp}
                       className="inline-flex h-8 w-8 items-center justify-center rounded-md text-[var(--color-admin-muted-foreground)] hover:bg-[var(--color-admin-muted)] disabled:opacity-30"
                     >
                       <ArrowUp className="h-4 w-4" />
@@ -155,7 +165,7 @@ export function ImageManager({
                       type="button"
                       onClick={() => move(img.id, 1)}
                       disabled={i === order.length - 1}
-                      aria-label="Move down"
+                      aria-label={AD.imageManager.moveDown}
                       className="inline-flex h-8 w-8 items-center justify-center rounded-md text-[var(--color-admin-muted-foreground)] hover:bg-[var(--color-admin-muted)] disabled:opacity-30"
                     >
                       <ArrowDown className="h-4 w-4" />
@@ -172,7 +182,7 @@ export function ImageManager({
                         <input type="hidden" name="image_id" value={img.id} />
                         <button
                           type="submit"
-                          aria-label="Set as cover"
+                          aria-label={AD.imageManager.setCover}
                           className="inline-flex h-8 w-8 items-center justify-center rounded-md text-[var(--color-admin-muted-foreground)] hover:bg-[var(--color-admin-muted)] hover:text-[var(--color-warning)]"
                         >
                           <Star className="h-4 w-4" />
@@ -184,7 +194,7 @@ export function ImageManager({
                       <input type="hidden" name="id" value={img.id} />
                       <button
                         type="submit"
-                        aria-label="Delete image"
+                        aria-label={AD.imageManager.deleteImage}
                         className="inline-flex h-8 w-8 items-center justify-center rounded-md text-[var(--color-admin-muted-foreground)] hover:bg-[var(--color-admin-muted)] hover:text-[var(--color-danger)]"
                       >
                         <Trash2 className="h-4 w-4" />
@@ -214,8 +224,8 @@ function AltForm({
       action={(fd) => {
         startTransition(async () => {
           const result = await updateImageAlt(fd);
-          if (result.ok) toast.success("Alt text saved.");
-          else toast.error("Could not save alt text.");
+          if (result.ok) toast.success(AD.imageManager.altSaved);
+          else toast.error(AD.imageManager.altSaveFailed);
         });
       }}
       className="grid grid-cols-2 gap-1"
@@ -225,14 +235,14 @@ function AltForm({
       <input
         name="alt_el"
         defaultValue={image.alt?.el ?? ""}
-        placeholder="alt (EL)"
+        placeholder={AD.imageManager.placeholderAltEl}
         maxLength={200}
         className="h-8 rounded-md border border-[var(--color-admin-border)] bg-[var(--color-admin-muted)] px-2 text-xs text-[var(--color-admin-foreground)]"
       />
       <input
         name="alt_en"
         defaultValue={image.alt?.en ?? ""}
-        placeholder="alt (EN)"
+        placeholder={AD.imageManager.placeholderAltEn}
         maxLength={200}
         className="h-8 rounded-md border border-[var(--color-admin-border)] bg-[var(--color-admin-muted)] px-2 text-xs text-[var(--color-admin-foreground)]"
       />
@@ -241,7 +251,7 @@ function AltForm({
         disabled={pending}
         className="col-span-2 mt-1 h-7 rounded-md border border-[var(--color-admin-border)] text-[11px] text-[var(--color-admin-muted-foreground)] hover:bg-[var(--color-admin-muted)]"
       >
-        {pending ? "Saving…" : "Save alt"}
+        {pending ? AD.common.saving : AD.imageManager.saveAlt}
       </button>
     </form>
   );

@@ -4,6 +4,7 @@ import * as React from "react";
 import { useActionState } from "react";
 import { toast } from "sonner";
 import { format } from "date-fns";
+import { el } from "date-fns/locale";
 import { Copy, RefreshCw, Trash2 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Field, adminInputClass } from "@/components/admin/admin-form";
@@ -15,6 +16,7 @@ import {
 import { syncFeedNow } from "@/app/actions/ical";
 import type { ICalFeed } from "@/lib/supabase/types";
 import { publicEnv } from "@/lib/env";
+import { AD } from "@/lib/admin/strings";
 
 const INITIAL: ActionState = { ok: false };
 
@@ -31,12 +33,12 @@ export function ICalFeedsEditor({
   React.useEffect(() => {
     if (state === INITIAL) return;
     if (state.ok) {
-      toast.success("Feed saved.");
+      toast.success(AD.icalFeeds.saved);
       formRef.current?.reset();
     } else if (state.message === "validation_error") {
-      toast.error("Check the URL.");
+      toast.error(AD.icalFeeds.checkUrl);
     } else if (state.message) {
-      toast.error("Could not save feed.");
+      toast.error(AD.icalFeeds.saveFailed);
     }
   }, [state]);
 
@@ -46,7 +48,7 @@ export function ICalFeedsEditor({
     <div className="space-y-5">
       <div className="rounded-lg border border-[var(--color-admin-border)] bg-[var(--color-admin-muted)]/40 p-4">
         <p className="text-xs uppercase tracking-wider text-[var(--color-admin-muted-foreground)]">
-          Export URL (paste into Airbnb / Booking)
+          {AD.icalFeeds.exportTitle}
         </p>
         <div className="mt-2 flex items-center gap-2">
           <code className="flex-1 truncate rounded-md border border-[var(--color-admin-border)] bg-[var(--color-admin-bg)] px-2 py-1 text-xs">
@@ -57,13 +59,13 @@ export function ICalFeedsEditor({
             onClick={async () => {
               try {
                 await navigator.clipboard.writeText(exportUrl);
-                toast.success("Copied.");
+                toast.success(AD.icalFeeds.copied);
               } catch {
-                toast.error("Could not copy.");
+                toast.error(AD.icalFeeds.copyFailed);
               }
             }}
             className="inline-flex h-8 w-8 items-center justify-center rounded-md text-[var(--color-admin-muted-foreground)] hover:bg-[var(--color-admin-muted)]"
-            aria-label="Copy URL"
+            aria-label={AD.icalFeeds.copyUrl}
           >
             <Copy className="h-4 w-4" />
           </button>
@@ -72,7 +74,7 @@ export function ICalFeedsEditor({
 
       <form ref={formRef} action={formAction} className="grid gap-3 sm:grid-cols-5">
         <input type="hidden" name="property_id" value={propertyId} />
-        <Field label="Source" htmlFor="source">
+        <Field label={AD.icalFeeds.source} htmlFor="source">
           <select
             id="source"
             name="source"
@@ -81,10 +83,10 @@ export function ICalFeedsEditor({
           >
             <option value="airbnb">Airbnb</option>
             <option value="booking">Booking.com</option>
-            <option value="other">Other</option>
+            <option value="other">{AD.icalFeeds.sourceOther}</option>
           </select>
         </Field>
-        <Field label="iCal feed URL" htmlFor="feed_url" className="sm:col-span-3">
+        <Field label={AD.icalFeeds.feedUrl} htmlFor="feed_url" className="sm:col-span-3">
           <input
             id="feed_url"
             name="feed_url"
@@ -102,17 +104,17 @@ export function ICalFeedsEditor({
               defaultChecked
               className="h-4 w-4 rounded border-[var(--color-admin-border)] bg-[var(--color-admin-muted)]"
             />
-            Active
+            {AD.icalFeeds.active}
           </label>
           <Button type="submit" size="md" disabled={pending}>
-            {pending ? "Saving…" : "Save"}
+            {pending ? AD.common.saving : AD.icalFeeds.save}
           </Button>
         </div>
       </form>
 
       {feeds.length === 0 ? (
         <p className="rounded-lg border border-dashed border-[var(--color-admin-border)] px-4 py-6 text-center text-sm text-[var(--color-admin-muted-foreground)]">
-          No iCal feeds connected yet.
+          {AD.icalFeeds.empty}
         </p>
       ) : (
         <ul className="divide-y divide-[var(--color-admin-border)] rounded-lg border border-[var(--color-admin-border)]">
@@ -133,17 +135,21 @@ export function ICalFeedsEditor({
                         : "text-[var(--color-admin-muted-foreground)] line-through"
                     }
                   >
-                    {feed.active ? "active" : "paused"}
+                    {feed.active
+                      ? AD.icalFeeds.statusActive
+                      : AD.icalFeeds.statusPaused}
                   </span>
                 </p>
                 <p className="truncate text-xs text-[var(--color-admin-muted-foreground)]">
                   {feed.feed_url}
                 </p>
                 <p className="text-[10px] uppercase tracking-wider text-[var(--color-admin-muted-foreground)]">
-                  Last sync:{" "}
+                  {AD.icalFeeds.lastSync}{" "}
                   {feed.last_synced_at
-                    ? format(new Date(feed.last_synced_at), "d MMM yyyy HH:mm")
-                    : "never"}
+                    ? format(new Date(feed.last_synced_at), "d MMM yyyy HH:mm", {
+                        locale: el,
+                      })
+                    : AD.icalFeeds.never}
                   {feed.last_status ? ` · ${feed.last_status}` : ""}
                 </p>
               </div>
@@ -158,7 +164,7 @@ export function ICalFeedsEditor({
                   />
                   <button
                     type="submit"
-                    aria-label="Delete feed"
+                    aria-label={AD.icalFeeds.deleteFeed}
                     className="inline-flex h-8 w-8 items-center justify-center rounded-md text-[var(--color-admin-muted-foreground)] hover:bg-[var(--color-admin-muted)] hover:text-[var(--color-danger)]"
                   >
                     <Trash2 className="h-4 w-4" />
@@ -185,10 +191,17 @@ function SyncFeedButton({ feedId }: { feedId: string }) {
           );
           if (result.ok) {
             toast.success(
-              `Synced — ${result.upserted ?? 0} added/updated, ${result.removed ?? 0} removed.`,
+              AD.icalFeeds.syncSuccess
+                .replace("{upserted}", String(result.upserted ?? 0))
+                .replace("{removed}", String(result.removed ?? 0)),
             );
           } else {
-            toast.error(`Sync failed: ${result.message ?? "unknown"}`);
+            toast.error(
+              AD.icalFeeds.syncFailed.replace(
+                "{msg}",
+                result.message ?? "—",
+              ),
+            );
           }
         });
       }}
@@ -197,7 +210,7 @@ function SyncFeedButton({ feedId }: { feedId: string }) {
       <button
         type="submit"
         disabled={pending}
-        aria-label="Sync now"
+        aria-label={AD.icalFeeds.syncNow}
         className="inline-flex h-8 w-8 items-center justify-center rounded-md text-[var(--color-admin-muted-foreground)] hover:bg-[var(--color-admin-muted)] hover:text-[var(--color-admin-foreground)] disabled:opacity-50"
       >
         <RefreshCw

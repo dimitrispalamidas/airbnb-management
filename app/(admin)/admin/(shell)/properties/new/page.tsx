@@ -2,8 +2,9 @@ import type { Metadata } from "next";
 import { requireRole } from "@/lib/auth";
 import { PageHeader } from "@/components/admin/page-header";
 import { PropertyForm } from "@/components/admin/property-form";
+import { AD } from "@/lib/admin/strings";
 
-export const metadata: Metadata = { title: "New property" };
+export const metadata: Metadata = { title: AD.meta.propertyNew };
 
 export default async function NewPropertyPage() {
   await requireRole("staff");
@@ -11,11 +12,11 @@ export default async function NewPropertyPage() {
     <div className="space-y-6">
       <PageHeader
         crumbs={[
-          { label: "Properties", href: "/admin/properties" },
-          { label: "New" },
+          { label: AD.crumbs.properties, href: "/admin/properties" },
+          { label: AD.crumbs.new },
         ]}
-        title="New property"
-        description="Create a draft, then add images, amenities and pricing."
+        title={AD.meta.propertyNew}
+        description={AD.properties.newPageDescription}
       />
       <PropertyForm mode="create" />
     </div>

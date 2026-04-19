@@ -10,15 +10,16 @@ import {
 import { PageHeader } from "@/components/admin/page-header";
 import { NewTaskDialog } from "@/components/admin/new-task-dialog";
 import { TaskCard } from "@/components/admin/task-card";
+import { AD } from "@/lib/admin/strings";
 
-export const metadata: Metadata = { title: "Cleaning tasks" };
+export const metadata: Metadata = { title: AD.meta.tasks };
 export const dynamic = "force-dynamic";
 
 const COLUMN_TITLES: Record<string, string> = {
-  scheduled: "Scheduled",
-  in_progress: "In progress",
-  done: "Done",
-  skipped: "Skipped",
+  scheduled: AD.tasks.columnScheduled,
+  in_progress: AD.tasks.columnInProgress,
+  done: AD.tasks.columnDone,
+  skipped: AD.tasks.columnSkipped,
 };
 
 export default async function TasksPage() {
@@ -33,9 +34,9 @@ export default async function TasksPage() {
   return (
     <div>
       <PageHeader
-        kicker="Operations"
-        title="Cleaning tasks"
-        description="Schedule cleanings, assign staff, and track completion."
+        kicker={AD.kickers.operations}
+        title={AD.tasks.title}
+        description={AD.tasks.description}
         actions={
           properties.length === 0 ? null : (
             <NewTaskDialog
@@ -48,7 +49,7 @@ export default async function TasksPage() {
 
       {properties.length === 0 ? (
         <div className="rounded-xl border border-dashed border-[var(--color-admin-border)] bg-[var(--color-admin-surface)] px-6 py-16 text-center text-sm text-[var(--color-admin-muted-foreground)]">
-          Add a property first, then schedule cleanings.
+          {AD.tasks.needPropertyFirst}
         </div>
       ) : (
         <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-4">
@@ -67,7 +68,7 @@ export default async function TasksPage() {
                 <div className="space-y-3">
                   {groups[key as keyof typeof groups].length === 0 ? (
                     <p className="rounded-lg border border-dashed border-[var(--color-admin-border)] px-3 py-6 text-center text-xs text-[var(--color-admin-muted-foreground)]">
-                      Empty
+                      {AD.tasks.emptyColumn}
                     </p>
                   ) : (
                     groups[key as keyof typeof groups].map((task) => (

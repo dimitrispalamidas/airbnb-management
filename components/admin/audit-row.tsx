@@ -2,8 +2,10 @@
 
 import * as React from "react";
 import { format } from "date-fns";
+import { el } from "date-fns/locale";
 import { ChevronDown } from "lucide-react";
 import type { AuditEntry } from "@/lib/queries/admin-audit";
+import { AD } from "@/lib/admin/strings";
 
 const ACTION_TONE: Record<string, string> = {
   INSERT: "text-[var(--color-success)]",
@@ -17,7 +19,7 @@ export function AuditRow({ entry }: { entry: AuditEntry }) {
   const actor =
     entry.actor_name ||
     entry.actor_email ||
-    (entry.actor_id ? entry.actor_id.slice(0, 8) : "system");
+    (entry.actor_id ? entry.actor_id.slice(0, 8) : AD.audit.actorSystem);
 
   return (
     <li className="bg-[var(--color-admin-surface)]">
@@ -27,7 +29,9 @@ export function AuditRow({ entry }: { entry: AuditEntry }) {
         className="flex w-full items-center gap-3 px-5 py-3 text-left text-sm"
       >
         <span className="w-32 shrink-0 text-xs text-[var(--color-admin-muted-foreground)]">
-          {format(new Date(entry.created_at), "d MMM HH:mm:ss")}
+          {format(new Date(entry.created_at), "d MMM HH:mm:ss", {
+            locale: el,
+          })}
         </span>
         <span className={`w-20 shrink-0 font-mono text-xs uppercase ${tone}`}>
           {entry.action}
@@ -36,7 +40,7 @@ export function AuditRow({ entry }: { entry: AuditEntry }) {
           {entry.entity}
         </span>
         <span className="min-w-0 flex-1 truncate text-xs text-[var(--color-admin-muted-foreground)]">
-          by {actor}
+          {AD.audit.byActor} {actor}
           {entry.entity_id ? ` · ${entry.entity_id.slice(0, 8)}…` : ""}
         </span>
         <ChevronDown
@@ -51,7 +55,7 @@ export function AuditRow({ entry }: { entry: AuditEntry }) {
           <dl className="grid grid-cols-[120px_1fr] gap-y-1 text-[var(--color-admin-muted-foreground)]">
             {entry.actor_email ? (
               <>
-                <dt>actor</dt>
+                <dt>{AD.audit.detailActor}</dt>
                 <dd className="text-[var(--color-admin-foreground)]">
                   {entry.actor_name ? `${entry.actor_name} · ` : ""}
                   {entry.actor_email}
@@ -60,7 +64,7 @@ export function AuditRow({ entry }: { entry: AuditEntry }) {
             ) : null}
             {entry.entity_id ? (
               <>
-                <dt>entity_id</dt>
+                <dt>{AD.audit.detailEntityId}</dt>
                 <dd className="font-mono text-[var(--color-admin-foreground)]">
                   {entry.entity_id}
                 </dd>
@@ -68,7 +72,7 @@ export function AuditRow({ entry }: { entry: AuditEntry }) {
             ) : null}
             {entry.ip ? (
               <>
-                <dt>ip</dt>
+                <dt>{AD.audit.detailIp}</dt>
                 <dd className="text-[var(--color-admin-foreground)]">
                   {entry.ip}
                 </dd>
@@ -76,7 +80,7 @@ export function AuditRow({ entry }: { entry: AuditEntry }) {
             ) : null}
             {entry.ua ? (
               <>
-                <dt>user agent</dt>
+                <dt>{AD.audit.detailUa}</dt>
                 <dd className="truncate text-[var(--color-admin-foreground)]">
                   {entry.ua}
                 </dd>

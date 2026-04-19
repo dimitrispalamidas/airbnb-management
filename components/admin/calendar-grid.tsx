@@ -14,6 +14,7 @@ import type {
   CalendarBooking,
   CalendarProperty,
 } from "@/lib/queries/admin-calendar";
+import { AD } from "@/lib/admin/strings";
 
 const SOURCE_COLOR: Record<string, string> = {
   airbnb: "bg-rose-500/85",
@@ -61,7 +62,7 @@ export function CalendarGrid({
   if (properties.length === 0) {
     return (
       <div className="rounded-xl border border-dashed border-[var(--color-admin-border)] bg-[var(--color-admin-surface)] px-6 py-16 text-center text-sm text-[var(--color-admin-muted-foreground)]">
-        Activate at least one property to see it on the calendar.
+        {AD.calendar.emptyProperties}
       </div>
     );
   }
@@ -73,7 +74,7 @@ export function CalendarGrid({
         style={{ gridTemplateColumns: `220px repeat(${totalDays}, minmax(34px, 1fr))` }}
       >
         <div className="sticky left-0 z-10 border-b border-r border-[var(--color-admin-border)] bg-[var(--color-admin-surface)] px-4 py-3 text-xs uppercase tracking-wider text-[var(--color-admin-muted-foreground)]">
-          Property
+          {AD.calendar.colProperty}
         </div>
         {days.map((d) => {
           const isToday = isSameDay(d, today);

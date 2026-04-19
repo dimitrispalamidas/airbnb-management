@@ -6,6 +6,7 @@ import { LogOut, ShieldCheck, User } from "lucide-react";
 import Link from "next/link";
 import { toast } from "sonner";
 import { signOut } from "@/app/actions/auth";
+import { AD, adminRoleLabel } from "@/lib/admin/strings";
 
 export function UserMenu({
   email,
@@ -38,7 +39,7 @@ export function UserMenu({
         ) {
           return;
         }
-        toast.error("Could not sign out. Try again.");
+        toast.error(AD.auth.errors.signOut);
       }
     });
   }, []);
@@ -49,7 +50,7 @@ export function UserMenu({
         <button
           type="button"
           className="flex items-center gap-3 rounded-lg p-1.5 pr-3 text-left transition-colors hover:bg-[var(--color-admin-muted)]"
-          aria-label="Account menu"
+          aria-label={AD.userMenu.aria}
         >
           <span className="flex h-8 w-8 items-center justify-center rounded-full bg-[var(--color-admin-accent)]/15 text-xs font-medium text-[var(--color-admin-accent)]">
             {initials || "?"}
@@ -59,7 +60,7 @@ export function UserMenu({
               {fullName || email}
             </span>
             <span className="text-[10px] uppercase tracking-wider text-[var(--color-admin-muted-foreground)]">
-              {role}
+              {adminRoleLabel(role)}
             </span>
           </span>
         </button>
@@ -73,7 +74,7 @@ export function UserMenu({
         >
           <div className="px-3 py-2">
             <p className="text-sm font-medium text-[var(--color-admin-foreground)]">
-              {fullName || "—"}
+              {fullName || AD.common.dash}
             </p>
             <p className="truncate text-xs text-[var(--color-admin-muted-foreground)]">
               {email}
@@ -87,7 +88,7 @@ export function UserMenu({
               className="flex cursor-pointer items-center gap-2 rounded-md px-3 py-2 outline-none transition-colors hover:bg-[var(--color-admin-muted)] focus:bg-[var(--color-admin-muted)]"
             >
               <User className="h-4 w-4" />
-              Profile & settings
+              {AD.userMenu.profileSettings}
             </Link>
           </Dropdown.Item>
           <Dropdown.Item asChild>
@@ -96,7 +97,7 @@ export function UserMenu({
               className="flex cursor-pointer items-center gap-2 rounded-md px-3 py-2 outline-none transition-colors hover:bg-[var(--color-admin-muted)] focus:bg-[var(--color-admin-muted)]"
             >
               <ShieldCheck className="h-4 w-4" />
-              {hasMfa ? "Manage 2FA" : "Enable 2FA"}
+              {hasMfa ? AD.userMenu.manage2fa : AD.userMenu.enable2fa}
             </Link>
           </Dropdown.Item>
 
@@ -111,7 +112,7 @@ export function UserMenu({
             className="flex w-full cursor-pointer items-center gap-2 rounded-md px-3 py-2 text-left text-[var(--color-danger)] outline-none transition-colors hover:bg-[var(--color-admin-muted)] focus:bg-[var(--color-admin-muted)] data-[disabled]:cursor-wait data-[disabled]:opacity-60"
           >
             <LogOut className="h-4 w-4" />
-            {signingOut ? "Signing out…" : "Sign out"}
+            {signingOut ? AD.userMenu.signingOut : AD.userMenu.signOut}
           </Dropdown.Item>
         </Dropdown.Content>
       </Dropdown.Portal>

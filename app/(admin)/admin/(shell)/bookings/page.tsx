@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { format } from "date-fns";
+import { el } from "date-fns/locale";
 import { Plus } from "lucide-react";
 
 import { requireRole } from "@/lib/auth";
@@ -12,15 +13,16 @@ import { Button } from "@/components/ui/button";
 import { PageHeader } from "@/components/admin/page-header";
 import { StatusBadge } from "@/components/admin/status-badge";
 import { formatCurrencyEUR, cn } from "@/lib/utils";
+import { AD } from "@/lib/admin/strings";
 
-export const metadata: Metadata = { title: "Bookings" };
+export const metadata: Metadata = { title: AD.meta.bookings };
 export const dynamic = "force-dynamic";
 
 const FILTERS: { id: BookingFilter; label: string }[] = [
-  { id: "upcoming", label: "Upcoming" },
-  { id: "pending", label: "Pending" },
-  { id: "past", label: "Past" },
-  { id: "all", label: "All" },
+  { id: "upcoming", label: AD.bookings.filterUpcoming },
+  { id: "pending", label: AD.bookings.filterPending },
+  { id: "past", label: AD.bookings.filterPast },
+  { id: "all", label: AD.bookings.filterAll },
 ];
 
 export default async function BookingsPage({
@@ -39,14 +41,14 @@ export default async function BookingsPage({
   return (
     <div>
       <PageHeader
-        kicker="Reservations"
-        title="Bookings"
-        description="All confirmed and pending stays across your portfolio."
+        kicker={AD.kickers.reservations}
+        title={AD.bookings.title}
+        description={AD.bookings.description}
         actions={
           <Button asChild size="sm">
             <Link href="/admin/bookings/new">
               <Plus className="h-4 w-4" />
-              New booking
+              {AD.bookings.new}
             </Link>
           </Button>
         }
@@ -74,18 +76,18 @@ export default async function BookingsPage({
 
       {bookings.length === 0 ? (
         <div className="rounded-xl border border-dashed border-[var(--color-admin-border)] bg-[var(--color-admin-surface)] px-6 py-16 text-center text-sm text-[var(--color-admin-muted-foreground)]">
-          No bookings in this view yet.
+          {AD.bookings.empty}
         </div>
       ) : (
         <div className="overflow-x-auto rounded-xl border border-[var(--color-admin-border)] bg-[var(--color-admin-surface)]">
           <table className="min-w-full text-sm">
             <thead className="bg-[var(--color-admin-muted)]/50 text-[10px] uppercase tracking-wider text-[var(--color-admin-muted-foreground)]">
               <tr>
-                <th className="px-4 py-3 text-left">Guest</th>
-                <th className="px-4 py-3 text-left">Property</th>
-                <th className="px-4 py-3 text-left">Dates</th>
-                <th className="px-4 py-3 text-right">Total</th>
-                <th className="px-4 py-3 text-left">Status</th>
+                <th className="px-4 py-3 text-left">{AD.bookings.thGuest}</th>
+                <th className="px-4 py-3 text-left">{AD.bookings.thProperty}</th>
+                <th className="px-4 py-3 text-left">{AD.bookings.thDates}</th>
+                <th className="px-4 py-3 text-right">{AD.bookings.thTotal}</th>
+                <th className="px-4 py-3 text-left">{AD.bookings.thStatus}</th>
               </tr>
             </thead>
             <tbody className="divide-y divide-[var(--color-admin-border)]">
@@ -108,12 +110,15 @@ export default async function BookingsPage({
                       : "—"}
                   </td>
                   <td className="px-4 py-3 text-[var(--color-admin-muted-foreground)]">
-                    {format(new Date(b.check_in), "d MMM")} –{" "}
-                    {format(new Date(b.check_out), "d MMM yyyy")}
-                    <span className="ml-2 text-xs">· {b.nights}n</span>
+                    {format(new Date(b.check_in), "d MMM", { locale: el })} –{" "}
+                    {format(new Date(b.check_out), "d MMM yyyy", { locale: el })}
+                    <span className="ml-2 text-xs">
+                      · {b.nights}
+                      {AD.dashboard.nightsShort}
+                    </span>
                   </td>
                   <td className="px-4 py-3 text-right text-[var(--color-admin-foreground)]">
-                    {formatCurrencyEUR(Number(b.total_eur), "en-GB")}
+                    {formatCurrencyEUR(Number(b.total_eur), "el-GR")}
                   </td>
                   <td className="px-4 py-3">
                     <StatusBadge status={b.status} />

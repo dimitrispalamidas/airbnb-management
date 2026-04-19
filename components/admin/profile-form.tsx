@@ -7,6 +7,7 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { updateOwnProfile, type ActionState } from "@/app/actions/users";
+import { AD } from "@/lib/admin/strings";
 
 const INITIAL: ActionState = { ok: false };
 
@@ -27,16 +28,16 @@ export function ProfileForm({
   React.useEffect(() => {
     if (state === INITIAL) return;
     if (state.ok) {
-      toast.success("Profile updated.");
+      toast.success(AD.profileForm.saved);
     } else if (state.message) {
-      toast.error("Could not save profile.");
+      toast.error(AD.profileForm.saveFailed);
     }
   }, [state]);
 
   return (
     <form action={formAction} className="space-y-4">
       <div className="space-y-2">
-        <Label htmlFor="email">Email</Label>
+        <Label htmlFor="email">{AD.profileForm.email}</Label>
         <Input
           id="email"
           value={email}
@@ -46,7 +47,7 @@ export function ProfileForm({
         />
       </div>
       <div className="space-y-2">
-        <Label htmlFor="full_name">Full name</Label>
+        <Label htmlFor="full_name">{AD.profileForm.fullName}</Label>
         <Input
           id="full_name"
           name="full_name"
@@ -58,7 +59,7 @@ export function ProfileForm({
         />
       </div>
       <div className="space-y-2">
-        <Label htmlFor="phone">Phone (optional)</Label>
+        <Label htmlFor="phone">{AD.profileForm.phoneOptional}</Label>
         <Input
           id="phone"
           name="phone"
@@ -71,7 +72,7 @@ export function ProfileForm({
 
       <div className="flex justify-end">
         <Button type="submit" size="sm" disabled={pending}>
-          {pending ? "Saving…" : "Save changes"}
+          {pending ? AD.common.saving : AD.profileForm.saveChanges}
         </Button>
       </div>
     </form>

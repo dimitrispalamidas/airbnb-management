@@ -16,6 +16,7 @@ import {
 } from "lucide-react";
 import { cn } from "@/lib/utils";
 import type { UserRole } from "@/lib/supabase/types";
+import { AD } from "@/lib/admin/strings";
 
 type NavItem = {
   href: string;
@@ -26,32 +27,32 @@ type NavItem = {
 
 const NAV: { group: string; items: NavItem[] }[] = [
   {
-    group: "Workspace",
+    group: AD.nav.groupWorkspace,
     items: [
-      { href: "/admin/dashboard", label: "Dashboard", icon: Home },
-      { href: "/admin/calendar", label: "Calendar", icon: CalendarDays },
+      { href: "/admin/dashboard", label: AD.nav.dashboard, icon: Home },
+      { href: "/admin/calendar", label: AD.nav.calendar, icon: CalendarDays },
     ],
   },
   {
-    group: "Inventory",
+    group: AD.nav.groupInventory,
     items: [
-      { href: "/admin/properties", label: "Properties", icon: Sparkles },
-      { href: "/admin/bookings", label: "Bookings", icon: ClipboardList },
-      { href: "/admin/inquiries", label: "Inquiries", icon: Mail },
-      { href: "/admin/tasks", label: "Cleaning", icon: Bath },
+      { href: "/admin/properties", label: AD.nav.properties, icon: Sparkles },
+      { href: "/admin/bookings", label: AD.nav.bookings, icon: ClipboardList },
+      { href: "/admin/inquiries", label: AD.nav.inquiries, icon: Mail },
+      { href: "/admin/tasks", label: AD.nav.cleaning, icon: Bath },
     ],
   },
   {
-    group: "Workspace",
+    group: AD.nav.groupAdmin,
     items: [
       {
         href: "/admin/users",
-        label: "Users",
+        label: AD.nav.users,
         icon: Users,
         roles: ["admin"],
       },
-      { href: "/admin/audit", label: "Audit log", icon: ShieldCheck, roles: ["admin"] },
-      { href: "/admin/settings", label: "Settings", icon: Settings },
+      { href: "/admin/audit", label: AD.nav.auditLog, icon: ShieldCheck, roles: ["admin"] },
+      { href: "/admin/settings", label: AD.nav.settings, icon: Settings },
     ],
   },
 ];

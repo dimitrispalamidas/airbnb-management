@@ -1,14 +1,15 @@
 import type { Metadata } from "next";
 import { AuthCard } from "@/components/admin/auth-card";
 import { ResetForm } from "@/components/admin/reset-form";
+import { AD } from "@/lib/admin/strings";
 
-export const metadata: Metadata = { title: "Set new password" };
+export const metadata: Metadata = { title: AD.meta.reset };
 
 export default function ResetPage() {
   return (
     <AuthCard
-      title="Set a new password"
-      subtitle="Choose a strong password (at least 8 characters)."
+      title={AD.auth.resetCardTitle}
+      subtitle={AD.auth.resetCardSubtitle}
     >
       <ResetForm />
     </AuthCard>

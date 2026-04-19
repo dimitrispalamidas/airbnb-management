@@ -7,6 +7,7 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { requestPasswordReset, type AuthState } from "@/app/actions/auth";
+import { AD } from "@/lib/admin/strings";
 
 const INITIAL: AuthState = { ok: false };
 
@@ -20,12 +21,12 @@ export function RecoverForm() {
   React.useEffect(() => {
     if (state === INITIAL) return;
     if (state.ok) {
-      toast.success("If that email exists, a reset link has been sent.");
+      toast.success(AD.recoverForm.success);
       formRef.current?.reset();
     } else if (state.message === "rate_limited") {
-      toast.error("Too many attempts. Try again shortly.");
+      toast.error(AD.recoverForm.rateLimited);
     } else if (state.message) {
-      toast.error("Something went wrong. Please try again.");
+      toast.error(AD.recoverForm.genericError);
     }
   }, [state]);
 
@@ -33,7 +34,7 @@ export function RecoverForm() {
     <form ref={formRef} action={formAction} className="space-y-4">
       <div className="space-y-2">
         <Label htmlFor="email" className="text-[var(--color-admin-foreground)]">
-          Email
+          {AD.auth.email}
         </Label>
         <Input
           id="email"
@@ -46,7 +47,7 @@ export function RecoverForm() {
       </div>
 
       <Button type="submit" size="lg" className="w-full" disabled={pending}>
-        {pending ? "Sending…" : "Send reset link"}
+        {pending ? AD.recoverForm.sending : AD.recoverForm.submit}
       </Button>
     </form>
   );

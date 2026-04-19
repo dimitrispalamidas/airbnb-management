@@ -3,6 +3,7 @@
 import * as React from "react";
 import Link from "next/link";
 import { format } from "date-fns";
+import { el } from "date-fns/locale";
 import { ChevronDown, Mail, Phone, Trash2 } from "lucide-react";
 import { StatusBadge } from "@/components/admin/status-badge";
 import {
@@ -10,6 +11,7 @@ import {
   updateInquiryStatus,
 } from "@/app/actions/inquiry-admin";
 import type { InquiryWithProperty } from "@/lib/queries/admin-inquiries";
+import { AD, adminInquiryFilterLabel } from "@/lib/admin/strings";
 
 const STATUSES = ["new", "in_progress", "handled", "spam"] as const;
 
@@ -41,8 +43,11 @@ export function InquiryRow({
             <p className="truncate text-xs text-[var(--color-admin-muted-foreground)]">
               {inquiry.property
                 ? inquiry.property.name?.en ?? inquiry.property.name?.el
-                : "No property"}{" "}
-              · {format(new Date(inquiry.created_at), "d MMM HH:mm")}
+                : AD.inquiryRow.noProperty}{" "}
+              ·{" "}
+              {format(new Date(inquiry.created_at), "d MMM HH:mm", {
+                locale: el,
+              })}
             </p>
           </div>
         </div>
@@ -62,7 +67,7 @@ export function InquiryRow({
               href={`mailto:${inquiry.email}`}
               className="inline-flex items-center gap-1 rounded-full border border-[var(--color-admin-border)] px-3 py-1 text-[var(--color-admin-foreground)] hover:bg-[var(--color-admin-muted)]"
             >
-              <Mail className="h-3 w-3" /> Reply
+              <Mail className="h-3 w-3" /> {AD.inquiryRow.reply}
             </a>
             {inquiry.phone ? (
               <a
@@ -77,7 +82,7 @@ export function InquiryRow({
                 href={`/admin/properties/${inquiry.property.id}`}
                 className="inline-flex items-center gap-1 rounded-full border border-[var(--color-admin-border)] px-3 py-1 text-[var(--color-admin-foreground)] hover:bg-[var(--color-admin-muted)]"
               >
-                Open property
+                {AD.inquiryRow.openProperty}
               </Link>
             ) : null}
 
@@ -94,7 +99,7 @@ export function InquiryRow({
                 >
                   {STATUSES.map((s) => (
                     <option key={s} value={s}>
-                      {s.replace("_", " ")}
+                      {adminInquiryFilterLabel(s)}
                     </option>
                   ))}
                 </select>
@@ -103,14 +108,14 @@ export function InquiryRow({
                 <form
                   action={deleteInquiry}
                   onSubmit={(e) => {
-                    if (!confirm("Delete this inquiry permanently?"))
+                    if (!confirm(AD.inquiryRow.deleteConfirm))
                       e.preventDefault();
                   }}
                 >
                   <input type="hidden" name="id" value={inquiry.id} />
                   <button
                     type="submit"
-                    aria-label="Delete inquiry"
+                    aria-label={AD.inquiryRow.deleteInquiry}
                     className="inline-flex h-8 w-8 items-center justify-center rounded-md text-[var(--color-admin-muted-foreground)] hover:bg-[var(--color-admin-muted)] hover:text-[var(--color-danger)]"
                   >
                     <Trash2 className="h-4 w-4" />

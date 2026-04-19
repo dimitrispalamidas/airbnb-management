@@ -1,8 +1,9 @@
 import type { Metadata } from "next";
 import { AuthCard } from "@/components/admin/auth-card";
 import { LoginForm } from "@/components/admin/login-form";
+import { AD } from "@/lib/admin/strings";
 
-export const metadata: Metadata = { title: "Sign in" };
+export const metadata: Metadata = { title: AD.meta.login };
 
 export default async function LoginPage({
   searchParams,
@@ -12,13 +13,9 @@ export default async function LoginPage({
   const { next } = await searchParams;
   return (
     <AuthCard
-      title="Welcome back"
-      subtitle="Sign in to manage your properties."
-      footer={
-        <span>
-          Invite-only. Contact your administrator if you need access.
-        </span>
-      }
+      title={AD.auth.welcomeBack}
+      subtitle={AD.auth.signInSubtitle}
+      footer={<span>{AD.auth.inviteOnly}</span>}
     >
       <LoginForm next={next} />
     </AuthCard>

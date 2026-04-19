@@ -1,4 +1,5 @@
 import { cn } from "@/lib/utils";
+import { adminStatusLabel } from "@/lib/admin/strings";
 
 const TONE: Record<string, string> = {
   active: "bg-[var(--color-success)]/15 text-[var(--color-success)]",
@@ -32,7 +33,7 @@ export function StatusBadge({
         className,
       )}
     >
-      {status.replace(/_/g, " ")}
+      {adminStatusLabel(status)}
     </span>
   );
 }

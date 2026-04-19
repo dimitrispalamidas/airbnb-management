@@ -5,6 +5,7 @@ import * as Dialog from "@radix-ui/react-dialog";
 import { Menu, X } from "lucide-react";
 import { SidebarNav } from "@/components/admin/sidebar-nav";
 import type { UserRole } from "@/lib/supabase/types";
+import { AD } from "@/lib/admin/strings";
 
 export function MobileSidebar({ role }: { role: UserRole }) {
   const [open, setOpen] = React.useState(false);
@@ -15,7 +16,7 @@ export function MobileSidebar({ role }: { role: UserRole }) {
         <button
           type="button"
           className="inline-flex h-9 w-9 items-center justify-center rounded-md text-[var(--color-admin-foreground)] hover:bg-[var(--color-admin-muted)] md:hidden"
-          aria-label="Open navigation"
+          aria-label={AD.common.openNav}
         >
           <Menu className="h-5 w-5" />
         </button>
@@ -28,10 +29,10 @@ export function MobileSidebar({ role }: { role: UserRole }) {
           aria-describedby={undefined}
         >
           <div className="flex items-center justify-between border-b border-[var(--color-admin-border)] px-4 py-3">
-            <Dialog.Title className="font-serif text-base">Menu</Dialog.Title>
+            <Dialog.Title className="font-serif text-base">{AD.common.menu}</Dialog.Title>
             <Dialog.Close
               className="inline-flex h-8 w-8 items-center justify-center rounded-md hover:bg-[var(--color-admin-muted)]"
-              aria-label="Close"
+              aria-label={AD.common.close}
             >
               <X className="h-4 w-4" />
             </Dialog.Close>

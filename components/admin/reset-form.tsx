@@ -7,13 +7,14 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { setNewPassword, type AuthState } from "@/app/actions/auth";
+import { AD } from "@/lib/admin/strings";
 
 const INITIAL: AuthState = { ok: false };
 
 const ERROR_MAP: Record<string, string> = {
-  validation_error: "Passwords don't match or are too short.",
-  no_session: "Your reset link has expired. Request a new one.",
-  server_error: "Could not update password. Try again.",
+  validation_error: AD.resetForm.errors.validation_error,
+  no_session: AD.resetForm.errors.no_session,
+  server_error: AD.resetForm.errors.server_error,
 };
 
 export function ResetForm() {
@@ -22,7 +23,7 @@ export function ResetForm() {
   React.useEffect(() => {
     if (state === INITIAL) return;
     if (!state.ok && state.message) {
-      toast.error(ERROR_MAP[state.message] ?? "Something went wrong.");
+      toast.error(ERROR_MAP[state.message] ?? AD.resetForm.genericError);
     }
   }, [state]);
 
@@ -33,7 +34,7 @@ export function ResetForm() {
           htmlFor="password"
           className="text-[var(--color-admin-foreground)]"
         >
-          New password
+          {AD.resetForm.newPassword}
         </Label>
         <Input
           id="password"
@@ -51,7 +52,7 @@ export function ResetForm() {
           htmlFor="confirm"
           className="text-[var(--color-admin-foreground)]"
         >
-          Confirm password
+          {AD.resetForm.confirmPassword}
         </Label>
         <Input
           id="confirm"
@@ -66,7 +67,7 @@ export function ResetForm() {
       </div>
 
       <Button type="submit" size="lg" className="w-full" disabled={pending}>
-        {pending ? "Saving…" : "Set new password"}
+        {pending ? AD.resetForm.saving : AD.resetForm.submit}
       </Button>
     </form>
   );

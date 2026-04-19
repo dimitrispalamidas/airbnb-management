@@ -35,3 +35,22 @@ export const AMENITY_LABELS_EN: Record<AmenityKey, string> = {
   smokeAlarm: "Smoke alarm",
   firstAid: "First aid kit",
 };
+
+/** Ετικέτες για το admin panel (ελληνικά). */
+export const AMENITY_LABELS_EL: Record<AmenityKey, string> = {
+  wifi: "Wi‑Fi",
+  ac: "Κλιματισμός",
+  heating: "Θέρμανση",
+  kitchen: "Κουζίνα",
+  washer: "Πλυντήριο",
+  tv: "Τηλεόραση",
+  workspace: "Χώρος εργασίας",
+  parking: "Θέση στάθμευσης",
+  elevator: "Ασανσέρ",
+  balcony: "Μπαλκόνι",
+  seaview: "Θέα στη θάλασσα",
+  pool: "Πισίνα",
+  petsAllowed: "Κατοικίδια επιτρέπονται",
+  smokeAlarm: "Ανιχνευτής καπνού",
+  firstAid: "Κουτί πρώτων βοηθειών",
+};

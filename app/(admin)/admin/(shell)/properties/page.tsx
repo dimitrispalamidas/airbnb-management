@@ -10,8 +10,9 @@ import { formatCurrencyEUR } from "@/lib/utils";
 import { Button } from "@/components/ui/button";
 import { PageHeader } from "@/components/admin/page-header";
 import { StatusBadge } from "@/components/admin/status-badge";
+import { AD } from "@/lib/admin/strings";
 
-export const metadata: Metadata = { title: "Properties" };
+export const metadata: Metadata = { title: AD.meta.properties };
 export const dynamic = "force-dynamic";
 
 export default async function PropertiesPage() {
@@ -21,14 +22,14 @@ export default async function PropertiesPage() {
   return (
     <div>
       <PageHeader
-        kicker="Inventory"
-        title="Properties"
-        description="Manage all listings, images, pricing, amenities and OTA feeds."
+        kicker={AD.kickers.inventory}
+        title={AD.properties.title}
+        description={AD.properties.description}
         actions={
           <Button asChild size="sm">
             <Link href="/admin/properties/new">
               <Plus className="h-4 w-4" />
-              New property
+              {AD.properties.new}
             </Link>
           </Button>
         }
@@ -38,14 +39,14 @@ export default async function PropertiesPage() {
         <div className="rounded-xl border border-dashed border-[var(--color-admin-border)] bg-[var(--color-admin-surface)] px-6 py-16 text-center">
           <Sparkles className="mx-auto h-8 w-8 text-[var(--color-admin-muted-foreground)]" />
           <h2 className="mt-4 font-serif text-2xl tracking-tight">
-            No properties yet
+            {AD.properties.emptyTitle}
           </h2>
           <p className="mt-2 text-sm text-[var(--color-admin-muted-foreground)]">
-            Add your first listing to get started.
+            {AD.properties.emptyDesc}
           </p>
           <div className="mt-5">
             <Button asChild size="sm">
-              <Link href="/admin/properties/new">Create property</Link>
+              <Link href="/admin/properties/new">{AD.properties.create}</Link>
             </Button>
           </div>
         </div>
@@ -71,7 +72,7 @@ export default async function PropertiesPage() {
                       />
                     ) : (
                       <div className="flex h-full items-center justify-center text-xs uppercase tracking-wider text-[var(--color-admin-muted-foreground)]">
-                        no image
+                        {AD.properties.noImage}
                       </div>
                     )}
                     <span className="absolute left-3 top-3">
@@ -82,15 +83,19 @@ export default async function PropertiesPage() {
                     <div>
                       <h3 className="line-clamp-1 font-medium">{name}</h3>
                       <p className="text-xs text-[var(--color-admin-muted-foreground)]">
-                        {[p.area, p.city].filter(Boolean).join(" · ") || "—"}
+                        {[p.area, p.city].filter(Boolean).join(" · ") || AD.common.dash}
                       </p>
                     </div>
                     <div className="flex items-end justify-between text-xs text-[var(--color-admin-muted-foreground)]">
                       <span>
-                        {p.bedrooms} bd · {p.bathrooms} ba · {p.max_guests} g
+                        {AD.properties.bedBathGuests
+                          .replace("{bd}", String(p.bedrooms))
+                          .replace("{ba}", String(p.bathrooms))
+                          .replace("{g}", String(p.max_guests))}
                       </span>
                       <span className="text-sm text-[var(--color-admin-foreground)]">
-                        {formatCurrencyEUR(Number(p.base_price_eur), "en-GB")}/night
+                        {formatCurrencyEUR(Number(p.base_price_eur), "el-GR")}
+                        {AD.properties.perNight}
                       </span>
                     </div>
                   </div>

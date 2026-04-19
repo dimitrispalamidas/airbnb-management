@@ -7,14 +7,15 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { challengeMfa, type AuthState } from "@/app/actions/auth";
+import { AD } from "@/lib/admin/strings";
 
 const INITIAL: AuthState = { ok: false };
 
 const ERROR_MAP: Record<string, string> = {
-  invalid_code: "Invalid code. Try again.",
-  no_factor: "No authenticator enrolled.",
-  challenge_failed: "Could not start the challenge.",
-  rate_limited: "Too many attempts. Try again shortly.",
+  invalid_code: AD.mfaChallenge.errors.invalid_code,
+  no_factor: AD.mfaChallenge.errors.no_factor,
+  challenge_failed: AD.mfaChallenge.errors.challenge_failed,
+  rate_limited: AD.mfaChallenge.errors.rate_limited,
 };
 
 export function MfaChallengeForm({ next }: { next?: string }) {
@@ -23,7 +24,7 @@ export function MfaChallengeForm({ next }: { next?: string }) {
   React.useEffect(() => {
     if (state === INITIAL) return;
     if (!state.ok && state.message) {
-      toast.error(ERROR_MAP[state.message] ?? "Something went wrong.");
+      toast.error(ERROR_MAP[state.message] ?? AD.mfaChallenge.genericError);
     }
   }, [state]);
 
@@ -32,7 +33,7 @@ export function MfaChallengeForm({ next }: { next?: string }) {
       {next ? <input type="hidden" name="next" value={next} /> : null}
       <div className="space-y-2">
         <Label htmlFor="code" className="text-[var(--color-admin-foreground)]">
-          6-digit code
+          {AD.mfaChallenge.codeLabel}
         </Label>
         <Input
           id="code"
@@ -49,7 +50,7 @@ export function MfaChallengeForm({ next }: { next?: string }) {
       </div>
 
       <Button type="submit" size="lg" className="w-full" disabled={pending}>
-        {pending ? "Verifying…" : "Verify"}
+        {pending ? AD.mfaChallenge.verifying : AD.mfaChallenge.verify}
       </Button>
     </form>
   );

@@ -4,8 +4,9 @@ import { createSupabaseServerClient } from "@/lib/supabase/server";
 import { AuthCard } from "@/components/admin/auth-card";
 import { MfaChallengeForm } from "@/components/admin/mfa-challenge-form";
 import { LogoutLink } from "@/components/admin/logout-link";
+import { AD } from "@/lib/admin/strings";
 
-export const metadata: Metadata = { title: "Two-factor verification" };
+export const metadata: Metadata = { title: AD.meta.mfaChallenge };
 
 export default async function MfaChallengePage({
   searchParams,
@@ -31,9 +32,9 @@ export default async function MfaChallengePage({
 
   return (
     <AuthCard
-      title="Two-factor verification"
-      subtitle="Open your authenticator app and enter the 6-digit code."
-      footer={<LogoutLink>Sign out</LogoutLink>}
+      title={AD.auth.mfaChallengeCardTitle}
+      subtitle={AD.auth.mfaChallengeCardSubtitle}
+      footer={<LogoutLink>{AD.userMenu.signOut}</LogoutLink>}
     >
       <MfaChallengeForm next={next} />
     </AuthCard>

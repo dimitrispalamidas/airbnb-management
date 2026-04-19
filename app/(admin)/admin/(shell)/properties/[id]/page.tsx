@@ -16,8 +16,9 @@ import { PricingRulesEditor } from "@/components/admin/pricing-rules";
 import { ICalFeedsEditor } from "@/components/admin/ical-feeds";
 import { DeletePropertyButton } from "@/components/admin/delete-property-button";
 import type { AmenityKey } from "@/lib/amenities";
+import { AD } from "@/lib/admin/strings";
 
-export const metadata: Metadata = { title: "Edit property" };
+export const metadata: Metadata = { title: AD.meta.propertyEdit };
 export const dynamic = "force-dynamic";
 
 const TAB_TRIGGER =
@@ -42,7 +43,7 @@ export default async function PropertyDetailPage({
     <div className="space-y-6">
       <PageHeader
         crumbs={[
-          { label: "Properties", href: "/admin/properties" },
+          { label: AD.crumbs.properties, href: "/admin/properties" },
           { label: name },
         ]}
         title={name}
@@ -54,7 +55,7 @@ export default async function PropertyDetailPage({
               <Button asChild variant="outline" size="sm">
                 <Link href={`/en/properties/${property.slug}`} target="_blank">
                   <ArrowUpRight className="h-4 w-4" />
-                  View public
+                  {AD.propertyDetail.viewPublic}
                 </Link>
               </Button>
             ) : null}
@@ -68,19 +69,19 @@ export default async function PropertyDetailPage({
       <Tabs.Root defaultValue="details">
         <Tabs.List className="flex flex-wrap gap-1 border-b border-[var(--color-admin-border)]">
           <Tabs.Trigger value="details" className={TAB_TRIGGER}>
-            Details
+            {AD.tabs.details}
           </Tabs.Trigger>
           <Tabs.Trigger value="images" className={TAB_TRIGGER}>
-            Images ({property.images.length})
+            {AD.tabs.images} ({property.images.length})
           </Tabs.Trigger>
           <Tabs.Trigger value="amenities" className={TAB_TRIGGER}>
-            Amenities ({amenities.length})
+            {AD.tabs.amenities} ({amenities.length})
           </Tabs.Trigger>
           <Tabs.Trigger value="pricing" className={TAB_TRIGGER}>
-            Pricing ({property.pricing_rules.length})
+            {AD.tabs.pricing} ({property.pricing_rules.length})
           </Tabs.Trigger>
           <Tabs.Trigger value="ical" className={TAB_TRIGGER}>
-            iCal ({property.ical_feeds.length})
+            {AD.tabs.ical} ({property.ical_feeds.length})
           </Tabs.Trigger>
         </Tabs.List>
 

@@ -1,9 +1,9 @@
 "use client";
 
-import * as React from "react";
 import { Trash2 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { deleteProperty } from "@/app/actions/properties";
+import { AD } from "@/lib/admin/strings";
 
 export function DeletePropertyButton({
   propertyId,
@@ -17,9 +17,7 @@ export function DeletePropertyButton({
       action={deleteProperty}
       onSubmit={(e) => {
         if (
-          !confirm(
-            `Delete "${name}"? This permanently removes images, amenities, pricing rules, feeds and bookings.`,
-          )
+          !confirm(AD.deleteProperty.confirm.replace("{name}", name))
         ) {
           e.preventDefault();
         }
@@ -28,7 +26,7 @@ export function DeletePropertyButton({
       <input type="hidden" name="id" value={propertyId} />
       <Button type="submit" variant="outline" size="sm">
         <Trash2 className="h-4 w-4" />
-        Delete
+        {AD.deleteProperty.button}
       </Button>
     </form>
   );

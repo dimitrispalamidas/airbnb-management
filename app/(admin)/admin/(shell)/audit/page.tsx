@@ -9,8 +9,9 @@ import {
 import { PageHeader } from "@/components/admin/page-header";
 import { AuditRow } from "@/components/admin/audit-row";
 import { cn } from "@/lib/utils";
+import { AD } from "@/lib/admin/strings";
 
-export const metadata: Metadata = { title: "Audit log" };
+export const metadata: Metadata = { title: AD.meta.audit };
 export const dynamic = "force-dynamic";
 
 const ACTIONS = ["", "INSERT", "UPDATE", "DELETE"] as const;
@@ -33,14 +34,14 @@ export default async function AuditPage({
   return (
     <div>
       <PageHeader
-        kicker="Compliance"
-        title="Audit log"
-        description="Recent changes across the platform. Admin-only."
+        kicker={AD.kickers.compliance}
+        title={AD.audit.title}
+        description={AD.audit.description}
       />
 
       <div className="mb-4 flex flex-wrap items-center gap-3 text-xs">
         <span className="text-[var(--color-admin-muted-foreground)]">
-          Entity:
+          {AD.audit.filterEntity}
         </span>
         <Link
           href="/admin/audit"
@@ -74,7 +75,7 @@ export default async function AuditPage({
         })}
 
         <span className="ml-3 text-[var(--color-admin-muted-foreground)]">
-          Action:
+          {AD.audit.filterAction}
         </span>
         {ACTIONS.map((a) => {
           const params = new URLSearchParams();
@@ -101,7 +102,7 @@ export default async function AuditPage({
       <ul className="divide-y divide-[var(--color-admin-border)] overflow-hidden rounded-xl border border-[var(--color-admin-border)] bg-[var(--color-admin-surface)]">
         {entries.length === 0 ? (
           <li className="px-5 py-12 text-center text-sm text-[var(--color-admin-muted-foreground)]">
-            No audit entries match the current filter.
+            {AD.audit.emptyFiltered}
           </li>
         ) : (
           entries.map((e) => <AuditRow key={e.id} entry={e} />)

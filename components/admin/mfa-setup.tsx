@@ -12,6 +12,7 @@ import {
   verifyMfaEnrollment,
   type AuthState,
 } from "@/app/actions/auth";
+import { AD } from "@/lib/admin/strings";
 
 type EnrollData = {
   factorId: string;
@@ -22,8 +23,8 @@ type EnrollData = {
 const INITIAL: AuthState = { ok: false };
 
 const ERROR_MAP: Record<string, string> = {
-  invalid_code: "Invalid code. Try again.",
-  challenge_failed: "Could not verify code. Try again.",
+  invalid_code: AD.mfaSetup.errors.invalid_code,
+  challenge_failed: AD.mfaSetup.errors.challenge_failed,
 };
 
 export function MfaSetup() {
@@ -37,7 +38,7 @@ export function MfaSetup() {
   React.useEffect(() => {
     if (state === INITIAL) return;
     if (!state.ok && state.message) {
-      toast.error(ERROR_MAP[state.message] ?? "Something went wrong.");
+      toast.error(ERROR_MAP[state.message] ?? AD.mfaSetup.genericError);
     }
   }, [state]);
 
@@ -46,7 +47,7 @@ export function MfaSetup() {
     const result = await startMfaEnrollment();
     setStarting(false);
     if (!result.ok || !result.factorId || !result.qr || !result.secret) {
-      toast.error(result.message ?? "Could not start enrollment.");
+      toast.error(result.message ?? AD.mfaSetup.startFailed);
       return;
     }
     setEnroll({
@@ -65,7 +66,7 @@ export function MfaSetup() {
         onClick={handleStart}
         disabled={starting}
       >
-        {starting ? "Generating…" : "Generate QR code"}
+        {starting ? AD.mfaSetup.generating : AD.mfaSetup.generateQr}
       </Button>
     );
   }
@@ -75,7 +76,7 @@ export function MfaSetup() {
       <div className="rounded-xl border border-[var(--color-admin-border)] bg-white p-3">
         <Image
           src={enroll.qr}
-          alt="Two-factor QR code"
+          alt={AD.mfaSetup.qrAlt}
           width={220}
           height={220}
           unoptimized
@@ -85,7 +86,7 @@ export function MfaSetup() {
 
       <div>
         <Label className="text-[var(--color-admin-muted-foreground)]">
-          Manual setup key
+          {AD.mfaSetup.manualKey}
         </Label>
         <code className="mt-1 block break-all rounded-md border border-[var(--color-admin-border)] bg-[var(--color-admin-muted)] p-2 text-xs">
           {enroll.secret}
@@ -99,7 +100,7 @@ export function MfaSetup() {
             htmlFor="code"
             className="text-[var(--color-admin-foreground)]"
           >
-            Enter the 6-digit code from your app
+            {AD.mfaSetup.codeLabel}
           </Label>
           <Input
             id="code"
@@ -114,7 +115,7 @@ export function MfaSetup() {
           />
         </div>
         <Button type="submit" size="lg" className="w-full" disabled={pending}>
-          {pending ? "Verifying…" : "Verify and enable"}
+          {pending ? AD.mfaSetup.verifying : AD.mfaSetup.verifyEnable}
         </Button>
       </form>
     </div>

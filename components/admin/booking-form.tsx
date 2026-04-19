@@ -18,13 +18,14 @@ import {
   type ActionState,
 } from "@/app/actions/bookings";
 import type { Booking } from "@/lib/supabase/types";
+import { AD } from "@/lib/admin/strings";
 
 const INITIAL: ActionState = { ok: false };
 
 const ERROR_MAP: Record<string, string> = {
-  validation_error: "Please double-check your inputs.",
-  overlap: "Those dates overlap with another active booking.",
-  server_error: "Could not save the booking.",
+  validation_error: AD.bookingForm.errors.validation_error,
+  overlap: AD.bookingForm.errors.overlap,
+  server_error: AD.bookingForm.errors.server_error,
 };
 
 type Property = {
@@ -72,10 +73,10 @@ export function BookingForm(props: FormProps) {
   React.useEffect(() => {
     if (state === INITIAL) return;
     if (state.ok) {
-      toast.success("Booking saved.");
+      toast.success(AD.bookingForm.saved);
       router.refresh();
     } else if (state.message) {
-      toast.error(ERROR_MAP[state.message] ?? "Something went wrong.");
+      toast.error(ERROR_MAP[state.message] ?? AD.bookingForm.genericError);
     }
   }, [state, router]);
 
@@ -92,9 +93,16 @@ export function BookingForm(props: FormProps) {
 
   return (
     <form action={formAction} className="space-y-6">
-      <FormSection title="Stay" description="Property, dates and party size.">
+      <FormSection
+        title={AD.bookingForm.sectionStay}
+        description={AD.bookingForm.sectionStayDesc}
+      >
         <div className="grid gap-4 sm:grid-cols-2">
-          <Field label="Property" htmlFor="property_id" className="sm:col-span-2">
+          <Field
+            label={AD.bookingForm.property}
+            htmlFor="property_id"
+            className="sm:col-span-2"
+          >
             <select
               id="property_id"
               name="property_id"
@@ -110,7 +118,7 @@ export function BookingForm(props: FormProps) {
               ))}
             </select>
           </Field>
-          <Field label="Check-in" htmlFor="check_in">
+          <Field label={AD.bookingForm.checkIn} htmlFor="check_in">
             <input
               id="check_in"
               name="check_in"
@@ -121,7 +129,7 @@ export function BookingForm(props: FormProps) {
               className={adminInputClass}
             />
           </Field>
-          <Field label="Check-out" htmlFor="check_out">
+          <Field label={AD.bookingForm.checkOut} htmlFor="check_out">
             <input
               id="check_out"
               name="check_out"
@@ -132,7 +140,7 @@ export function BookingForm(props: FormProps) {
               className={adminInputClass}
             />
           </Field>
-          <Field label="Guests" htmlFor="guests_count">
+          <Field label={AD.bookingForm.guests} htmlFor="guests_count">
             <input
               id="guests_count"
               name="guests_count"
@@ -144,23 +152,23 @@ export function BookingForm(props: FormProps) {
               className={adminInputClass}
             />
           </Field>
-          <Field label="Locale" htmlFor="locale">
+          <Field label={AD.bookingForm.locale} htmlFor="locale">
             <select
               id="locale"
               name="locale"
               defaultValue={initial?.locale ?? "el"}
               className={adminInputClass}
             >
-              <option value="el">Greek</option>
-              <option value="en">English</option>
+              <option value="el">{AD.bookingForm.localeEl}</option>
+              <option value="en">{AD.bookingForm.localeEn}</option>
             </select>
           </Field>
         </div>
       </FormSection>
 
-      <FormSection title="Guest">
+      <FormSection title={AD.bookingForm.sectionGuest}>
         <div className="grid gap-4 sm:grid-cols-2">
-          <Field label="Name" htmlFor="guest_name">
+          <Field label={AD.bookingForm.name} htmlFor="guest_name">
             <input
               id="guest_name"
               name="guest_name"
@@ -170,7 +178,7 @@ export function BookingForm(props: FormProps) {
               className={adminInputClass}
             />
           </Field>
-          <Field label="Email" htmlFor="guest_email">
+          <Field label={AD.bookingForm.email} htmlFor="guest_email">
             <input
               id="guest_email"
               name="guest_email"
@@ -181,7 +189,7 @@ export function BookingForm(props: FormProps) {
               className={adminInputClass}
             />
           </Field>
-          <Field label="Phone" htmlFor="guest_phone">
+          <Field label={AD.bookingForm.phone} htmlFor="guest_phone">
             <input
               id="guest_phone"
               name="guest_phone"
@@ -194,9 +202,9 @@ export function BookingForm(props: FormProps) {
         </div>
       </FormSection>
 
-      <FormSection title="Pricing">
+      <FormSection title={AD.bookingForm.sectionPricing}>
         <div className="grid gap-4 sm:grid-cols-3">
-          <Field label="€ / night" htmlFor="nightly_avg_eur">
+          <Field label={AD.bookingForm.perNight} htmlFor="nightly_avg_eur">
             <input
               id="nightly_avg_eur"
               name="nightly_avg_eur"
@@ -209,7 +217,7 @@ export function BookingForm(props: FormProps) {
               className={adminInputClass}
             />
           </Field>
-          <Field label="Cleaning fee (€)" htmlFor="cleaning_fee_eur">
+          <Field label={AD.bookingForm.cleaningFee} htmlFor="cleaning_fee_eur">
             <input
               id="cleaning_fee_eur"
               name="cleaning_fee_eur"
@@ -222,7 +230,7 @@ export function BookingForm(props: FormProps) {
               className={adminInputClass}
             />
           </Field>
-          <Field label="Deposit (€)" htmlFor="deposit_eur">
+          <Field label={AD.bookingForm.deposit} htmlFor="deposit_eur">
             <input
               id="deposit_eur"
               name="deposit_eur"
@@ -237,53 +245,62 @@ export function BookingForm(props: FormProps) {
         </div>
         <dl className="mt-4 grid grid-cols-3 gap-3 rounded-lg border border-[var(--color-admin-border)] bg-[var(--color-admin-muted)]/40 p-3 text-xs">
           <div>
-            <dt className="text-[var(--color-admin-muted-foreground)]">Nights</dt>
+            <dt className="text-[var(--color-admin-muted-foreground)]">
+              {AD.bookingForm.nights}
+            </dt>
             <dd className="text-base text-[var(--color-admin-foreground)]">
               {nights}
             </dd>
           </div>
           <div>
-            <dt className="text-[var(--color-admin-muted-foreground)]">Subtotal</dt>
+            <dt className="text-[var(--color-admin-muted-foreground)]">
+              {AD.bookingForm.subtotal}
+            </dt>
             <dd className="text-base text-[var(--color-admin-foreground)]">
-              {formatCurrencyEUR(nights * Number(nightlyAvg), "en-GB")}
+              {formatCurrencyEUR(nights * Number(nightlyAvg), "el-GR")}
             </dd>
           </div>
           <div>
-            <dt className="text-[var(--color-admin-muted-foreground)]">Total</dt>
+            <dt className="text-[var(--color-admin-muted-foreground)]">
+              {AD.bookingForm.total}
+            </dt>
             <dd className="text-base font-medium text-[var(--color-admin-foreground)]">
-              {formatCurrencyEUR(total, "en-GB")}
+              {formatCurrencyEUR(total, "el-GR")}
             </dd>
           </div>
         </dl>
       </FormSection>
 
-      <FormSection title="Status &amp; payment">
+      <FormSection title={AD.bookingForm.sectionStatusPayment}>
         <div className="grid gap-4 sm:grid-cols-2">
-          <Field label="Status" htmlFor="status">
+          <Field label={AD.bookingForm.status} htmlFor="status">
             <select
               id="status"
               name="status"
               defaultValue={initial?.status ?? "pending"}
               className={adminInputClass}
             >
-              <option value="pending">Pending</option>
-              <option value="confirmed">Confirmed</option>
-              <option value="completed">Completed</option>
-              <option value="cancelled">Cancelled</option>
+              <option value="pending">{AD.status.pending}</option>
+              <option value="confirmed">{AD.status.confirmed}</option>
+              <option value="completed">{AD.status.completed}</option>
+              <option value="cancelled">{AD.status.cancelled}</option>
             </select>
           </Field>
-          <Field label="Payment provider" htmlFor="payment_provider">
+          <Field
+            label={AD.bookingForm.paymentProvider}
+            htmlFor="payment_provider"
+          >
             <select
               id="payment_provider"
               name="payment_provider"
               defaultValue={initial?.payment_provider ?? "external"}
               className={adminInputClass}
             >
-              <option value="external">External (cash / bank transfer)</option>
-              <option value="viva">Viva Wallet</option>
+              <option value="external">{AD.bookingForm.paymentExternal}</option>
+              <option value="viva">{AD.bookingForm.paymentViva}</option>
             </select>
           </Field>
-          <Field label="Notes" htmlFor="notes" className="sm:col-span-2">
+          <Field label={AD.bookingForm.notes} htmlFor="notes" className="sm:col-span-2">
             <textarea
               id="notes"
               name="notes"
@@ -298,10 +315,10 @@ export function BookingForm(props: FormProps) {
       <div className="sticky bottom-0 -mx-4 flex justify-end gap-2 border-t border-[var(--color-admin-border)] bg-[var(--color-admin-bg)]/90 px-4 py-3 backdrop-blur md:-mx-8 md:px-8">
         <Button type="submit" size="md" disabled={pending}>
           {pending
-            ? "Saving…"
+            ? AD.common.saving
             : props.mode === "create"
-              ? "Create booking"
-              : "Save changes"}
+              ? AD.bookingForm.createBooking
+              : AD.bookingForm.saveChanges}
         </Button>
       </div>
     </form>

@@ -25,8 +25,8 @@ export const viewport: Viewport = {
 export const metadata: Metadata = {
   metadataBase: new URL(publicEnv.NEXT_PUBLIC_SITE_URL),
   title: {
-    default: `Admin · ${publicEnv.NEXT_PUBLIC_SITE_NAME}`,
-    template: `%s · Admin`,
+    default: `Διαχείριση · ${publicEnv.NEXT_PUBLIC_SITE_NAME}`,
+    template: `%s · Διαχείριση`,
   },
   robots: { index: false, follow: false, nocache: true },
   icons: { icon: "/favicon.ico" },
@@ -39,7 +39,7 @@ export default function AdminRootLayout({
 }) {
   return (
     <html
-      lang="en"
+      lang="el"
       suppressHydrationWarning
       className={`${geistSans.variable} ${geistMono.variable}`}
     >

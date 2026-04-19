@@ -4,6 +4,7 @@ import { publicEnv } from "@/lib/env";
 import { SidebarNav } from "@/components/admin/sidebar-nav";
 import { UserMenu } from "@/components/admin/user-menu";
 import { MobileSidebar } from "@/components/admin/mobile-sidebar";
+import { AD } from "@/lib/admin/strings";
 
 export default async function AdminShellLayout({
   children,
@@ -27,7 +28,7 @@ export default async function AdminShellLayout({
           <SidebarNav role={user.profile.role} />
         </div>
         <div className="border-t border-[var(--color-admin-border)] p-3 text-[10px] uppercase tracking-wider text-[var(--color-admin-muted-foreground)]">
-          v0.1 · Admin
+          {AD.shell.footer}
         </div>
       </aside>
 
@@ -46,7 +47,7 @@ export default async function AdminShellLayout({
                 href="/admin/2fa/setup"
                 className="hidden rounded-full border border-[var(--color-warning)]/40 bg-[var(--color-warning)]/10 px-3 py-1 text-[11px] font-medium text-[var(--color-warning)] hover:bg-[var(--color-warning)]/20 md:inline-flex"
               >
-                Enable 2FA
+                {AD.shell.enable2fa}
               </Link>
             ) : null}
             <UserMenu

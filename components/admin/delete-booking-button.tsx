@@ -3,6 +3,7 @@
 import { Trash2 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { deleteBooking } from "@/app/actions/bookings";
+import { AD } from "@/lib/admin/strings";
 
 export function DeleteBookingButton({
   bookingId,
@@ -17,7 +18,7 @@ export function DeleteBookingButton({
       onSubmit={(e) => {
         if (
           !confirm(
-            `Permanently delete booking for "${guestName}"? Use Cancel status instead unless this is a test record.`,
+            AD.deleteBooking.confirm.replace("{name}", guestName),
           )
         ) {
           e.preventDefault();
@@ -27,7 +28,7 @@ export function DeleteBookingButton({
       <input type="hidden" name="id" value={bookingId} />
       <Button type="submit" variant="outline" size="sm">
         <Trash2 className="h-4 w-4" />
-        Delete
+        {AD.deleteBooking.button}
       </Button>
     </form>
   );

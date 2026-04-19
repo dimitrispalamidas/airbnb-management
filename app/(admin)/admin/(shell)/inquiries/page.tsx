@@ -9,8 +9,9 @@ import {
 import { PageHeader } from "@/components/admin/page-header";
 import { InquiryRow } from "@/components/admin/inquiry-row";
 import { cn } from "@/lib/utils";
+import { AD, adminInquiryFilterLabel } from "@/lib/admin/strings";
 
-export const metadata: Metadata = { title: "Inquiries" };
+export const metadata: Metadata = { title: AD.meta.inquiries };
 export const dynamic = "force-dynamic";
 
 const STATUSES = ["all", "new", "in_progress", "handled", "spam"] as const;
@@ -35,9 +36,9 @@ export default async function InquiriesPage({
   return (
     <div>
       <PageHeader
-        kicker="Inbox"
-        title="Inquiries"
-        description="Reply to leads from the public site within 24 hours."
+        kicker={AD.kickers.inbox}
+        title={AD.inquiries.title}
+        description={AD.inquiries.description}
       />
 
       <div className="mb-4 flex flex-wrap gap-1">
@@ -58,7 +59,7 @@ export default async function InquiriesPage({
                   : "border-[var(--color-admin-border)] text-[var(--color-admin-muted-foreground)] hover:bg-[var(--color-admin-muted)]",
               )}
             >
-              <span className="capitalize">{s.replace("_", " ")}</span>
+              <span>{adminInquiryFilterLabel(s)}</span>
               <span className="rounded-full bg-[var(--color-admin-muted)] px-1.5 text-[10px] text-[var(--color-admin-muted-foreground)]">
                 {count}
               </span>
@@ -70,7 +71,9 @@ export default async function InquiriesPage({
       <ul className="divide-y divide-[var(--color-admin-border)] overflow-hidden rounded-xl border border-[var(--color-admin-border)] bg-[var(--color-admin-surface)]">
         {inquiries.length === 0 ? (
           <li className="px-5 py-12 text-center text-sm text-[var(--color-admin-muted-foreground)]">
-            No inquiries{filter === "all" ? " yet" : ` in "${filter}"`}.
+            {filter === "all"
+              ? AD.inquiries.empty
+              : AD.inquiries.emptyFiltered}
           </li>
         ) : (
           inquiries.map((inq) => (

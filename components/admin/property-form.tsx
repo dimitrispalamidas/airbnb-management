@@ -17,13 +17,14 @@ import {
 } from "@/app/actions/properties";
 import { slugify } from "@/lib/utils";
 import type { Property } from "@/lib/supabase/types";
+import { AD } from "@/lib/admin/strings";
 
 const INITIAL: ActionState = { ok: false };
 
 const ERROR_MAP: Record<string, string> = {
-  validation_error: "Please double-check your inputs.",
-  slug_exists: "Slug is already taken.",
-  server_error: "Could not save. Try again.",
+  validation_error: AD.propertyForm.errors.validation_error,
+  slug_exists: AD.propertyForm.errors.slug_exists,
+  server_error: AD.propertyForm.errors.server_error,
 };
 
 type FormProps =
@@ -46,9 +47,9 @@ export function PropertyForm(props: FormProps) {
   React.useEffect(() => {
     if (state === INITIAL) return;
     if (state.ok) {
-      toast.success("Saved.");
+      toast.success(AD.propertyForm.saved);
     } else if (state.message) {
-      toast.error(ERROR_MAP[state.message] ?? "Something went wrong.");
+      toast.error(ERROR_MAP[state.message] ?? AD.propertyForm.errors.generic);
     }
   }, [state]);
 
@@ -60,11 +61,11 @@ export function PropertyForm(props: FormProps) {
   return (
     <form action={formAction} className="space-y-6">
       <FormSection
-        title="Basic info"
-        description="Bilingual content for the public site."
+        title={AD.propertyForm.basicTitle}
+        description={AD.propertyForm.basicDesc}
       >
         <div className="grid gap-4 sm:grid-cols-2">
-          <Field label="Name (Greek)" htmlFor="name_el">
+          <Field label={AD.propertyForm.nameEl} htmlFor="name_el">
             <input
               id="name_el"
               name="name_el"
@@ -74,7 +75,7 @@ export function PropertyForm(props: FormProps) {
               className={adminInputClass}
             />
           </Field>
-          <Field label="Name (English)" htmlFor="name_en">
+          <Field label={AD.propertyForm.nameEn} htmlFor="name_en">
             <input
               id="name_en"
               name="name_en"
@@ -87,9 +88,9 @@ export function PropertyForm(props: FormProps) {
           </Field>
 
           <Field
-            label="Slug"
+            label={AD.propertyForm.slug}
             htmlFor="slug"
-            hint="Lowercase letters, numbers, hyphens. Used in the URL."
+            hint={AD.propertyForm.slugHint}
           >
             <input
               id="slug"
@@ -105,20 +106,20 @@ export function PropertyForm(props: FormProps) {
               className={adminInputClass + " font-mono"}
             />
           </Field>
-          <Field label="Status" htmlFor="status">
+          <Field label={AD.propertyForm.status} htmlFor="status">
             <select
               id="status"
               name="status"
               defaultValue={initial?.status ?? "draft"}
               className={adminInputClass}
             >
-              <option value="draft">Draft</option>
-              <option value="active">Active</option>
-              <option value="paused">Paused</option>
+              <option value="draft">{AD.propertyForm.statusDraft}</option>
+              <option value="active">{AD.propertyForm.statusActive}</option>
+              <option value="paused">{AD.propertyForm.statusPaused}</option>
             </select>
           </Field>
 
-          <Field label="Short description (Greek)" htmlFor="short_description_el" className="sm:col-span-2">
+          <Field label={AD.propertyForm.shortEl} htmlFor="short_description_el" className="sm:col-span-2">
             <textarea
               id="short_description_el"
               name="short_description_el"
@@ -128,7 +129,7 @@ export function PropertyForm(props: FormProps) {
               className={adminTextareaClass + " min-h-20"}
             />
           </Field>
-          <Field label="Short description (English)" htmlFor="short_description_en" className="sm:col-span-2">
+          <Field label={AD.propertyForm.shortEn} htmlFor="short_description_en" className="sm:col-span-2">
             <textarea
               id="short_description_en"
               name="short_description_en"
@@ -139,7 +140,7 @@ export function PropertyForm(props: FormProps) {
             />
           </Field>
 
-          <Field label="Description (Greek)" htmlFor="description_el" className="sm:col-span-2">
+          <Field label={AD.propertyForm.descEl} htmlFor="description_el" className="sm:col-span-2">
             <textarea
               id="description_el"
               name="description_el"
@@ -149,7 +150,7 @@ export function PropertyForm(props: FormProps) {
               className={adminTextareaClass + " min-h-40"}
             />
           </Field>
-          <Field label="Description (English)" htmlFor="description_en" className="sm:col-span-2">
+          <Field label={AD.propertyForm.descEn} htmlFor="description_en" className="sm:col-span-2">
             <textarea
               id="description_en"
               name="description_en"
@@ -162,9 +163,9 @@ export function PropertyForm(props: FormProps) {
         </div>
       </FormSection>
 
-      <FormSection title="Location" description="Used for maps and SEO.">
+      <FormSection title={AD.propertyForm.locationTitle} description={AD.propertyForm.locationDesc}>
         <div className="grid gap-4 sm:grid-cols-2">
-          <Field label="City" htmlFor="city">
+          <Field label={AD.propertyForm.city} htmlFor="city">
             <input
               id="city"
               name="city"
@@ -174,7 +175,7 @@ export function PropertyForm(props: FormProps) {
               className={adminInputClass}
             />
           </Field>
-          <Field label="Area / neighborhood" htmlFor="area">
+          <Field label={AD.propertyForm.area} htmlFor="area">
             <input
               id="area"
               name="area"
@@ -183,7 +184,7 @@ export function PropertyForm(props: FormProps) {
               className={adminInputClass}
             />
           </Field>
-          <Field label="Address" htmlFor="address" className="sm:col-span-2">
+          <Field label={AD.propertyForm.address} htmlFor="address" className="sm:col-span-2">
             <input
               id="address"
               name="address"
@@ -192,7 +193,7 @@ export function PropertyForm(props: FormProps) {
               className={adminInputClass}
             />
           </Field>
-          <Field label="Latitude" htmlFor="lat">
+          <Field label={AD.propertyForm.lat} htmlFor="lat">
             <input
               id="lat"
               name="lat"
@@ -202,7 +203,7 @@ export function PropertyForm(props: FormProps) {
               className={adminInputClass}
             />
           </Field>
-          <Field label="Longitude" htmlFor="lng">
+          <Field label={AD.propertyForm.lng} htmlFor="lng">
             <input
               id="lng"
               name="lng"
@@ -215,9 +216,9 @@ export function PropertyForm(props: FormProps) {
         </div>
       </FormSection>
 
-      <FormSection title="Capacity">
+      <FormSection title={AD.propertyForm.capacityTitle}>
         <div className="grid gap-4 sm:grid-cols-4">
-          <Field label="Bedrooms" htmlFor="bedrooms">
+          <Field label={AD.propertyForm.bedrooms} htmlFor="bedrooms">
             <input
               id="bedrooms"
               name="bedrooms"
@@ -229,7 +230,7 @@ export function PropertyForm(props: FormProps) {
               className={adminInputClass}
             />
           </Field>
-          <Field label="Beds" htmlFor="beds">
+          <Field label={AD.propertyForm.beds} htmlFor="beds">
             <input
               id="beds"
               name="beds"
@@ -241,7 +242,7 @@ export function PropertyForm(props: FormProps) {
               className={adminInputClass}
             />
           </Field>
-          <Field label="Bathrooms" htmlFor="bathrooms">
+          <Field label={AD.propertyForm.bathrooms} htmlFor="bathrooms">
             <input
               id="bathrooms"
               name="bathrooms"
@@ -253,7 +254,7 @@ export function PropertyForm(props: FormProps) {
               className={adminInputClass}
             />
           </Field>
-          <Field label="Max guests" htmlFor="max_guests">
+          <Field label={AD.propertyForm.maxGuests} htmlFor="max_guests">
             <input
               id="max_guests"
               name="max_guests"
@@ -265,7 +266,7 @@ export function PropertyForm(props: FormProps) {
               className={adminInputClass}
             />
           </Field>
-          <Field label="Size (sqm)" htmlFor="size_sqm">
+          <Field label={AD.propertyForm.sizeSqm} htmlFor="size_sqm">
             <input
               id="size_sqm"
               name="size_sqm"
@@ -276,7 +277,7 @@ export function PropertyForm(props: FormProps) {
               className={adminInputClass}
             />
           </Field>
-          <Field label="Min nights" htmlFor="min_nights">
+          <Field label={AD.propertyForm.minNights} htmlFor="min_nights">
             <input
               id="min_nights"
               name="min_nights"
@@ -291,9 +292,9 @@ export function PropertyForm(props: FormProps) {
         </div>
       </FormSection>
 
-      <FormSection title="Pricing" description="Base nightly rate; overrides via pricing rules.">
+      <FormSection title={AD.propertyForm.pricingTitle} description={AD.propertyForm.pricingDesc}>
         <div className="grid gap-4 sm:grid-cols-2">
-          <Field label="Base nightly price (EUR)" htmlFor="base_price_eur">
+          <Field label={AD.propertyForm.basePrice} htmlFor="base_price_eur">
             <input
               id="base_price_eur"
               name="base_price_eur"
@@ -305,7 +306,7 @@ export function PropertyForm(props: FormProps) {
               className={adminInputClass}
             />
           </Field>
-          <Field label="Cleaning fee (EUR)" htmlFor="cleaning_fee_eur">
+          <Field label={AD.propertyForm.cleaningFee} htmlFor="cleaning_fee_eur">
             <input
               id="cleaning_fee_eur"
               name="cleaning_fee_eur"
@@ -320,9 +321,9 @@ export function PropertyForm(props: FormProps) {
         </div>
       </FormSection>
 
-      <FormSection title="OTA listings" description="Optional links to your live listings.">
+      <FormSection title={AD.propertyForm.otaTitle} description={AD.propertyForm.otaDesc}>
         <div className="grid gap-4 sm:grid-cols-2">
-          <Field label="Airbnb URL" htmlFor="airbnb_listing_url">
+          <Field label={AD.propertyForm.airbnbUrl} htmlFor="airbnb_listing_url">
             <input
               id="airbnb_listing_url"
               name="airbnb_listing_url"
@@ -332,7 +333,7 @@ export function PropertyForm(props: FormProps) {
               className={adminInputClass}
             />
           </Field>
-          <Field label="Booking.com URL" htmlFor="booking_listing_url">
+          <Field label={AD.propertyForm.bookingUrl} htmlFor="booking_listing_url">
             <input
               id="booking_listing_url"
               name="booking_listing_url"
@@ -348,10 +349,10 @@ export function PropertyForm(props: FormProps) {
       <div className="sticky bottom-0 -mx-4 flex justify-end gap-2 border-t border-[var(--color-admin-border)] bg-[var(--color-admin-bg)]/90 px-4 py-3 backdrop-blur md:-mx-8 md:px-8">
         <Button type="submit" size="md" disabled={pending}>
           {pending
-            ? "Saving…"
+            ? AD.common.saving
             : props.mode === "create"
-              ? "Create property"
-              : "Save changes"}
+              ? AD.propertyForm.createProperty
+              : AD.propertyForm.saveChanges}
         </Button>
       </div>
     </form>
