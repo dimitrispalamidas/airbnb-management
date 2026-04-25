@@ -30,6 +30,12 @@
     "blog": "Journal",
     "journalTitle": "Journal",
     "journalSubtitle": "Notes, tips and dispatches from the field.",
+    "blogReadMore": "Read",
+    "blogFeatured": "Featured",
+    "blogCatAll": "All",
+    "blogCatNews": "News",
+    "blogCatMarket": "Market",
+    "blogCatLegal": "Legal",
     "contact": "Contact",
     "owners": "For owners",
     "admin": "Admin"
@@ -137,35 +143,35 @@
       "items": {
         "channel": {
           "title": "Channel management",
-          "desc": "Airbnb, Booking, Vrbo, Expedia. Synced calendars, zero double-bookings."
+          "desc": "Airbnb, Booking, Vrbo, Expedia — synced calendars, zero double-bookings."
         },
         "pricing": {
           "title": "Dynamic pricing",
-          "desc": "Daily price adjustments based on demand, seasonality and local events."
+          "desc": "Daily price adjustments based on demand, seasonality and local market data."
         },
         "photography": {
-          "title": "Editorial photography",
-          "desc": "Editorial-style shoots, drone, twilight. Photos that lift CTR."
+          "title": "Professional photography",
+          "desc": "Property shoots, aerial drone and twilight photos that drive bookings."
         },
         "guests": {
           "title": "Guest experience 24/7",
-          "desc": "Multilingual chat, check-in/out, welcome guide, all-day support."
+          "desc": "Communication, check-in/out and full support throughout every stay."
         },
         "cleaning": {
           "title": "Cleaning & linen",
-          "desc": "Professional crews, hotel-grade linen, consumables, quality checks."
+          "desc": "Professional crews, hotel-grade linen and quality checks after every stay."
         },
         "maintenance": {
           "title": "Maintenance & repairs",
-          "desc": "Minor repairs, plumbing, electrical. Vetted technician network."
+          "desc": "Minor repairs, plumbing, electrical — vetted technician network on call."
         },
         "compliance": {
           "title": "AADE & myDATA",
           "desc": "Short-term rental declarations, city tax, electronic invoicing."
         },
         "reporting": {
-          "title": "Owner dashboard",
-          "desc": "Live revenue, bookings, statistics. Transparency on every euro."
+          "title": "Owner reports",
+          "desc": "Monthly revenue, bookings and review analysis — full transparency."
         }
       }
     },
@@ -510,13 +516,21 @@
       "email": "Email",
       "phone": "Phone",
       "message": "Message",
+      "messagePlaceholder": "(example) Hello, I am interested in property management...",
       "submit": "Send message",
       "success": "Thanks! We will get back to you shortly.",
       "error": "Something went wrong. Please try again."
     },
     "info": {
       "title": "Contact details",
-      "address": "Address"
+      "kicker": "Get in touch",
+      "address": "Address",
+      "email": "Email",
+      "phone": "Phone",
+      "responseTime": "Response time",
+      "responseValue": "< 24 h",
+      "location": "Kalamata, Messinia",
+      "orCallUs": "or call us directly at"
     }
   },
   "booking": {
@@ -590,15 +604,15 @@
         },
         "data": {
           "title": "What we collect",
-          "body": "Booking and inquiry forms: name, email, phone, message, dates, guest count. Payments are processed by Viva Wallet — we receive only a transaction reference and amount, not card details. Server logs include IP addresses for security and rate limiting."
+          "body": "Contact and property enquiry forms: name, email, phone number, property information and message. Server logs include IP addresses for security and rate limiting."
         },
         "purposes": {
           "title": "Why we use it",
-          "body": "To answer your inquiries, fulfil bookings, send transactional emails, and comply with Greek short-term rental obligations."
+          "body": "To respond to your enquiries, assess your property's rental potential and prepare a management proposal."
         },
         "retention": {
           "title": "How long we keep it",
-          "body": "Inquiries are kept for 12 months. Booking and payment records are kept for 5 years for tax and legal compliance, then deleted or anonymised."
+          "body": "Enquiries and communications are kept for 24 months from the last contact. Records relating to active management agreements are kept for 5 years for tax and legal compliance."
         },
         "rights": {
           "title": "Your rights",
@@ -612,27 +626,27 @@
     },
     "terms": {
       "title": "Terms of service",
-      "intro": "By booking through this website you agree to the following terms. They are written in plain language; if anything is unclear, get in touch.",
+      "intro": "These terms govern the management agreement between Messinian Stays and each property owner who entrusts us with their property.",
       "sections": {
-        "booking": {
-          "title": "Bookings",
-          "body": "A booking is confirmed only after successful payment via Viva Wallet. Until then, dates are held for a short window and may be released."
+        "scope": {
+          "title": "Scope of services",
+          "body": "Messinian Stays provides end-to-end short-term rental management: professional photography, listing creation and optimisation, dynamic pricing, booking management, guest communication, check-in/out coordination and professional cleaning after each stay."
         },
-        "payment": {
-          "title": "Payment",
-          "body": "Payment is processed by Viva Wallet. Prices include VAT where applicable. Currency is Euro (EUR)."
+        "fees": {
+          "title": "Fees",
+          "body": "Our management fee is 20% of gross booking revenue. A cleaning fee of €40–50 per booking applies, depending on property size. There are no monthly retainers or setup fees."
         },
-        "cancellation": {
-          "title": "Cancellation & refunds",
-          "body": "Cancellations are accepted until 7 days before check-in for a full refund. Within 7 days the booking is non-refundable, except for force majeure."
+        "owner": {
+          "title": "Owner obligations",
+          "body": "The owner confirms that the property holds the required short-term rental licence (AMA/AADE) and is in good condition. The owner grants access for photography, cleaning and guest check-in/out."
         },
-        "checkin": {
-          "title": "Check-in & house rules",
-          "body": "Check-in is from 15:00, check-out by 11:00. Smoking, parties and unregistered guests are not permitted."
+        "termination": {
+          "title": "Termination",
+          "body": "Either party may terminate the agreement with 30 days' written notice. Confirmed bookings already in place will be honoured through the guest's check-out date."
         },
         "liability": {
           "title": "Liability",
-          "body": "We are not liable for indirect damages. Our maximum liability is limited to the booking amount you paid."
+          "body": "Messinian Stays is not liable for damages caused by guests beyond what the relevant platform's Host Guarantee covers. The owner retains full ownership of the property at all times."
         },
         "law": {
           "title": "Governing law",

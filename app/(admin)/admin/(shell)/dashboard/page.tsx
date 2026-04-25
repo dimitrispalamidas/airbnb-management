@@ -18,6 +18,14 @@ import { getDashboardKpis } from "@/lib/queries/admin-stats";
 import { formatCurrencyEUR } from "@/lib/utils";
 import { KpiCard } from "@/components/admin/kpi-card";
 import { AD } from "@/lib/admin/strings";
+import { Button } from "@/components/ui/button";
+import {
+  Card,
+  CardContent,
+  CardHeader,
+  CardTitle,
+} from "@/components/ui/card";
+import { Empty, EmptyDescription, EmptyHeader } from "@/components/ui/empty";
 
 export const metadata: Metadata = { title: AD.meta.dashboard };
 export const dynamic = "force-dynamic";
@@ -27,10 +35,10 @@ export default async function DashboardPage() {
   const kpis = await getDashboardKpis();
 
   return (
-    <div className="space-y-10">
+    <div className="flex flex-col gap-10">
       <div className="flex flex-wrap items-end justify-between gap-3">
         <div>
-          <p className="text-xs uppercase tracking-wider text-[var(--color-admin-muted-foreground)]">
+          <p className="text-xs uppercase tracking-wider text-muted-foreground">
             {format(new Date(), "EEEE · d MMM yyyy", { locale: el })}
           </p>
           <h1 className="mt-2 font-serif text-3xl tracking-tight md:text-4xl">
@@ -38,15 +46,12 @@ export default async function DashboardPage() {
             {user.profile.full_name?.split(" ")[0] || AD.dashboard.welcomeThere}.
           </h1>
         </div>
-        <div className="flex items-center gap-2">
-          <Link
-            href="/admin/properties/new"
-            className="inline-flex items-center gap-2 rounded-lg border border-[var(--color-admin-border)] bg-[var(--color-admin-muted)] px-3 py-2 text-sm hover:bg-[var(--color-admin-border)]"
-          >
-            <Sparkles className="h-4 w-4" />
+        <Button asChild variant="outline" size="default">
+          <Link href="/admin/properties/new">
+            <Sparkles data-icon="inline-start" />
             {AD.dashboard.newProperty}
           </Link>
-        </div>
+        </Button>
       </div>
 
       <section className="grid gap-4 md:grid-cols-2 xl:grid-cols-4">
@@ -129,36 +134,40 @@ export default async function DashboardPage() {
         />
       </section>
 
-      <section className="rounded-xl border border-[var(--color-admin-border)] bg-[var(--color-admin-surface)] p-5">
-        <div className="flex items-center gap-2">
-          <CalendarRange className="h-4 w-4 text-[var(--color-admin-muted-foreground)]" />
-          <h2 className="text-sm uppercase tracking-wider text-[var(--color-admin-muted-foreground)]">
-            {AD.dashboard.quickActions}
-          </h2>
-        </div>
-        <div className="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
-          <QuickAction
-            href="/admin/calendar"
-            title={AD.dashboard.qaCalendar}
-            description={AD.dashboard.qaCalendarDesc}
-          />
-          <QuickAction
-            href="/admin/bookings"
-            title={AD.dashboard.qaBookings}
-            description={AD.dashboard.qaBookingsDesc}
-          />
-          <QuickAction
-            href="/admin/inquiries"
-            title={AD.dashboard.qaInquiries}
-            description={AD.dashboard.qaInquiriesDesc}
-          />
-          <QuickAction
-            href="/admin/tasks"
-            title={AD.dashboard.qaTasks}
-            description={AD.dashboard.qaTasksDesc}
-          />
-        </div>
-      </section>
+      <Card>
+        <CardHeader>
+          <div className="flex items-center gap-2">
+            <CalendarRange className="h-4 w-4 text-muted-foreground" />
+            <CardTitle className="text-sm uppercase tracking-wider text-muted-foreground">
+              {AD.dashboard.quickActions}
+            </CardTitle>
+          </div>
+        </CardHeader>
+        <CardContent>
+          <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+            <QuickAction
+              href="/admin/calendar"
+              title={AD.dashboard.qaCalendar}
+              description={AD.dashboard.qaCalendarDesc}
+            />
+            <QuickAction
+              href="/admin/bookings"
+              title={AD.dashboard.qaBookings}
+              description={AD.dashboard.qaBookingsDesc}
+            />
+            <QuickAction
+              href="/admin/inquiries"
+              title={AD.dashboard.qaInquiries}
+              description={AD.dashboard.qaInquiriesDesc}
+            />
+            <QuickAction
+              href="/admin/tasks"
+              title={AD.dashboard.qaTasks}
+              description={AD.dashboard.qaTasksDesc}
+            />
+          </div>
+        </CardContent>
+      </Card>
     </div>
   );
 }
@@ -182,49 +191,51 @@ function Panel({
   }>;
 }) {
   return (
-    <div className="rounded-xl border border-[var(--color-admin-border)] bg-[var(--color-admin-surface)]">
-      <header className="flex items-center justify-between border-b border-[var(--color-admin-border)] px-5 py-3">
+    <Card>
+      <CardHeader className="border-b">
         <div className="flex items-center gap-2">
-          <Icon className="h-4 w-4 text-[var(--color-admin-muted-foreground)]" />
-          <h3 className="text-sm font-medium">{title}</h3>
+          <Icon className="h-4 w-4 text-muted-foreground" />
+          <CardTitle className="text-sm font-medium">{title}</CardTitle>
         </div>
-      </header>
-      {items.length === 0 ? (
-        <div className="px-5 py-8 text-center text-sm text-[var(--color-admin-muted-foreground)]">
-          {empty}
-        </div>
-      ) : (
-        <ul className="divide-y divide-[var(--color-admin-border)]">
-          {items.map((item) => (
-            <li key={item.id}>
-              <Link
-                href={item.href}
-                className="flex items-center justify-between gap-3 px-5 py-3 transition-colors hover:bg-[var(--color-admin-muted)]"
-              >
-                <div className="min-w-0">
-                  <p className="truncate text-sm text-[var(--color-admin-foreground)]">
-                    {item.primary}
-                  </p>
-                  <p className="truncate text-xs text-[var(--color-admin-muted-foreground)]">
-                    {item.secondary}
-                  </p>
-                </div>
-                <div className="text-right">
-                  <p className="text-xs uppercase tracking-wider text-[var(--color-admin-muted-foreground)]">
-                    {item.meta}
-                  </p>
-                  {item.extra ? (
-                    <p className="text-xs text-[var(--color-admin-foreground)]">
-                      {item.extra}
+      </CardHeader>
+      <CardContent className="px-0">
+        {items.length === 0 ? (
+          <Empty className="py-6">
+            <EmptyHeader>
+              <EmptyDescription>{empty}</EmptyDescription>
+            </EmptyHeader>
+          </Empty>
+        ) : (
+          <ul className="divide-y">
+            {items.map((item) => (
+              <li key={item.id}>
+                <Link
+                  href={item.href}
+                  className="flex items-center justify-between gap-3 px-4 py-3 transition-colors hover:bg-muted"
+                >
+                  <div className="min-w-0">
+                    <p className="truncate text-sm text-foreground">
+                      {item.primary}
                     </p>
-                  ) : null}
-                </div>
-              </Link>
-            </li>
-          ))}
-        </ul>
-      )}
-    </div>
+                    <p className="truncate text-xs text-muted-foreground">
+                      {item.secondary}
+                    </p>
+                  </div>
+                  <div className="text-right">
+                    <p className="text-xs uppercase tracking-wider text-muted-foreground">
+                      {item.meta}
+                    </p>
+                    {item.extra ? (
+                      <p className="text-xs text-foreground">{item.extra}</p>
+                    ) : null}
+                  </div>
+                </Link>
+              </li>
+            ))}
+          </ul>
+        )}
+      </CardContent>
+    </Card>
   );
 }
 
@@ -240,14 +251,10 @@ function QuickAction({
   return (
     <Link
       href={href}
-      className="group rounded-lg border border-[var(--color-admin-border)] p-4 transition-colors hover:border-[var(--color-admin-accent)]/40 hover:bg-[var(--color-admin-muted)]"
+      className="group rounded-lg border border-border p-4 transition-colors hover:border-accent/40 hover:bg-muted"
     >
-      <p className="text-sm font-medium text-[var(--color-admin-foreground)]">
-        {title}
-      </p>
-      <p className="mt-1 text-xs text-[var(--color-admin-muted-foreground)]">
-        {description}
-      </p>
+      <p className="text-sm font-medium text-foreground">{title}</p>
+      <p className="mt-1 text-xs text-muted-foreground">{description}</p>
     </Link>
   );
 }

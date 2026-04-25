@@ -1,11 +1,15 @@
 import Image from "next/image";
 import { useLocale, useTranslations } from "next-intl";
+import { BedDouble, Bath, Users } from "lucide-react";
+
 import { Link } from "@/i18n/navigation";
 import { publicImageUrl } from "@/lib/storage";
 import { localizedField, type PropertyListItem } from "@/lib/queries/properties";
 import { formatCurrencyEUR } from "@/lib/utils";
 import type { Locale } from "@/lib/supabase/types";
-import { BedDouble, Bath, Users } from "lucide-react";
+
+import { Badge } from "@/components/ui/badge";
+import { Card, CardContent } from "@/components/ui/card";
 
 const FALLBACK_IMG =
   "https://images.unsplash.com/photo-1505691938895-1758d7feb511?auto=format&fit=crop&w=1200&q=80";
@@ -15,7 +19,11 @@ export function PropertyCard({ property }: { property: PropertyListItem }) {
   const t = useTranslations("common");
 
   const name = localizedField(property.name, locale, property.slug);
-  const subtitle = localizedField(property.short_description, locale, property.city);
+  const subtitle = localizedField(
+    property.short_description,
+    locale,
+    property.city,
+  );
   const cover = property.cover
     ? publicImageUrl(property.cover.storage_path)
     : FALLBACK_IMG;
@@ -23,7 +31,7 @@ export function PropertyCard({ property }: { property: PropertyListItem }) {
 
   return (
     <Link href={`/properties/${property.slug}`} className="group block">
-      <article className="overflow-hidden rounded-2xl bg-[var(--color-card)]">
+      <Card className="gap-0 overflow-hidden ring-foreground/5 transition-all group-hover:ring-foreground/15 group-hover:shadow-lg">
         <div className="relative aspect-[4/5] overflow-hidden">
           <Image
             src={cover}
@@ -33,22 +41,28 @@ export function PropertyCard({ property }: { property: PropertyListItem }) {
             className="object-cover transition-transform duration-700 ease-out group-hover:scale-105"
           />
           <div className="absolute inset-x-3 top-3 flex items-center justify-between">
-            <span className="rounded-full bg-white/90 px-3 py-1 text-xs font-medium text-[var(--color-foreground)] backdrop-blur">
+            <Badge
+              variant="secondary"
+              className="bg-background/90 text-foreground backdrop-blur"
+            >
               {property.city}
-            </span>
-            <span className="rounded-full bg-[var(--color-foreground)] px-3 py-1 text-xs font-medium text-[var(--color-background)]">
+            </Badge>
+            <Badge
+              variant="default"
+              className="bg-foreground text-background"
+            >
               {t("from")} {formatCurrencyEUR(property.base_price_eur, localeCode)}
-            </span>
+            </Badge>
           </div>
         </div>
-        <div className="px-1 pb-1 pt-4">
-          <h3 className="font-serif text-2xl tracking-tight text-[var(--color-foreground)] line-clamp-1">
+        <CardContent className="px-1 pt-4 pb-1">
+          <h3 className="line-clamp-1 font-serif text-2xl tracking-tight text-foreground">
             {name}
           </h3>
-          <p className="mt-1.5 text-sm text-[var(--color-muted-foreground)] line-clamp-1">
+          <p className="mt-1.5 line-clamp-1 text-sm text-muted-foreground">
             {subtitle}
           </p>
-          <ul className="mt-4 flex items-center gap-5 text-xs text-[var(--color-muted-foreground)]">
+          <ul className="mt-4 flex items-center gap-5 text-xs text-muted-foreground">
             <li className="inline-flex items-center gap-1.5">
               <Users className="h-4 w-4" /> {property.max_guests}
             </li>
@@ -59,8 +73,8 @@ export function PropertyCard({ property }: { property: PropertyListItem }) {
               <Bath className="h-4 w-4" /> {property.bathrooms}
             </li>
           </ul>
-        </div>
-      </article>
+        </CardContent>
+      </Card>
     </Link>
   );
 }

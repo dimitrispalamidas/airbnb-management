@@ -1,5 +1,12 @@
 import type { LucideIcon } from "lucide-react";
+
 import { cn } from "@/lib/utils";
+import {
+  Card,
+  CardDescription,
+  CardHeader,
+  CardTitle,
+} from "@/components/ui/card";
 
 export function KpiCard({
   label,
@@ -15,30 +22,33 @@ export function KpiCard({
   tone?: "default" | "success" | "warning" | "danger";
 }) {
   const toneClass = {
-    default: "text-[var(--color-admin-foreground)]",
+    default: "text-foreground",
     success: "text-[var(--color-success)]",
     warning: "text-[var(--color-warning)]",
     danger: "text-[var(--color-danger)]",
   }[tone];
 
   return (
-    <div className="rounded-xl border border-[var(--color-admin-border)] bg-[var(--color-admin-surface)] p-5">
-      <div className="flex items-center justify-between">
-        <p className="text-xs uppercase tracking-wider text-[var(--color-admin-muted-foreground)]">
+    <Card className="ring-foreground/10">
+      <CardHeader className="grid-cols-[1fr_auto] gap-2">
+        <CardDescription className="text-xs uppercase tracking-wider">
           {label}
-        </p>
+        </CardDescription>
         {Icon ? (
-          <Icon className="h-4 w-4 text-[var(--color-admin-muted-foreground)]" />
+          <Icon className="h-4 w-4 text-muted-foreground" />
         ) : null}
-      </div>
-      <p className={cn("mt-3 font-serif text-3xl tracking-tight", toneClass)}>
-        {value}
-      </p>
-      {hint ? (
-        <p className="mt-1 text-xs text-[var(--color-admin-muted-foreground)]">
-          {hint}
-        </p>
-      ) : null}
-    </div>
+        <CardTitle
+          className={cn(
+            "col-span-2 mt-2 font-serif text-3xl tracking-tight",
+            toneClass,
+          )}
+        >
+          {value}
+        </CardTitle>
+        {hint ? (
+          <CardDescription className="col-span-2">{hint}</CardDescription>
+        ) : null}
+      </CardHeader>
+    </Card>
   );
 }

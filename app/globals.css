@@ -1,31 +1,29 @@
 @import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
 
+@custom-variant dark (&:is(.dark *));
+
+/* -----------------------------------------------------------------------------
+ * Brand tokens that are NOT mapped through shadcn's @theme inline block.
+ * Includes fonts, radii scale, shadows, status colors, surface tints, and the
+ * admin sub-palette. shadcn-driven tokens (background, foreground, primary,
+ * accent, card, border, muted, ring, sidebar, charts) live in :root/.dark
+ * below and are mapped via @theme inline.
+ * -------------------------------------------------------------------------- */
 @theme {
-  --color-background: #ffffff;
-  --color-foreground: #0b1220;
-  --color-muted: #f6f7f9;
-  --color-muted-foreground: #5b6577;
-  --color-border: #e6e8ee;
-  --color-card: #ffffff;
-  --color-card-foreground: #0b1220;
-
-  --color-primary: #0b1f3a;
-  --color-primary-foreground: #ffffff;
-
-  --color-accent: #ff6b3d;
-  --color-accent-foreground: #ffffff;
-  --color-accent-soft: #fff1ec;
-
   --color-tint-warm: #fff7f3;
   --color-tint-cool: #f0f4ff;
   --color-tint-mint: #ecfaf3;
 
-  --color-ring: #0b1f3a;
   --color-success: #10b981;
   --color-warning: #d97706;
   --color-danger: #dc2626;
 
-  /* Admin — light surface aligned with marketing (warm bg, navy text, coral accents) */
+  --color-accent-soft: #fff1ec;
+  --color-accent-deep: #e54d1f;
+
+  /* Admin warm surface */
   --color-admin-bg: #fbf9f4;
   --color-admin-surface: #ffffff;
   --color-admin-border: #e6e8ee;
@@ -35,16 +33,11 @@
   --color-admin-accent: #ff6b3d;
   --color-admin-nav-active: #fff1ec;
 
-  --font-sans: var(--font-geist-sans);
-  --font-serif: var(--font-fraunces);
+  --font-sans: var(--font-inter);
+  --font-serif: var(--font-playfair);
   --font-mono: var(--font-geist-mono);
 
   --radius-xs: 0.375rem;
-  --radius-sm: 0.625rem;
-  --radius-md: 0.875rem;
-  --radius-lg: 1.125rem;
-  --radius-xl: 1.5rem;
-  --radius-2xl: 2rem;
 
   --shadow-soft: 0 1px 2px 0 rgb(11 18 32 / 0.04), 0 4px 12px -2px rgb(11 18 32 / 0.06);
   --shadow-card: 0 1px 3px 0 rgb(11 18 32 / 0.05), 0 8px 24px -8px rgb(11 18 32 / 0.08);
@@ -52,29 +45,180 @@
   --shadow-glow: 0 0 0 1px rgb(255 255 255 / 0.08), 0 30px 80px -20px rgb(11 18 32 / 0.4);
 }
 
-/* Default palette: coral (warm, mediterranean) */
-:root,
+/* -----------------------------------------------------------------------------
+ * shadcn token surface — driven by CSS vars in :root / .dark.
+ * Brand: navy primary (#0b1f3a), coral accent (#ff6b3d), warm whites.
+ * -------------------------------------------------------------------------- */
+@theme inline {
+  --font-heading: var(--font-playfair);
+  --font-sans: var(--font-sans);
+
+  --color-sidebar-ring: var(--sidebar-ring);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar: var(--sidebar);
+
+  --color-chart-5: var(--chart-5);
+  --color-chart-4: var(--chart-4);
+  --color-chart-3: var(--chart-3);
+  --color-chart-2: var(--chart-2);
+  --color-chart-1: var(--chart-1);
+
+  --color-ring: var(--ring);
+  --color-input: var(--input);
+  --color-border: var(--border);
+  --color-destructive: var(--destructive);
+
+  --color-accent-foreground: var(--accent-foreground);
+  --color-accent: var(--accent);
+
+  --color-muted-foreground: var(--muted-foreground);
+  --color-muted: var(--muted);
+
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-secondary: var(--secondary);
+
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary: var(--primary);
+
+  --color-popover-foreground: var(--popover-foreground);
+  --color-popover: var(--popover);
+
+  --color-card-foreground: var(--card-foreground);
+  --color-card: var(--card);
+
+  --color-foreground: var(--foreground);
+  --color-background: var(--background);
+
+  --radius-sm: calc(var(--radius) * 0.6);
+  --radius-md: calc(var(--radius) * 0.8);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) * 1.4);
+  --radius-2xl: calc(var(--radius) * 1.8);
+  --radius-3xl: calc(var(--radius) * 2.2);
+  --radius-4xl: calc(var(--radius) * 2.6);
+}
+
+/* Light theme — Navy primary (#1E3A5F) + Coral accent (#FF6B6B) */
+:root {
+  --background: oklch(1 0 0);
+  --foreground: oklch(0.16 0.04 260);
+
+  --card: oklch(1 0 0);
+  --card-foreground: oklch(0.16 0.04 260);
+
+  --popover: oklch(1 0 0);
+  --popover-foreground: oklch(0.16 0.04 260);
+
+  --primary: oklch(0.27 0.10 255);
+  --primary-foreground: oklch(1 0 0);
+
+  --secondary: oklch(0.97 0.005 260);
+  --secondary-foreground: oklch(0.27 0.10 255);
+
+  --muted: oklch(0.97 0.005 260);
+  --muted-foreground: oklch(0.5 0.025 250);
+
+  --accent: oklch(0.68 0.19 17);
+  --accent-foreground: oklch(1 0 0);
+
+  --destructive: oklch(0.58 0.22 25);
+
+  --border: oklch(0.92 0.005 260);
+  --input: oklch(0.92 0.005 260);
+  --ring: oklch(0.27 0.10 255);
+
+  --chart-1: oklch(0.68 0.19 17);
+  --chart-2: oklch(0.27 0.10 255);
+  --chart-3: oklch(0.65 0.15 160);
+  --chart-4: oklch(0.62 0.18 290);
+  --chart-5: oklch(0.75 0.15 80);
+
+  --radius: 0.875rem;
+
+  /* Sidebar */
+  --sidebar: oklch(0.985 0.01 80);
+  --sidebar-foreground: oklch(0.16 0.04 260);
+  --sidebar-primary: oklch(0.27 0.10 255);
+  --sidebar-primary-foreground: oklch(1 0 0);
+  --sidebar-accent: oklch(0.96 0.025 17);
+  --sidebar-accent-foreground: oklch(0.50 0.15 17);
+  --sidebar-border: oklch(0.92 0.005 260);
+  --sidebar-ring: oklch(0.27 0.10 255);
+}
+
+.dark {
+  --background: oklch(0.13 0.025 260);
+  --foreground: oklch(0.97 0.005 80);
+
+  --card: oklch(0.18 0.03 260);
+  --card-foreground: oklch(0.97 0.005 80);
+
+  --popover: oklch(0.18 0.03 260);
+  --popover-foreground: oklch(0.97 0.005 80);
+
+  --primary: oklch(0.97 0.005 80);
+  --primary-foreground: oklch(0.225 0.05 255);
+
+  --secondary: oklch(0.25 0.02 260);
+  --secondary-foreground: oklch(0.97 0.005 80);
+
+  --muted: oklch(0.25 0.02 260);
+  --muted-foreground: oklch(0.7 0.02 250);
+
+  --accent: oklch(0.71 0.18 38);
+  --accent-foreground: oklch(1 0 0);
+
+  --destructive: oklch(0.7 0.19 22);
+
+  --border: oklch(1 0 0 / 10%);
+  --input: oklch(1 0 0 / 15%);
+  --ring: oklch(0.71 0.18 38);
+
+  --chart-1: oklch(0.71 0.18 38);
+  --chart-2: oklch(0.65 0.15 200);
+  --chart-3: oklch(0.65 0.15 160);
+  --chart-4: oklch(0.62 0.18 290);
+  --chart-5: oklch(0.75 0.15 80);
+
+  --sidebar: oklch(0.18 0.03 260);
+  --sidebar-foreground: oklch(0.97 0.005 80);
+  --sidebar-primary: oklch(0.71 0.18 38);
+  --sidebar-primary-foreground: oklch(1 0 0);
+  --sidebar-accent: oklch(0.25 0.02 260);
+  --sidebar-accent-foreground: oklch(0.97 0.005 80);
+  --sidebar-border: oklch(1 0 0 / 10%);
+  --sidebar-ring: oklch(0.71 0.18 38);
+}
+
+/* -----------------------------------------------------------------------------
+ * Optional brand palettes — switch via class on <html> / <body>.
+ * Override BOTH the shadcn --accent token and the legacy --color-accent-* tokens
+ * used by .pill, .icon-chip, .kicker, etc.
+ * -------------------------------------------------------------------------- */
 .palette-coral {
-  --color-accent: #ff6b3d;
-  --color-accent-foreground: #ffffff;
+  --accent: oklch(0.71 0.18 38);
+  --accent-foreground: oklch(1 0 0);
   --color-accent-soft: #fff1ec;
   --color-accent-deep: #e54d1f;
   --color-tint-warm: #fff7f3;
 }
 
-/* Emerald palette: growth/money, more "Hosthub" */
 .palette-emerald {
-  --color-accent: #10b981;
-  --color-accent-foreground: #ffffff;
+  --accent: oklch(0.65 0.15 160);
+  --accent-foreground: oklch(1 0 0);
   --color-accent-soft: #d8f5e7;
   --color-accent-deep: #059669;
   --color-tint-warm: #ecfaf3;
 }
 
-/* Violet palette: tech/Qbonet vibe */
 .palette-violet {
-  --color-accent: #7c5cff;
-  --color-accent-foreground: #ffffff;
+  --accent: oklch(0.62 0.18 290);
+  --accent-foreground: oklch(1 0 0);
   --color-accent-soft: #ede8ff;
   --color-accent-deep: #5e3ce0;
   --color-tint-warm: #f4f0ff;
@@ -82,7 +226,7 @@
 
 @layer base {
   * {
-    border-color: var(--color-border);
+    @apply border-border outline-ring/50;
   }
 
   html {
@@ -90,14 +234,13 @@
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
     text-rendering: optimizeLegibility;
+    @apply font-sans;
   }
 
   body {
-    background: var(--color-background);
-    color: var(--color-foreground);
     font-family: var(--font-sans), system-ui, -apple-system, sans-serif;
-    font-feature-settings:
-      "ss01", "cv11";
+    font-feature-settings: "ss01", "cv11";
+    @apply bg-background text-foreground;
   }
 
   ::selection {
@@ -129,7 +272,6 @@
     }
   }
 
-  /* Display headings — bold, tight, modern */
   .display-1 {
     font-size: clamp(2.25rem, 5vw, 3.75rem);
     line-height: 1.05;
@@ -151,37 +293,34 @@
     font-weight: 600;
   }
 
-  /* Lead paragraph for hero/section intros */
   .lead {
     font-size: clamp(1rem, 1.2vw, 1.125rem);
     line-height: 1.65;
     color: var(--color-muted-foreground);
   }
 
-  /* Editorial display classes — kept for the booking (premium photo) surface */
   .editorial-display {
-    font-family: var(--font-serif), Georgia, serif;
+    font-family: var(--font-heading), sans-serif;
     font-size: clamp(2.75rem, 6vw, 5rem);
     line-height: 1.02;
     letter-spacing: -0.025em;
-    font-weight: 400;
+    font-weight: 700;
   }
   .editorial-h1 {
-    font-family: var(--font-serif), Georgia, serif;
+    font-family: var(--font-heading), sans-serif;
     font-size: clamp(2rem, 4vw, 3rem);
     line-height: 1.1;
     letter-spacing: -0.02em;
-    font-weight: 400;
+    font-weight: 700;
   }
   .editorial-h2 {
-    font-family: var(--font-serif), Georgia, serif;
+    font-family: var(--font-heading), sans-serif;
     font-size: clamp(1.75rem, 3vw, 2.5rem);
     line-height: 1.15;
     letter-spacing: -0.02em;
-    font-weight: 400;
+    font-weight: 600;
   }
 
-  /* KICKER: small uppercase label above section titles */
   .kicker {
     display: inline-flex;
     align-items: center;
@@ -190,7 +329,7 @@
     letter-spacing: 0.16em;
     font-size: 0.75rem;
     font-weight: 600;
-    color: var(--color-accent-deep, var(--color-accent));
+    color: var(--muted-foreground);
   }
 
   .kicker::before {
@@ -202,7 +341,6 @@
     opacity: 0.6;
   }
 
-  /* Section spacing — generous, modern SaaS feel */
   .section {
     padding-block: clamp(4rem, 8vw, 7.5rem);
   }
@@ -211,7 +349,6 @@
     padding-block: clamp(3rem, 5vw, 5rem);
   }
 
-  /* Surface tints for alt sections */
   .surface-warm {
     background: var(--color-tint-warm);
   }
@@ -226,7 +363,6 @@
     color: var(--color-primary-foreground);
   }
 
-  /* Card primitive — soft shadow, rounded, no hard borders */
   .card-soft {
     background: var(--color-card);
     border-radius: var(--radius-xl);
@@ -246,7 +382,6 @@
     border: 1px solid color-mix(in oklab, var(--color-border) 60%, transparent);
   }
 
-  /* Icon chip — colored badge wrapping an icon */
   .icon-chip {
     display: inline-flex;
     align-items: center;
@@ -264,7 +399,6 @@
     border-radius: 1rem;
   }
 
-  /* Badge / pill */
   .pill {
     display: inline-flex;
     align-items: center;
@@ -284,14 +418,12 @@
     border-color: var(--color-border);
   }
 
-  /* Glass header */
   .glass {
     background: color-mix(in oklab, var(--color-background) 78%, transparent);
     backdrop-filter: blur(12px) saturate(150%);
     -webkit-backdrop-filter: blur(12px) saturate(150%);
   }
 
-  /* Mesh / gradient background for hero */
   .mesh-bg {
     background-image:
       radial-gradient(at 12% 18%, color-mix(in oklab, var(--color-accent) 18%, transparent) 0px, transparent 45%),
@@ -299,7 +431,6 @@
       radial-gradient(at 50% 92%, color-mix(in oklab, var(--color-accent) 10%, transparent) 0px, transparent 50%);
   }
 
-  /* Marquee for logo strip */
   .marquee {
     display: flex;
     overflow: hidden;
@@ -324,7 +455,6 @@
     }
   }
 
-  /* Focus ring */
   .ring-focus {
     outline: none;
   }
@@ -333,7 +463,6 @@
     outline-offset: 2px;
   }
 
-  /* Subtle grid background pattern */
   .grid-bg {
     background-image:
       linear-gradient(to right, color-mix(in oklab, var(--color-foreground) 4%, transparent) 1px, transparent 1px),

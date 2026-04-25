@@ -48,7 +48,7 @@ export async function TestimonialsSection() {
         </div>
 
         <div className="mt-10 flex justify-center">
-          <Button asChild size="lg" variant="accent">
+          <Button asChild size="lg" variant="default" className="bg-accent text-accent-foreground hover:bg-accent/90">
             <Link href="/contact">{t("cta")}</Link>
           </Button>
         </div>

@@ -102,7 +102,7 @@ export default async function BookingHomePage({
                   {t("bookingCtaSubtitle")}
                 </p>
               </div>
-              <Button asChild size="lg" variant="accent">
+              <Button asChild size="lg" variant="default" className="bg-accent text-accent-foreground hover:bg-accent/90">
                 <Link href="/properties">
                   {tCommon("viewAll")}
                   <ArrowRight className="h-4 w-4" />

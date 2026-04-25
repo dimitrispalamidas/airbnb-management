@@ -10,6 +10,14 @@ import {
   LayoutDashboard,
 } from "lucide-react";
 
+import {
+  Card,
+  CardContent,
+  CardDescription,
+  CardHeader,
+  CardTitle,
+} from "@/components/ui/card";
+
 const SERVICES = [
   { key: "channel", icon: Globe2, span: "md:col-span-2" },
   { key: "pricing", icon: LineChart, span: "" },
@@ -40,22 +48,21 @@ export async function ServicesBento() {
 
         <div className="grid gap-4 md:grid-cols-3 lg:grid-cols-4">
           {SERVICES.map(({ key, icon: Icon, span }) => (
-            <article
+            <Card
               key={key}
-              className={`card-soft group relative flex flex-col gap-4 p-6 ${span}`}
+              className={`group relative ring-foreground/5 transition-all hover:-translate-y-0.5 hover:ring-foreground/15 ${span}`}
             >
-              <span className="icon-chip">
-                <Icon className="h-5 w-5" />
-              </span>
-              <div>
-                <h3 className="text-lg font-semibold tracking-tight">
+              <CardHeader>
+                <span className="icon-chip mb-1">
+                  <Icon className="h-5 w-5" />
+                </span>
+                <CardTitle className="text-lg">
                   {t(`items.${key}.title`)}
-                </h3>
-                <p className="mt-2 text-sm leading-relaxed text-[var(--color-muted-foreground)]">
-                  {t(`items.${key}.desc`)}
-                </p>
-              </div>
-            </article>
+                </CardTitle>
+                <CardDescription>{t(`items.${key}.desc`)}</CardDescription>
+              </CardHeader>
+              <CardContent />
+            </Card>
           ))}
         </div>
       </div>

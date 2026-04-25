@@ -106,7 +106,7 @@ export function ICalFeedsEditor({
             />
             {AD.icalFeeds.active}
           </label>
-          <Button type="submit" size="md" disabled={pending}>
+          <Button type="submit" size="default" disabled={pending}>
             {pending ? AD.common.saving : AD.icalFeeds.save}
           </Button>
         </div>

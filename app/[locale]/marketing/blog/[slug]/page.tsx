@@ -8,7 +8,6 @@ import { Link } from "@/i18n/navigation";
 import { getPost, listPosts } from "@/content/blog/posts";
 import { formatDate } from "@/lib/utils";
 import { marketingUrl } from "@/lib/urls";
-import { CtaBanner } from "@/components/marketing/cta-banner";
 import type { Locale } from "@/lib/supabase/types";
 
 export function generateStaticParams() {
@@ -88,8 +87,6 @@ export default async function BlogPostPage({
           <Content />
         </div>
       </article>
-
-      <CtaBanner />
     </>
   );
 }

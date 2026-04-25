@@ -73,7 +73,7 @@ export function BookingWidget({
     let cancelled = false;
     const today = startOfToday();
     const horizon = addMonths(today, 12);
-    setCalendarLoading(true);
+    setCalendarLoading(true); // eslint-disable-line react-hooks/set-state-in-effect
     fetchUnavailableRanges({
       property_id: propertyId,
       from: fmt(today),
@@ -103,7 +103,7 @@ export function BookingWidget({
   // Auto-quote whenever a complete, valid range + guests are picked.
   React.useEffect(() => {
     if (!checkInISO || !checkOutISO || guests < 1) {
-      setQuote(null);
+      setQuote(null); // eslint-disable-line react-hooks/set-state-in-effect
       return;
     }
     let cancelled = false;

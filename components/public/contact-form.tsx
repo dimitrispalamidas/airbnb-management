@@ -93,6 +93,7 @@ export function ContactForm({ propertyId }: { propertyId?: string }) {
           id="contact-message"
           name="message"
           required
+          placeholder={t("messagePlaceholder")}
           minLength={10}
           maxLength={2000}
           rows={6}

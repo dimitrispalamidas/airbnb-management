@@ -6,17 +6,13 @@ import { notFound } from "next/navigation";
 import { routing } from "@/i18n/routing";
 import { marketingUrl } from "@/lib/urls";
 
-import { MarketingHero } from "@/components/marketing/hero";
-import { TrustStrip } from "@/components/marketing/trust-strip";
-import { StatsSection } from "@/components/marketing/stats";
-import { ServicesBento } from "@/components/marketing/services-bento";
-import { ProcessSection } from "@/components/marketing/process";
-import { DashboardPreview } from "@/components/marketing/dashboard-preview";
-import { TestimonialsSection } from "@/components/marketing/testimonials";
-import { ComplianceSection } from "@/components/marketing/compliance";
-import { FaqSectionServer } from "@/components/marketing/faq-server";
-import { CtaBanner } from "@/components/marketing/cta-banner";
-import { IntegrationsSection } from "@/components/marketing/integrations";
+import HeroSection from "@/components/hero-section";
+import LogoCloud from "@/components/logo-cloud";
+import FeaturesSection from "@/components/features-12";
+import HowItWorks from "@/components/how-it-works";
+import Pricing from "@/components/pricing";
+import FAQs from "@/components/faqs";
+import CallToAction from "@/components/call-to-action";
 import { OrganizationJsonLd, LocalBusinessJsonLd } from "@/components/seo/json-ld";
 
 export async function generateMetadata({
@@ -61,17 +57,13 @@ export default async function MarketingHomePage({
     <>
       <OrganizationJsonLd />
       <LocalBusinessJsonLd />
-      <MarketingHero />
-      <TrustStrip />
-      <ServicesBento />
-      <StatsSection />
-      <ProcessSection />
-      <DashboardPreview />
-      <TestimonialsSection />
-      <ComplianceSection />
-      <IntegrationsSection />
-      <FaqSectionServer />
-      <CtaBanner />
+      <HeroSection />
+      <LogoCloud />
+      <FeaturesSection />
+      <HowItWorks />
+      <Pricing />
+      <FAQs />
+      <CallToAction />
     </>
   );
 }

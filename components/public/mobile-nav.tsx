@@ -4,6 +4,7 @@ import * as React from "react";
 import * as Dialog from "@radix-ui/react-dialog";
 import { ArrowRight, ArrowUpRight, Menu, X } from "lucide-react";
 import { Link } from "@/i18n/navigation";
+import NextLink from "next/link";
 import { LocaleSwitcher } from "./locale-switcher";
 import { Button } from "@/components/ui/button";
 
@@ -29,7 +30,7 @@ export function MobileNav({
       <Dialog.Trigger asChild>
         <button
           type="button"
-          className="md:hidden inline-flex h-10 w-10 items-center justify-center rounded-full border border-[var(--color-border)] text-[var(--color-foreground)]"
+          className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-[var(--color-border)]/80 bg-background/70 text-[var(--color-foreground)] shadow-sm transition-colors hover:bg-[var(--color-muted)] md:hidden"
           aria-label="Open menu"
         >
           <Menu className="h-5 w-5" />
@@ -77,13 +78,13 @@ export function MobileNav({
               </a>
             ) : null}
             {adminLabel ? (
-              <a
+              <NextLink
                 href="/admin"
                 onClick={() => setOpen(false)}
                 className="rounded-2xl px-4 py-3 text-2xl font-semibold tracking-tight text-[var(--color-foreground)] transition-colors hover:bg-[var(--color-muted)]"
               >
                 {adminLabel}
-              </a>
+              </NextLink>
             ) : null}
           </nav>
 
@@ -91,7 +92,7 @@ export function MobileNav({
             <LocaleSwitcher />
             <Button
               asChild
-              variant="primary"
+              variant="default"
               size="lg"
               onClick={() => setOpen(false)}
             >

@@ -313,7 +313,7 @@ export function BookingForm(props: FormProps) {
       </FormSection>
 
       <div className="sticky bottom-0 -mx-4 flex justify-end gap-2 border-t border-[var(--color-admin-border)] bg-[var(--color-admin-bg)]/90 px-4 py-3 backdrop-blur md:-mx-8 md:px-8">
-        <Button type="submit" size="md" disabled={pending}>
+        <Button type="submit" size="default" disabled={pending}>
           {pending
             ? AD.common.saving
             : props.mode === "create"

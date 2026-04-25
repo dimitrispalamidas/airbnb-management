@@ -1,6 +1,7 @@
 import { getTranslations } from "next-intl/server";
 import { Link } from "@/i18n/navigation";
 import { Button } from "@/components/ui/button";
+import { Badge } from "@/components/ui/badge";
 import { RevenueCalculator } from "./revenue-calculator";
 import { ArrowRight, Sparkles, ShieldCheck, Star, Check } from "lucide-react";
 
@@ -51,10 +52,13 @@ export async function MarketingHero() {
         <div className="grid items-start gap-12 lg:grid-cols-12 lg:gap-16">
           {/* Left: copy */}
           <div className="lg:col-span-7">
-            <div className="pill mb-6">
-              <Sparkles className="h-3.5 w-3.5" />
+            <Badge
+              variant="secondary"
+              className="mb-6 border border-[var(--color-accent)]/20 bg-[var(--color-accent-soft)] text-[var(--color-accent-deep)]"
+            >
+              <Sparkles data-icon="inline-start" />
               {t("hero.badge")}
-            </div>
+            </Badge>
 
             <h1 className="display-1 text-balance">
               {t("hero.title")}{" "}
@@ -66,10 +70,10 @@ export async function MarketingHero() {
             <p className="lead mt-6 max-w-xl">{t("hero.subtitle")}</p>
 
             <div className="mt-8 flex flex-wrap items-center gap-3">
-              <Button asChild variant="primary" size="lg">
+              <Button asChild size="lg">
                 <Link href="/contact">
                   {t("hero.ctaPrimary")}
-                  <ArrowRight className="h-4 w-4" />
+                  <ArrowRight data-icon="inline-end" />
                 </Link>
               </Button>
               <Button asChild variant="outline" size="lg">

@@ -22,7 +22,7 @@ export async function FeaturedProperties() {
               {t("home.featured.subtitle")}
             </p>
           </div>
-          <Button asChild variant="link" size="md">
+          <Button asChild variant="link" size="default">
             <Link href="/properties" className="!p-0">
               {t("common.viewAll")} <ArrowRight className="h-4 w-4" />
             </Link>

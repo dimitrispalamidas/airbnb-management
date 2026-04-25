@@ -93,7 +93,7 @@ export function PricingRulesEditor({
           />
         </Field>
         <div className="flex items-end">
-          <Button type="submit" size="md" className="w-full" disabled={pending}>
+          <Button type="submit" size="default" className="w-full" disabled={pending}>
             {pending ? AD.pricingRules.adding : AD.pricingRules.addRule}
           </Button>
         </div>

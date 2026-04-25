@@ -15,8 +15,11 @@ export default function GlobalError({
   }, [error]);
 
   return (
-    <html lang="en">
-      <body className="flex min-h-screen items-center justify-center bg-[var(--color-background)] p-6 text-[var(--color-foreground)]">
+    <html lang="el" suppressHydrationWarning>
+      <body
+        className="flex min-h-screen items-center justify-center bg-[var(--color-background)] p-6 text-[var(--color-foreground)]"
+        suppressHydrationWarning
+      >
         <div className="max-w-md text-center">
           <p className="kicker justify-center">500</p>
           <h1 className="mt-4 font-serif text-4xl tracking-tight">
