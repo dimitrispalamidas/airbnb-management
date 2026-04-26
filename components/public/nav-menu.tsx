@@ -1,10 +1,12 @@
 "use client";
 
 import { ArrowRight, ArrowUpRight } from "lucide-react";
+import { usePathname } from "@/i18n/navigation";
 import { Link } from "@/i18n/navigation";
 import NextLink from "next/link";
 import { LocaleSwitcher } from "./locale-switcher";
 import { Button } from "@/components/ui/button";
+import { cn } from "@/lib/utils";
 import {
   NavigationMenu,
   NavigationMenuContent,
@@ -12,7 +14,6 @@ import {
   NavigationMenuLink,
   NavigationMenuList,
   NavigationMenuTrigger,
-  navigationMenuTriggerStyle,
 } from "@/components/ui/navigation-menu";
 
 type NavMenuProps = {
@@ -39,37 +40,53 @@ export function NavMenu({
   homeLabel,
 }: NavMenuProps) {
   const moreLabel = locale === "el" ? "Περισσότερα" : "More";
+  const pathname = usePathname();
+
+  const linkActive = (href: string) => {
+    if (href === "/") return pathname === "/";
+    if (href.startsWith("/#") || href.startsWith("#")) return false;
+    return pathname === href || (href.length > 1 && pathname.startsWith(href + "/"));
+  };
+
+  const navLinkClass = (href: string) =>
+    cn(
+      "inline-flex h-9 items-center border-0 bg-transparent px-2.5 text-sm font-medium text-foreground/80 transition-colors outline-none ring-0 hover:bg-transparent hover:text-primary focus:bg-transparent focus-visible:ring-0 data-active:bg-transparent data-active:shadow-none",
+      linkActive(href) && "text-primary hover:text-primary"
+    );
 
   return (
     <NavigationMenu
-      className="relative hidden md:flex"
+      className="relative max-w-full"
       aria-label={homeLabel}
       delayDuration={100}
       viewport={false}
     >
-      <NavigationMenuList className="flex items-center gap-1.5">
-        {/* ── Simple links ── */}
+      <NavigationMenuList className="flex flex-wrap items-center justify-center gap-x-1 gap-y-1 sm:gap-x-2 lg:gap-6">
+        <NavigationMenuItem>
+          <NavigationMenuLink asChild className={navLinkClass("/")}>
+            <Link href="/">{homeLabel}</Link>
+          </NavigationMenuLink>
+        </NavigationMenuItem>
+
         {[
           { href: "/#services", label: servicesLabel },
-          { href: "/#about",    label: aboutLabel },
-          { href: "/blog",      label: blogLabel },
-          { href: "/contact",   label: contactLabel },
+          { href: "/#about", label: aboutLabel },
+          { href: "/blog", label: blogLabel },
+          { href: "/contact", label: contactLabel },
         ].map((link) => (
           <NavigationMenuItem key={link.href}>
-            <NavigationMenuLink
-              asChild
-              className={`${navigationMenuTriggerStyle()} rounded-full border border-transparent bg-transparent px-4 font-medium transition-colors hover:border-border/60 hover:bg-muted/70`}
-            >
-              <Link href={link.href}>
-                {link.label}
-              </Link>
+            <NavigationMenuLink asChild className={navLinkClass(link.href)}>
+              <Link href={link.href}>{link.label}</Link>
             </NavigationMenuLink>
           </NavigationMenuItem>
         ))}
 
-        {/* ── Secondary links in compact dropdown ── */}
         <NavigationMenuItem>
-          <NavigationMenuTrigger className="rounded-full border border-transparent bg-transparent px-4 font-medium text-[var(--color-foreground)] transition-colors hover:border-border/60 hover:bg-muted/70">
+          <NavigationMenuTrigger
+            className={cn(
+              "h-9 bg-transparent px-2.5 text-sm font-medium text-foreground/80 shadow-none transition-colors hover:bg-transparent hover:text-primary focus:bg-transparent data-[state=open]:bg-transparent data-[state=open]:text-primary"
+            )}
+          >
             {moreLabel}
           </NavigationMenuTrigger>
           <NavigationMenuContent className="bg-background">
@@ -111,7 +128,11 @@ export function HeaderRight({ valuationLabel }: { valuationLabel: string }) {
   return (
     <>
       <LocaleSwitcher />
-      <Button asChild variant="default" size="sm" className="ml-1 rounded-full shadow-sm">
+      <Button
+        asChild
+        variant="default"
+        className="h-10 rounded-full px-5 text-sm font-semibold shadow-sm"
+      >
         <Link href="/contact">
           {valuationLabel}
           <ArrowRight className="h-4 w-4" />

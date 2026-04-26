@@ -1,4 +1,5 @@
 import { getLocale, getTranslations } from "next-intl/server";
+import { Home } from "lucide-react";
 import { Link } from "@/i18n/navigation";
 import { publicEnv } from "@/lib/env";
 import { bookingUrl } from "@/lib/urls";
@@ -11,31 +12,25 @@ export async function Header() {
   const propertiesHref = bookingUrl(locale, "/properties");
 
   const mobileLinks = [
+    { href: "/" as const, label: t("nav.home") },
     { href: "/#services", label: t("nav.services") },
-    { href: "/#about",    label: t("nav.about") },
-    { href: "/blog"      as const, label: t("nav.blog") },
-    { href: "/contact"   as const, label: t("nav.contact") },
+    { href: "/#about", label: t("nav.about") },
+    { href: "/blog" as const, label: t("nav.blog") },
+    { href: "/contact" as const, label: t("nav.contact") },
   ];
 
   return (
-    <header className="sticky top-4 z-50">
-      <div className="container-prose">
-        <div className="flex h-16 w-full items-center justify-between gap-6 rounded-full border border-border/50 bg-background/90 px-4 shadow-[0_8px_28px_-18px_rgba(15,23,42,0.45)] backdrop-blur-lg md:px-6">
-          {/* Logo */}
-          <Link
-            href="/"
-            className="flex flex-shrink-0 items-center gap-2 text-base font-semibold tracking-tight text-[var(--color-foreground)] transition-opacity hover:opacity-80"
-          >
-            <span
-              aria-hidden
-              className="inline-flex h-8 w-8 items-center justify-center rounded-xl bg-[var(--color-foreground)] text-[var(--color-background)] text-xs font-bold"
-            >
-              M
-            </span>
-            {publicEnv.NEXT_PUBLIC_SITE_NAME}
-          </Link>
+    <header className="sticky top-0 z-50 w-full border-b border-border/50 bg-background shadow-[0_1px_0_0_rgba(15,23,42,0.06)]">
+      <div className="mx-auto flex h-[4.5rem] w-full max-w-[90rem] items-center justify-between gap-3 px-5 sm:px-6 lg:px-8">
+        <Link
+          href="/"
+          className="flex shrink-0 items-center gap-2.5 text-lg font-bold tracking-tight text-foreground transition-opacity hover:opacity-85"
+        >
+          <Home className="size-7 text-primary" aria-hidden strokeWidth={2.25} />
+          <span>{publicEnv.NEXT_PUBLIC_SITE_NAME}</span>
+        </Link>
 
-          {/* Desktop nav */}
+        <div className="hidden min-w-0 flex-1 justify-center md:flex">
           <NavMenu
             locale={locale}
             propertiesHref={propertiesHref}
@@ -47,13 +42,13 @@ export async function Header() {
             contactLabel={t("nav.contact")}
             homeLabel={t("nav.home")}
           />
+        </div>
 
-          {/* Desktop right: locale switcher + CTA */}
-          <div className="hidden items-center gap-3 md:flex">
-            <HeaderRight valuationLabel={t("marketing.header.valuation")} />
-          </div>
+        <div className="hidden shrink-0 items-center gap-2 md:flex">
+          <HeaderRight valuationLabel={t("marketing.header.valuation")} />
+        </div>
 
-          {/* Mobile hamburger */}
+        <div className="shrink-0 md:hidden">
           <MobileNav
             links={mobileLinks}
             ownersLabel={t("marketing.header.valuation")}

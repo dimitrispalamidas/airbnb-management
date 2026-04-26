@@ -5,6 +5,7 @@ import { routing } from "@/i18n/routing";
 import { Header } from "@/components/public/header";
 import { Footer } from "@/components/public/footer";
 import { MobileCtaBar } from "@/components/marketing/mobile-cta-bar";
+import { TawkWidget } from "@/components/public/tawk-widget";
 
 export default async function MarketingLayout({
   children,
@@ -27,6 +28,7 @@ export default async function MarketingLayout({
       </main>
       <Footer />
       <MobileCtaBar href="/contact" label={t("ctaPrimary")} />
+      <TawkWidget />
     </div>
   );
 }

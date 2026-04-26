@@ -10,7 +10,7 @@ const PALETTES: Array<{
   label: string;
   swatch: string;
 }> = [
-  { id: "coral", label: "Coral", swatch: "#ff6b3d" },
+  { id: "coral", label: "Coral", swatch: "#f1365d" },
   { id: "emerald", label: "Emerald", swatch: "#10b981" },
   { id: "violet", label: "Violet", swatch: "#7c5cff" },
 ];

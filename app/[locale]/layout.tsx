@@ -1,11 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import { headers } from "next/headers";
-import {
-  Geist_Mono,
-  Inter,
-  Playfair_Display,
-  Plus_Jakarta_Sans,
-} from "next/font/google";
+import { Geist_Mono, Inter, Plus_Jakarta_Sans } from "next/font/google";
 import { NextIntlClientProvider, hasLocale } from "next-intl";
 import { getMessages, getTranslations, setRequestLocale } from "next-intl/server";
 import { notFound } from "next/navigation";
@@ -21,22 +16,17 @@ import { CookieConsentClient } from "@/components/public/cookie-consent-mount";
 import { ConsentAwareAnalytics } from "@/components/public/analytics";
 import "../globals.css";
 
-const playfairDisplay = Playfair_Display({
-  variable: "--font-playfair",
-  subsets: ["latin"],
-  weight: ["400", "600", "700"],
+/** Resideful-style stack: Inter (body / UI), Plus Jakarta Sans (display & headings). */
+const inter = Inter({
+  variable: "--font-inter",
+  subsets: ["latin", "greek"],
   display: "swap",
 });
 
 const plusJakartaSans = Plus_Jakarta_Sans({
   variable: "--font-plus-jakarta",
-  subsets: ["latin"],
-  display: "swap",
-});
-
-const inter = Inter({
-  variable: "--font-inter",
-  subsets: ["latin", "greek"],
+  subsets: ["latin", "latin-ext"],
+  weight: ["400", "500", "600", "700", "800"],
   display: "swap",
 });
 
@@ -48,8 +38,8 @@ const geistMono = Geist_Mono({
 
 export const viewport: Viewport = {
   themeColor: [
-    { media: "(prefers-color-scheme: light)", color: "#fbf9f4" },
-    { media: "(prefers-color-scheme: dark)", color: "#0b0c10" },
+    { media: "(prefers-color-scheme: light)", color: "#ffffff" },
+    { media: "(prefers-color-scheme: dark)", color: "#0a0a0a" },
   ],
   width: "device-width",
   initialScale: 1,
@@ -109,7 +99,7 @@ export default async function LocaleRootLayout({
     <html
       lang={locale}
       suppressHydrationWarning
-      className={`${playfairDisplay.variable} ${plusJakartaSans.variable} ${inter.variable} ${geistMono.variable}`}
+      className={`${plusJakartaSans.variable} ${inter.variable} ${geistMono.variable}`}
     >
       <body
         className="min-h-screen bg-background text-foreground"

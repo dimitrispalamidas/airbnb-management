@@ -1,50 +1,51 @@
-'use client'
-import { Button } from '@/components/ui/button'
-import { ArrowRight } from 'lucide-react'
-import Link from 'next/link'
+"use client";
+
+import { Button } from "@/components/ui/button";
+import { ArrowRight } from "lucide-react";
+import { useTranslations } from "next-intl";
+import { Link } from "@/i18n/navigation";
+import { HeroChatMock } from "@/components/hero-chat-mock";
 
 export default function HeroSection() {
-    return (
-        <section className="overflow-hidden min-h-[calc(100svh-18rem)] flex flex-col justify-center">
-            <div className="container-prose py-12 lg:py-16">
-                <div className="flex flex-col items-center gap-8 lg:flex-row lg:items-center lg:gap-12">
+  const t = useTranslations("marketing.hero");
 
-                    {/* Left — copy ~45% */}
-                    <div className="w-full text-center lg:w-[45%] lg:text-left lg:shrink-0">
-                        <h1 className="text-balance text-5xl font-bold leading-tight lg:text-[3.5rem]">
-                            Διαχείριση Airbnb<br />
-                            που δουλεύει<br />
-                            <span className="text-primary">για εσάς</span>
-                        </h1>
+  return (
+    <section className="relative overflow-hidden bg-gradient-to-b from-[var(--color-tint-warm)] to-background">
+      <div className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-border/60 to-transparent" />
+      <div className="mx-auto w-full max-w-[90rem] px-5 md:px-6 flex min-h-[calc(100svh-14rem)] flex-col justify-center py-14 lg:py-20">
+        <div className="flex flex-col items-center gap-10 lg:flex-row lg:items-center lg:gap-16">
+          <div className="w-full text-center lg:w-[55%] lg:shrink-0 lg:text-left">
+            <p className="mb-4 inline-flex items-center gap-2 rounded-full border border-primary/20 bg-primary/10 px-3 py-1 text-xs font-semibold tracking-wide text-primary">
+              {t("badge")}
+            </p>
 
-                        <p className="mt-5 text-pretty text-lg text-muted-foreground lg:mx-0">
-                            Αναθέστε μας τη διαχείριση της ιδιοκτησίας σας και κερδίστε περισσότερα με λιγότερο κόπο. Φροντίζουμε τα πάντα — από την καθαριότητα μέχρι τους επισκέπτες.
-                        </p>
+            <h1 className="marketing-hero-h1 text-balance text-foreground">
+              <span className="block">{t("title")}</span>
+              <span className="mt-1 block text-primary">{t("titleAccent")}</span>
+            </h1>
 
-                        <div className="mt-8 flex flex-col items-center gap-3 sm:flex-row lg:justify-start">
-                            <Button size="lg" asChild>
-                                <Link href="/el/marketing/contact">
-                                    Ζήτησε πρόταση για το ακίνητό σου
-                                    <ArrowRight className="ml-1 size-4" />
-                                </Link>
-                            </Button>
-                        </div>
-                    </div>
+            <p className="marketing-hero-lead mt-6 max-w-md text-pretty lg:mx-0">
+              {t("subtitle")}
+            </p>
 
-                    {/* Right — video */}
-                    <div className="w-full lg:w-[55%] lg:shrink-0">
-                        <video
-                            src="/hero-video.mp4"
-                            autoPlay
-                            muted
-                            loop
-                            playsInline
-                            className="w-full h-auto rounded-2xl"
-                        />
-                    </div>
-
-                </div>
+            <div className="mt-8 flex flex-col items-stretch gap-3 sm:flex-row sm:flex-wrap sm:justify-center lg:justify-start">
+              <Button size="lg" className="rounded-full px-7 shadow-sm" asChild>
+                <Link href="/contact">
+                  {t("ctaPrimary")}
+                  <ArrowRight className="ml-1 size-4" />
+                </Link>
+              </Button>
+              <Button size="lg" variant="outline" className="rounded-full border-border/80 bg-background/80 px-7 backdrop-blur-sm" asChild>
+                <Link href="/#services">{t("ctaExploreServices")}</Link>
+              </Button>
             </div>
-        </section>
-    )
+          </div>
+
+          <div className="flex w-full justify-center lg:w-[45%] lg:shrink-0 lg:justify-end">
+            <HeroChatMock />
+          </div>
+        </div>
+      </div>
+    </section>
+  );
 }

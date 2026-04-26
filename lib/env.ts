@@ -29,6 +29,9 @@ const publicSchema = z.object({
   NEXT_PUBLIC_PLAUSIBLE_SCRIPT_URL: emptyToUndefined(
     z.string().url().default("https://plausible.io/js/script.js"),
   ),
+  /** Optional: [Tawk.to](https://www.tawk.to/) live chat — dashboard → Property Settings → Direct chat link. */
+  NEXT_PUBLIC_TAWK_PROPERTY_ID: emptyToUndefined(z.string().optional()),
+  NEXT_PUBLIC_TAWK_WIDGET_ID: emptyToUndefined(z.string().optional()),
 });
 
 const serverSchema = publicSchema.extend({
@@ -69,6 +72,8 @@ export const publicEnv = publicSchema.parse({
   NEXT_PUBLIC_SUPABASE_ANON_KEY: process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY,
   NEXT_PUBLIC_PLAUSIBLE_DOMAIN: process.env.NEXT_PUBLIC_PLAUSIBLE_DOMAIN,
   NEXT_PUBLIC_PLAUSIBLE_SCRIPT_URL: process.env.NEXT_PUBLIC_PLAUSIBLE_SCRIPT_URL,
+  NEXT_PUBLIC_TAWK_PROPERTY_ID: process.env.NEXT_PUBLIC_TAWK_PROPERTY_ID,
+  NEXT_PUBLIC_TAWK_WIDGET_ID: process.env.NEXT_PUBLIC_TAWK_WIDGET_ID,
 });
 
 export const serverEnv = serverSchema.parse(process.env);

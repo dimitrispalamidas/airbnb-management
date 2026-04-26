@@ -2,7 +2,7 @@ import { useTranslations } from "next-intl";
 
 const SECTION_KEYS: Record<"privacy" | "terms" | "cookies", readonly string[]> = {
   privacy: ["controller", "data", "purposes", "retention", "rights", "contact"],
-  terms: ["booking", "payment", "cancellation", "checkin", "liability", "law"],
+  terms: ["scope", "fees", "owner", "termination", "liability", "law"],
   cookies: ["necessary", "analytics", "manage"],
 };
 
