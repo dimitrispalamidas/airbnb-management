@@ -14,32 +14,35 @@ export function AuthCard({
   footer?: React.ReactNode;
 }) {
   return (
-    <main className="flex min-h-screen items-center justify-center px-4 py-12">
+    <main className="relative flex min-h-screen flex-col items-center justify-center px-4 py-12">
+      <div className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-border/40 to-transparent" />
       <div className="w-full max-w-sm">
         <div className="mb-8 text-center">
           <Link
             href="/"
-            className="font-serif text-2xl tracking-tight text-[var(--color-admin-foreground)]"
+            className="font-serif text-2xl font-bold tracking-tight text-foreground transition-colors hover:text-primary"
           >
             {publicEnv.NEXT_PUBLIC_SITE_NAME}
           </Link>
-          <p className="mt-1 text-[10px] uppercase tracking-[0.2em] text-[var(--color-admin-muted-foreground)]">
+          <p className="mt-2 font-sans text-[10px] font-semibold uppercase tracking-[0.22em] text-muted-foreground">
             {AD.auth.consoleSubtitle}
           </p>
         </div>
 
-        <div className="rounded-2xl border border-[var(--color-admin-border)] bg-[var(--color-admin-surface)] p-7 shadow-[var(--shadow-card)]">
-          <h1 className="font-serif text-2xl tracking-tight">{title}</h1>
+        <div className="rounded-3xl border border-border/70 bg-card p-8 shadow-[var(--shadow-card)]">
+          <h1 className="text-left font-serif text-2xl font-bold tracking-tight text-foreground">
+            {title}
+          </h1>
           {subtitle ? (
-            <p className="mt-1 text-sm text-[var(--color-admin-muted-foreground)]">
+            <p className="mt-2 text-left text-sm leading-relaxed text-muted-foreground">
               {subtitle}
             </p>
           ) : null}
-          <div className="mt-6">{children}</div>
+          <div className="mt-8">{children}</div>
         </div>
 
         {footer ? (
-          <div className="mt-6 text-center text-xs text-[var(--color-admin-muted-foreground)]">
+          <div className="mt-8 text-center text-xs leading-relaxed text-muted-foreground">
             {footer}
           </div>
         ) : null}

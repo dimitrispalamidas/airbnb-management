@@ -22,14 +22,14 @@ export function KpiCard({
   tone?: "default" | "success" | "warning" | "danger";
 }) {
   const toneClass = {
-    default: "text-foreground",
-    success: "text-[var(--color-success)]",
-    warning: "text-[var(--color-warning)]",
-    danger: "text-[var(--color-danger)]",
+    default: "text-foreground tabular-nums",
+    success: "text-[var(--color-success)] tabular-nums",
+    warning: "text-[var(--color-warning)] tabular-nums",
+    danger: "text-[var(--color-danger)] tabular-nums",
   }[tone];
 
   return (
-    <Card className="ring-foreground/10">
+    <Card className="border-border/60 shadow-sm ring-1 ring-foreground/5">
       <CardHeader className="grid-cols-[1fr_auto] gap-2">
         <CardDescription className="text-xs uppercase tracking-wider">
           {label}

@@ -8,6 +8,8 @@ const buttonVariants = cva('cursor-pointer active:scale-99 duration-200 font-med
         variant: {
             default: 'bg-foreground text-background hover:brightness-95',
             neutral: 'bg-foreground text-background hover:brightness-95',
+            /** Brand primary (e.g. admin shell & marketing main actions) */
+            cta: 'bg-primary text-primary-foreground shadow-sm shadow-primary/15 hover:bg-primary/92 focus-visible:ring-2 focus-visible:ring-primary/30 focus-visible:ring-offset-2 focus-visible:ring-offset-background',
             destructive: 'bg-destructive text-destructive-foreground shadow-md hover:bg-destructive/90',
             outline: 'shadow-sm text-foreground shadow-black/6.5 border border-transparent bg-card ring-1 ring-foreground/15 duration-200 hover:bg-muted/50',
             secondary: 'bg-secondary text-secondary-foreground hover:bg-secondary/80',

@@ -31,12 +31,18 @@ export function LoginForm({ next }: { next?: string }) {
     }
   }, [state]);
 
+  const fieldClass =
+    "h-11 rounded-lg border-border/80 bg-white text-foreground shadow-sm focus-visible:border-primary focus-visible:ring-[3px] focus-visible:ring-primary/20";
+
   return (
-    <form action={formAction} className="space-y-4">
+    <form action={formAction} className="space-y-5">
       {next ? <input type="hidden" name="next" value={next} /> : null}
 
       <div className="space-y-2">
-        <Label htmlFor="email" className="text-[var(--color-admin-foreground)]">
+        <Label
+          htmlFor="email"
+          className="text-xs font-semibold text-foreground"
+        >
           {AD.auth.email}
         </Label>
         <Input
@@ -45,21 +51,21 @@ export function LoginForm({ next }: { next?: string }) {
           type="email"
           autoComplete="email"
           required
-          className="border-[var(--color-admin-border)] bg-[var(--color-admin-muted)] text-[var(--color-admin-foreground)]"
+          className={fieldClass}
         />
       </div>
 
       <div className="space-y-2">
-        <div className="flex items-center justify-between">
+        <div className="flex items-center justify-between gap-2">
           <Label
             htmlFor="password"
-            className="text-[var(--color-admin-foreground)]"
+            className="text-xs font-semibold text-foreground"
           >
             {AD.auth.password}
           </Label>
           <Link
             href="/admin/recover"
-            className="text-xs text-[var(--color-admin-accent)] hover:underline"
+            className="shrink-0 text-xs font-medium text-primary transition-colors hover:underline"
           >
             {AD.auth.forgot}
           </Link>
@@ -71,11 +77,16 @@ export function LoginForm({ next }: { next?: string }) {
           autoComplete="current-password"
           required
           minLength={8}
-          className="border-[var(--color-admin-border)] bg-[var(--color-admin-muted)] text-[var(--color-admin-foreground)]"
+          className={fieldClass}
         />
       </div>
 
-      <Button type="submit" size="lg" className="w-full" disabled={pending}>
+      <Button
+        type="submit"
+        size="lg"
+        className="mt-1 h-12 w-full rounded-full text-base font-semibold"
+        disabled={pending}
+      >
         {pending ? AD.auth.signingIn : AD.auth.signIn}
       </Button>
     </form>

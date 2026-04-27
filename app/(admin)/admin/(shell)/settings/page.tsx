@@ -18,13 +18,13 @@ export default async function SettingsPage() {
   return (
     <div className="space-y-10">
       <div>
-        <p className="text-xs uppercase tracking-wider text-[var(--color-admin-muted-foreground)]">
+        <p className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">
           {AD.kickers.account}
         </p>
-        <h1 className="mt-2 font-serif text-3xl tracking-tight">
+        <h1 className="mt-2 font-serif text-3xl font-bold tracking-tight text-foreground">
           {AD.settings.title}
         </h1>
-        <p className="mt-1 text-sm text-[var(--color-admin-muted-foreground)]">
+        <p className="mt-1 text-sm text-muted-foreground">
           {AD.settings.subtitle}
         </p>
       </div>
@@ -64,11 +64,11 @@ export default async function SettingsPage() {
             </div>
           ) : (
             <div className="space-y-4">
-              <p className="text-sm text-[var(--color-admin-muted-foreground)]">
+              <p className="text-sm text-muted-foreground">
                 {AD.settingsPage.mfaDisabledHint}
               </p>
               <div className="flex justify-end">
-                <Button asChild size="sm">
+                <Button asChild size="sm" variant="cta">
                   <Link href="/admin/2fa/setup">
                     {AD.settingsPage.enable2faLink}
                   </Link>

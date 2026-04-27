@@ -41,7 +41,9 @@ export function PageHeader({
             {kicker}
           </p>
         ) : null}
-        <h1 className="font-serif text-3xl tracking-tight md:text-4xl">{title}</h1>
+        <h1 className="font-serif text-3xl font-bold tracking-tight text-foreground md:text-4xl">
+          {title}
+        </h1>
         {description ? (
           <p className="mt-1 max-w-2xl text-sm text-[var(--color-admin-muted-foreground)]">
             {description}

@@ -1,3 +1,4 @@
+import type { CSSProperties } from "react";
 import Link from "next/link";
 import {
   eachDayOfInterval,
@@ -16,19 +17,34 @@ import type {
 } from "@/lib/queries/admin-calendar";
 import { AD } from "@/lib/admin/strings";
 
-const SOURCE_COLOR: Record<string, string> = {
-  airbnb: "bg-rose-500/85",
-  booking: "bg-sky-500/85",
-  direct: "bg-emerald-500/85",
-  manual: "bg-amber-500/85",
-  cleaning: "bg-purple-500/85",
+/** Bar + text: mint #DCFCE7 for “positive / confirmed” per brand. */
+const BAR: Record<string, { bar: string; text: string }> = {
+  source_airbnb: { bar: "bg-rose-500/90", text: "text-white" },
+  source_booking: { bar: "bg-sky-600/90", text: "text-white" },
+  source_direct: {
+    bar: "bg-[#dcfce7] ring-1 ring-inset ring-[#86efac]/50",
+    text: "text-[#14532d]",
+  },
+  source_manual: { bar: "bg-amber-500/90", text: "text-white" },
+  source_cleaning: { bar: "bg-violet-500/90", text: "text-white" },
+  status_pending: { bar: "bg-amber-500/90", text: "text-white" },
+  status_confirmed: {
+    bar: "bg-[#dcfce7] ring-1 ring-inset ring-[#86efac]/50",
+    text: "text-[#14532d]",
+  },
+  status_completed: { bar: "bg-slate-500/90", text: "text-white" },
+  fallback: { bar: "bg-primary/90", text: "text-primary-foreground" },
 };
 
-const STATUS_COLOR: Record<string, string> = {
-  pending: "bg-amber-500/85",
-  confirmed: "bg-emerald-500/85",
-  completed: "bg-slate-500/85",
-};
+function sourceBar(source: string) {
+  const k = `source_${source}` as keyof typeof BAR;
+  return BAR[k] ?? BAR.fallback;
+}
+
+function statusBar(status: string) {
+  const k = `status_${status}` as keyof typeof BAR;
+  return BAR[k] ?? BAR.fallback;
+}
 
 type Segment = {
   key: string;
@@ -36,7 +52,8 @@ type Segment = {
   label: string;
   start: number;
   span: number;
-  color: string;
+  barClass: string;
+  textClass: string;
   title: string;
 };
 
@@ -61,19 +78,19 @@ export function CalendarGrid({
 
   if (properties.length === 0) {
     return (
-      <div className="rounded-xl border border-dashed border-[var(--color-admin-border)] bg-[var(--color-admin-surface)] px-6 py-16 text-center text-sm text-[var(--color-admin-muted-foreground)]">
+      <div className="rounded-2xl border border-dashed border-border/80 bg-white px-6 py-16 text-center text-sm text-muted-foreground shadow-sm">
         {AD.calendar.emptyProperties}
       </div>
     );
   }
 
   return (
-    <div className="overflow-x-auto rounded-xl border border-[var(--color-admin-border)] bg-[var(--color-admin-surface)]">
+    <div className="overflow-x-auto rounded-2xl border border-border/80 bg-white shadow-sm">
       <div
         className="grid min-w-[900px]"
         style={{ gridTemplateColumns: `220px repeat(${totalDays}, minmax(34px, 1fr))` }}
       >
-        <div className="sticky left-0 z-10 border-b border-r border-[var(--color-admin-border)] bg-[var(--color-admin-surface)] px-4 py-3 text-xs uppercase tracking-wider text-[var(--color-admin-muted-foreground)]">
+        <div className="sticky left-0 z-10 border-b border-r border-border/80 bg-white px-4 py-3 text-xs font-semibold uppercase tracking-wider text-muted-foreground">
           {AD.calendar.colProperty}
         </div>
         {days.map((d) => {
@@ -82,17 +99,16 @@ export function CalendarGrid({
             <div
               key={d.toISOString()}
               className={cn(
-                "border-b border-r border-[var(--color-admin-border)] px-1 py-2 text-center text-[10px] font-medium",
+                "border-b border-r border-border/80 px-1 py-2 text-center text-[10px] font-semibold",
                 isWeekend(d)
-                  ? "bg-[var(--color-admin-bg)] text-[var(--color-admin-muted-foreground)]"
-                  : "text-[var(--color-admin-muted-foreground)]",
-                isToday && "bg-[var(--color-admin-accent)]/10 text-[var(--color-admin-foreground)]",
+                  ? "bg-[var(--color-tint-warm)] text-muted-foreground"
+                  : "text-muted-foreground",
+                isToday &&
+                  "bg-[var(--color-accent-soft)] text-foreground ring-1 ring-inset ring-primary/10",
               )}
             >
               <div>{format(d, "EEEEE")}</div>
-              <div className="text-[var(--color-admin-foreground)]">
-                {format(d, "d")}
-              </div>
+              <div className="text-foreground">{format(d, "d")}</div>
             </div>
           );
         })}
@@ -108,27 +124,29 @@ export function CalendarGrid({
             ...propBookings.map((b): Segment => {
               const start = clampDay(b.check_in, days);
               const end = clampDay(b.check_out, days, true);
+              const s = statusBar(b.status);
               return {
                 key: `b-${b.id}`,
                 href: `/admin/bookings/${b.id}`,
                 label: b.guest_name,
                 start,
                 span: Math.max(1, end - start),
-                color:
-                  STATUS_COLOR[b.status] ??
-                  "bg-[var(--color-admin-accent)]/85",
+                barClass: s.bar,
+                textClass: s.text,
                 title: `${b.guest_name} · ${b.status} · ${format(parseISO(b.check_in), "d MMM")}–${format(parseISO(b.check_out), "d MMM")}`,
               };
             }),
             ...propBlocks.map((blk): Segment => {
               const start = clampDay(blk.start_date, days);
               const end = clampDay(blk.end_date, days, true);
+              const s = sourceBar(blk.source);
               return {
                 key: `x-${blk.id}`,
                 label: blk.summary ?? blk.source,
                 start,
                 span: Math.max(1, end - start),
-                color: SOURCE_COLOR[blk.source] ?? "bg-slate-500/85",
+                barClass: s.bar,
+                textClass: s.text,
                 title: `${blk.source}${blk.summary ? ` · ${blk.summary}` : ""} · ${format(parseISO(blk.start_date), "d MMM")}–${format(parseISO(blk.end_date), "d MMM")}`,
               };
             }),
@@ -147,21 +165,21 @@ export function CalendarGrid({
               style={{ gridTemplateColumns: `220px repeat(${totalDays}, minmax(34px, 1fr))` }}
             >
               <div
-                className="sticky left-0 z-10 flex min-h-[76px] flex-col justify-center gap-1 border-b border-r border-[var(--color-admin-border)] bg-[var(--color-admin-surface)] px-4 py-2.5 leading-normal"
+                className="sticky left-0 z-10 flex min-h-[76px] flex-col justify-center gap-1 border-b border-r border-border/80 bg-white px-4 py-2.5 leading-normal"
                 style={{ minHeight: rowHeight, height: rowHeight }}
               >
                 <Link
                   href={`/admin/properties/${property.id}`}
-                  className="line-clamp-1 text-sm font-medium leading-snug text-[var(--color-admin-foreground)] hover:text-[var(--color-admin-accent)]"
+                  className="line-clamp-1 text-sm font-semibold leading-snug text-foreground hover:text-primary"
                 >
                   {property.name?.en ?? property.name?.el ?? property.slug}
                 </Link>
-                <p className="truncate text-[10px] uppercase leading-normal tracking-wider text-[var(--color-admin-muted-foreground)]">
+                <p className="truncate text-[10px] uppercase leading-normal tracking-wider text-muted-foreground">
                   /{property.slug}
                 </p>
               </div>
-              <div
-                className="relative border-b border-[var(--color-admin-border)]"
+                <div
+                className="relative border-b border-border/60"
                 style={{
                   gridColumn: `2 / span ${totalDays}`,
                   height: rowHeight,
@@ -178,10 +196,9 @@ export function CalendarGrid({
                     <div
                       key={d.toISOString()}
                       className={cn(
-                        "border-r border-[var(--color-admin-border)]/60",
-                        isWeekend(d) && "bg-[var(--color-admin-bg)]/40",
-                        isSameDay(d, today) &&
-                          "bg-[var(--color-admin-accent)]/10",
+                        "border-r border-border/40",
+                        isWeekend(d) && "bg-[var(--color-tint-warm)]/50",
+                        isSameDay(d, today) && "bg-[var(--color-accent-soft)]/80",
                       )}
                     />
                   ))}
@@ -217,10 +234,11 @@ function SegmentBar({
   const left = (seg.start / totalDays) * 100;
   const width = (seg.span / totalDays) * 100;
   const className = cn(
-    "absolute flex items-center overflow-hidden rounded-md px-2 text-[11px] font-medium text-white shadow-sm",
-    seg.color,
+    "absolute flex items-center overflow-hidden rounded-md px-2 text-[11px] font-semibold shadow-sm",
+    seg.barClass,
+    seg.textClass,
   );
-  const style: React.CSSProperties = {
+  const style: CSSProperties = {
     left: `${left}%`,
     width: `calc(${width}% - 2px)`,
     top: lane * 26 + 8,

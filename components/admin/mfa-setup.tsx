@@ -62,7 +62,7 @@ export function MfaSetup() {
       <Button
         type="button"
         size="lg"
-        className="w-full"
+        className="h-12 w-full rounded-full text-base font-semibold"
         onClick={handleStart}
         disabled={starting}
       >
@@ -73,7 +73,7 @@ export function MfaSetup() {
 
   return (
     <div className="space-y-5">
-      <div className="rounded-xl border border-[var(--color-admin-border)] bg-white p-3">
+      <div className="rounded-2xl border border-border/70 bg-white p-3 shadow-sm">
         <Image
           src={enroll.qr}
           alt={AD.mfaSetup.qrAlt}
@@ -85,20 +85,20 @@ export function MfaSetup() {
       </div>
 
       <div>
-        <Label className="text-[var(--color-admin-muted-foreground)]">
+        <Label className="text-xs font-medium text-muted-foreground">
           {AD.mfaSetup.manualKey}
         </Label>
-        <code className="mt-1 block break-all rounded-md border border-[var(--color-admin-border)] bg-[var(--color-admin-muted)] p-2 text-xs">
+        <code className="mt-1 block break-all rounded-lg border border-border/80 bg-muted/50 p-2 text-xs text-foreground">
           {enroll.secret}
         </code>
       </div>
 
-      <form action={formAction} className="space-y-4">
+      <form action={formAction} className="space-y-5">
         <input type="hidden" name="factorId" value={enroll.factorId} />
         <div className="space-y-2">
           <Label
             htmlFor="code"
-            className="text-[var(--color-admin-foreground)]"
+            className="text-xs font-semibold text-foreground"
           >
             {AD.mfaSetup.codeLabel}
           </Label>
@@ -111,10 +111,15 @@ export function MfaSetup() {
             minLength={6}
             required
             pattern="\d{6}"
-            className="border-[var(--color-admin-border)] bg-[var(--color-admin-muted)] text-center font-mono text-lg tracking-[0.4em] text-[var(--color-admin-foreground)]"
+            className="h-11 rounded-lg border-border/80 bg-white text-center font-mono text-lg tracking-[0.4em] text-foreground shadow-sm focus-visible:border-primary focus-visible:ring-[3px] focus-visible:ring-primary/20"
           />
         </div>
-        <Button type="submit" size="lg" className="w-full" disabled={pending}>
+        <Button
+          type="submit"
+          size="lg"
+          className="h-12 w-full rounded-full text-base font-semibold"
+          disabled={pending}
+        >
           {pending ? AD.mfaSetup.verifying : AD.mfaSetup.verifyEnable}
         </Button>
       </form>

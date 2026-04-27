@@ -27,12 +27,15 @@ export function ResetForm() {
     }
   }, [state]);
 
+  const fieldClass =
+    "h-11 rounded-lg border-border/80 bg-white text-foreground shadow-sm focus-visible:border-primary focus-visible:ring-[3px] focus-visible:ring-primary/20";
+
   return (
-    <form action={formAction} className="space-y-4">
+    <form action={formAction} className="space-y-5">
       <div className="space-y-2">
         <Label
           htmlFor="password"
-          className="text-[var(--color-admin-foreground)]"
+          className="text-xs font-semibold text-foreground"
         >
           {AD.resetForm.newPassword}
         </Label>
@@ -44,13 +47,13 @@ export function ResetForm() {
           required
           minLength={8}
           maxLength={72}
-          className="border-[var(--color-admin-border)] bg-[var(--color-admin-muted)] text-[var(--color-admin-foreground)]"
+          className={fieldClass}
         />
       </div>
       <div className="space-y-2">
         <Label
           htmlFor="confirm"
-          className="text-[var(--color-admin-foreground)]"
+          className="text-xs font-semibold text-foreground"
         >
           {AD.resetForm.confirmPassword}
         </Label>
@@ -62,11 +65,16 @@ export function ResetForm() {
           required
           minLength={8}
           maxLength={72}
-          className="border-[var(--color-admin-border)] bg-[var(--color-admin-muted)] text-[var(--color-admin-foreground)]"
+          className={fieldClass}
         />
       </div>
 
-      <Button type="submit" size="lg" className="w-full" disabled={pending}>
+      <Button
+        type="submit"
+        size="lg"
+        className="h-12 w-full rounded-full text-base font-semibold"
+        disabled={pending}
+      >
         {pending ? AD.resetForm.saving : AD.resetForm.submit}
       </Button>
     </form>

@@ -29,10 +29,10 @@ export function MfaChallengeForm({ next }: { next?: string }) {
   }, [state]);
 
   return (
-    <form action={formAction} className="space-y-4">
+    <form action={formAction} className="space-y-5">
       {next ? <input type="hidden" name="next" value={next} /> : null}
       <div className="space-y-2">
-        <Label htmlFor="code" className="text-[var(--color-admin-foreground)]">
+        <Label htmlFor="code" className="text-xs font-semibold text-foreground">
           {AD.mfaChallenge.codeLabel}
         </Label>
         <Input
@@ -45,11 +45,16 @@ export function MfaChallengeForm({ next }: { next?: string }) {
           required
           pattern="\d{6}"
           autoFocus
-          className="border-[var(--color-admin-border)] bg-[var(--color-admin-muted)] text-center font-mono text-lg tracking-[0.4em] text-[var(--color-admin-foreground)]"
+          className="h-11 rounded-lg border-border/80 bg-white text-center font-mono text-lg tracking-[0.4em] text-foreground shadow-sm focus-visible:border-primary focus-visible:ring-[3px] focus-visible:ring-primary/20"
         />
       </div>
 
-      <Button type="submit" size="lg" className="w-full" disabled={pending}>
+      <Button
+        type="submit"
+        size="lg"
+        className="h-12 w-full rounded-full text-base font-semibold"
+        disabled={pending}
+      >
         {pending ? AD.mfaChallenge.verifying : AD.mfaChallenge.verify}
       </Button>
     </form>

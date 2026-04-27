@@ -38,15 +38,15 @@ export default async function DashboardPage() {
     <div className="flex flex-col gap-10">
       <div className="flex flex-wrap items-end justify-between gap-3">
         <div>
-          <p className="text-xs uppercase tracking-wider text-muted-foreground">
+          <p className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">
             {format(new Date(), "EEEE · d MMM yyyy", { locale: el })}
           </p>
-          <h1 className="mt-2 font-serif text-3xl tracking-tight md:text-4xl">
+          <h1 className="mt-2 font-serif text-3xl font-bold tracking-tight text-foreground md:text-4xl">
             {AD.dashboard.welcome},{" "}
             {user.profile.full_name?.split(" ")[0] || AD.dashboard.welcomeThere}.
           </h1>
         </div>
-        <Button asChild variant="outline" size="default">
+        <Button asChild variant="cta" size="default">
           <Link href="/admin/properties/new">
             <Sparkles data-icon="inline-start" />
             {AD.dashboard.newProperty}

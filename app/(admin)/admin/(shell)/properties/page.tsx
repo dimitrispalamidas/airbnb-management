@@ -26,7 +26,7 @@ export default async function PropertiesPage() {
         title={AD.properties.title}
         description={AD.properties.description}
         actions={
-          <Button asChild size="sm">
+          <Button asChild size="sm" variant="cta">
             <Link href="/admin/properties/new">
               <Plus className="h-4 w-4" />
               {AD.properties.new}
@@ -36,16 +36,16 @@ export default async function PropertiesPage() {
       />
 
       {properties.length === 0 ? (
-        <div className="rounded-xl border border-dashed border-[var(--color-admin-border)] bg-[var(--color-admin-surface)] px-6 py-16 text-center">
+        <div className="rounded-2xl border border-dashed border-border/80 bg-white px-6 py-16 text-center shadow-sm">
           <Sparkles className="mx-auto h-8 w-8 text-[var(--color-admin-muted-foreground)]" />
-          <h2 className="mt-4 font-serif text-2xl tracking-tight">
+          <h2 className="mt-4 font-serif text-2xl font-bold tracking-tight text-foreground">
             {AD.properties.emptyTitle}
           </h2>
-          <p className="mt-2 text-sm text-[var(--color-admin-muted-foreground)]">
+          <p className="mt-2 text-sm text-muted-foreground">
             {AD.properties.emptyDesc}
           </p>
           <div className="mt-5">
-            <Button asChild size="sm">
+            <Button asChild size="sm" variant="cta">
               <Link href="/admin/properties/new">{AD.properties.create}</Link>
             </Button>
           </div>

@@ -45,7 +45,7 @@ export default async function BookingsPage({
         title={AD.bookings.title}
         description={AD.bookings.description}
         actions={
-          <Button asChild size="sm">
+          <Button asChild size="sm" variant="cta">
             <Link href="/admin/bookings/new">
               <Plus className="h-4 w-4" />
               {AD.bookings.new}

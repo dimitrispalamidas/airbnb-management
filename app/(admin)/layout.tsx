@@ -1,12 +1,19 @@
 import type { Metadata, Viewport } from "next";
-import { Geist, Geist_Mono } from "next/font/google";
+import { Geist_Mono, Inter, Plus_Jakarta_Sans } from "next/font/google";
 import { Toaster } from "sonner";
 import { publicEnv } from "@/lib/env";
 import "../globals.css";
 
-const geistSans = Geist({
-  variable: "--font-geist-sans",
-  subsets: ["latin"],
+const inter = Inter({
+  variable: "--font-inter",
+  subsets: ["latin", "greek"],
+  display: "swap",
+});
+
+const plusJakartaSans = Plus_Jakarta_Sans({
+  variable: "--font-plus-jakarta",
+  subsets: ["latin", "latin-ext"],
+  weight: ["400", "500", "600", "700", "800"],
   display: "swap",
 });
 
@@ -17,7 +24,7 @@ const geistMono = Geist_Mono({
 });
 
 export const viewport: Viewport = {
-  themeColor: "#fbf9f4",
+  themeColor: "#f5f5f5",
   width: "device-width",
   initialScale: 1,
 };
@@ -41,10 +48,10 @@ export default function AdminRootLayout({
     <html
       lang="el"
       suppressHydrationWarning
-      className={`${geistSans.variable} ${geistMono.variable}`}
+      className={`${plusJakartaSans.variable} ${inter.variable} ${geistMono.variable}`}
     >
       <body
-        className="admin-scope min-h-screen antialiased"
+        className="admin-scope min-h-screen font-sans text-foreground antialiased"
         suppressHydrationWarning
       >
         {children}

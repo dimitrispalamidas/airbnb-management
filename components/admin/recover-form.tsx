@@ -30,10 +30,13 @@ export function RecoverForm() {
     }
   }, [state]);
 
+  const fieldClass =
+    "h-11 rounded-lg border-border/80 bg-white text-foreground shadow-sm focus-visible:border-primary focus-visible:ring-[3px] focus-visible:ring-primary/20";
+
   return (
-    <form ref={formRef} action={formAction} className="space-y-4">
+    <form ref={formRef} action={formAction} className="space-y-5">
       <div className="space-y-2">
-        <Label htmlFor="email" className="text-[var(--color-admin-foreground)]">
+        <Label htmlFor="email" className="text-xs font-semibold text-foreground">
           {AD.auth.email}
         </Label>
         <Input
@@ -42,11 +45,16 @@ export function RecoverForm() {
           type="email"
           autoComplete="email"
           required
-          className="border-[var(--color-admin-border)] bg-[var(--color-admin-muted)] text-[var(--color-admin-foreground)]"
+          className={fieldClass}
         />
       </div>
 
-      <Button type="submit" size="lg" className="w-full" disabled={pending}>
+      <Button
+        type="submit"
+        size="lg"
+        className="h-12 w-full rounded-full text-base font-semibold"
+        disabled={pending}
+      >
         {pending ? AD.recoverForm.sending : AD.recoverForm.submit}
       </Button>
     </form>

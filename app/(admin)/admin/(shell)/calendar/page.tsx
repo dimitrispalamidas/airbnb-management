@@ -18,13 +18,16 @@ import { AD } from "@/lib/admin/strings";
 export const metadata: Metadata = { title: AD.meta.calendar };
 export const dynamic = "force-dynamic";
 
-const LEGEND: { label: string; color: string }[] = [
-  { label: AD.calendar.legendConfirmed, color: "bg-emerald-500/85" },
-  { label: AD.calendar.legendPending, color: "bg-amber-500/85" },
-  { label: AD.calendar.legendAirbnb, color: "bg-rose-500/85" },
-  { label: AD.calendar.legendBooking, color: "bg-sky-500/85" },
-  { label: AD.calendar.legendManual, color: "bg-amber-500/85" },
-  { label: AD.calendar.legendCleaning, color: "bg-purple-500/85" },
+const LEGEND: { label: string; className: string }[] = [
+  {
+    label: AD.calendar.legendConfirmed,
+    className: "bg-[#dcfce7] ring-1 ring-inset ring-[#86efac]/40",
+  },
+  { label: AD.calendar.legendPending, className: "bg-amber-500" },
+  { label: AD.calendar.legendAirbnb, className: "bg-rose-500" },
+  { label: AD.calendar.legendBooking, className: "bg-sky-600" },
+  { label: AD.calendar.legendManual, className: "bg-amber-500" },
+  { label: AD.calendar.legendCleaning, className: "bg-violet-500" },
 ];
 
 export default async function CalendarPage({
@@ -50,7 +53,7 @@ export default async function CalendarPage({
         title={AD.calendar.title}
         description={AD.calendar.description}
         actions={
-          <Button asChild size="sm">
+          <Button asChild size="sm" variant="cta">
             <Link href="/admin/bookings/new">
               <Plus className="h-4 w-4" />
               {AD.calendar.newBooking}
@@ -66,7 +69,7 @@ export default async function CalendarPage({
               <ChevronLeft className="h-4 w-4" />
             </Link>
           </Button>
-          <span className="min-w-32 text-center font-serif text-lg tracking-tight">
+          <span className="min-w-32 text-center font-serif text-lg font-bold tracking-tight text-foreground">
             {monthLabel}
           </span>
           <Button asChild size="sm" variant="outline">
@@ -78,10 +81,12 @@ export default async function CalendarPage({
             <Link href="/admin/calendar">{AD.calendar.today}</Link>
           </Button>
         </div>
-        <ul className="flex flex-wrap items-center gap-3 text-[11px] text-[var(--color-admin-muted-foreground)]">
+        <ul className="flex flex-wrap items-center gap-3 text-[11px] text-muted-foreground">
           {LEGEND.map((l) => (
             <li key={l.label} className="flex items-center gap-1.5">
-              <span className={`inline-block h-2.5 w-2.5 rounded-sm ${l.color}`} />
+              <span
+                className={`inline-block h-2.5 w-2.5 rounded-sm ${l.className}`}
+              />
               {l.label}
             </li>
           ))}
