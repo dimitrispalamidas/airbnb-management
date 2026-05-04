@@ -1,93 +1,43 @@
-import type { SVGProps } from "react";
+/**
+ * OTA / channel brand logos used across the marketing site (LogoCloud, TrustStrip).
+ *
+ * Source of authentic SVGs: official press kits via Wikimedia Commons.
+ *  - Airbnb       — `Airbnb_Logo_Bélo.svg`     (Bélo + wordmark, public domain)
+ *  - Booking.com  — `Booking.com_logo.svg`     (public domain - simple shapes)
+ *  - Vrbo         — `Vrbo.svg`                 (CC BY-SA 4.0, vectorized)
+ *  - Expedia      — `Expedia_2012_logo.svg`    (public domain - simple shapes)
+ *  - Tripadvisor  — `TripAdvisor_Logo.svg`     (public domain - horizontal lockup)
+ *  - HomeToGo     — `HomeToGo_logo_2024.svg`   (public domain - 2024 rebrand)
+ *
+ * Dimensions per logo are tuned so each renders at roughly the same visual
+ * weight while preserving the original aspect ratio. HomeToGo's 2-row layout
+ * needs more height than the others.
+ */
 
-/* ───── Individual channel SVG logos (simplified, brand-accurate wordmarks) ───── */
+export type OtaLogo = {
+  readonly id: string;
+  readonly src: string;
+  readonly label: string;
+  readonly w: number;
+  readonly h: number;
+};
 
-function AirbnbLogo(props: SVGProps<SVGSVGElement>) {
-  return (
-    <svg viewBox="0 0 102 30" fill="none" {...props}>
-      {/* Airbnb rautenblume symbol + wordmark */}
-      <path
-        d="M12.1 22.9c-1.2-1.5-1.9-3.5-1.9-5.9 0-3.2 1-6.3 2.7-9 1.1-1.7 2.2-2.9 3.1-3.6.9.7 2 1.9 3.1 3.6 1.7 2.7 2.7 5.8 2.7 9 0 2.4-.7 4.4-1.9 5.9a4.2 4.2 0 0 1-7.8 0Zm3.9 2.8c.8 0 1.5-.3 2.1-.8 2-2.1 3-5.2 3-7.9 0-3.6-1.1-7-3.1-9.8C16.9 5.7 15.7 4.4 15 4l-.2-.1h-.4a13.5 13.5 0 0 0-4.1 4.2C8.4 10.9 7.4 14.3 7.4 18c0 2.7 1 5.8 3 7.9.6.5 1.3.8 2.1.8h3.5Z"
-        fill="#FF385C"
-      />
-      <text x="30" y="21" fontFamily="Cereal, Arial, sans-serif" fontWeight="600" fontSize="14" fill="currentColor">airbnb</text>
-    </svg>
-  );
-}
+export const OTA_LOGOS: readonly OtaLogo[] = [
+  { id: "airbnb", src: "/logos/airbnb.svg", label: "Airbnb", w: 80, h: 26 },
+  { id: "booking", src: "/logos/booking.svg", label: "Booking.com", w: 130, h: 22 },
+  { id: "vrbo", src: "/logos/vrbo.svg", label: "Vrbo", w: 72, h: 24 },
+  { id: "expedia", src: "/logos/expedia.svg", label: "Expedia", w: 88, h: 26 },
+  { id: "tripadvisor", src: "/logos/tripadvisor.svg", label: "Tripadvisor", w: 120, h: 26 },
+  { id: "hometogo", src: "/logos/hometogo.svg", label: "HomeToGo", w: 72, h: 40 },
+] as const;
 
-function BookingLogo(props: SVGProps<SVGSVGElement>) {
-  return (
-    <svg viewBox="0 0 120 28" fill="none" {...props}>
-      <rect x="0" y="4" width="20" height="20" rx="4" fill="#003580" />
-      <text x="0" y="18" fontFamily="Arial, sans-serif" fontWeight="700" fontSize="12" fill="white" dx="5">B.</text>
-      <text x="26" y="19" fontFamily="Arial, sans-serif" fontWeight="700" fontSize="14" fill="currentColor">Booking.com</text>
-    </svg>
-  );
-}
-
-function VrboLogo(props: SVGProps<SVGSVGElement>) {
-  return (
-    <svg viewBox="0 0 70 28" fill="none" {...props}>
-      <text x="0" y="20" fontFamily="Arial, sans-serif" fontWeight="800" fontSize="18" fill="#00828F" letterSpacing="-0.5">vrbo</text>
-    </svg>
-  );
-}
-
-function ExpediaLogo(props: SVGProps<SVGSVGElement>) {
-  return (
-    <svg viewBox="0 0 100 28" fill="none" {...props}>
-      <circle cx="14" cy="14" r="10" fill="#FBCC33" />
-      <circle cx="14" cy="14" r="6" fill="#FFF" />
-      <circle cx="14" cy="14" r="3" fill="#E31837" />
-      <text x="30" y="19" fontFamily="Arial, sans-serif" fontWeight="700" fontSize="14" fill="currentColor">expedia</text>
-    </svg>
-  );
-}
-
-function TripAdvisorLogo(props: SVGProps<SVGSVGElement>) {
-  return (
-    <svg viewBox="0 0 130 28" fill="none" {...props}>
-      <circle cx="10" cy="14" r="8" fill="#34E0A1" />
-      <circle cx="10" cy="14" r="4" fill="#000" />
-      <circle cx="10" cy="14" r="2" fill="#FFF" />
-      <text x="24" y="19" fontFamily="Arial, sans-serif" fontWeight="700" fontSize="13" fill="currentColor">TripAdvisor</text>
-    </svg>
-  );
-}
-
-function HomeToGoLogo(props: SVGProps<SVGSVGElement>) {
-  return (
-    <svg viewBox="0 0 90 28" fill="none" {...props}>
-      <text x="0" y="20" fontFamily="Arial, sans-serif" fontWeight="700" fontSize="14" fill="#FF4B00">HomeToGo</text>
-    </svg>
-  );
-}
-
-function PlumGuideLogo(props: SVGProps<SVGSVGElement>) {
-  return (
-    <svg viewBox="0 0 100 28" fill="none" {...props}>
-      <circle cx="10" cy="14" r="8" fill="#4A154B" />
-      <text x="24" y="19" fontFamily="Georgia, serif" fontWeight="700" fontSize="13" fill="currentColor">Plum Guide</text>
-    </svg>
-  );
-}
-
-function MarriottLogo(props: SVGProps<SVGSVGElement>) {
-  return (
-    <svg viewBox="0 0 110 28" fill="none" {...props}>
-      <text x="0" y="20" fontFamily="Times New Roman, serif" fontWeight="700" fontSize="13" fill="#C41230" letterSpacing="0.5">MARRIOTT</text>
-      <text x="0" y="27" fontFamily="Arial, sans-serif" fontWeight="400" fontSize="7" fill="currentColor" letterSpacing="1">HOMES &amp; VILLAS</text>
-    </svg>
-  );
-}
-
-export const OTA_LOGOS = [
-  { id: "airbnb", Component: AirbnbLogo, label: "Airbnb", w: 90 },
-  { id: "booking", Component: BookingLogo, label: "Booking.com", w: 120 },
-  { id: "vrbo", Component: VrboLogo, label: "Vrbo", w: 60 },
-  { id: "expedia", Component: ExpediaLogo, label: "Expedia", w: 95 },
-  { id: "tripadvisor", Component: TripAdvisorLogo, label: "TripAdvisor", w: 125 },
-  { id: "hometogo", Component: HomeToGoLogo, label: "HomeToGo", w: 90 },
-  { id: "plum", Component: PlumGuideLogo, label: "Plum Guide", w: 100 },
-  { id: "marriott", Component: MarriottLogo, label: "Marriott Homes", w: 110 },
+// Subset used by the public `LogoCloud` ("available on every major platform").
+// Booking.com first because it dominates the Greek/EU short-term rental market.
+export const LOGO_CLOUD_LOGOS: readonly OtaLogo[] = [
+  OTA_LOGOS[1], // Booking.com
+  OTA_LOGOS[0], // Airbnb
+  OTA_LOGOS[2], // Vrbo
+  OTA_LOGOS[3], // Expedia
+  OTA_LOGOS[4], // Tripadvisor
+  OTA_LOGOS[5], // HomeToGo
 ] as const;

@@ -25,19 +25,19 @@ export async function TrustStrip() {
         {/* Logo marquee */}
         <div className="marquee flex-1 overflow-hidden">
           <div className="marquee-track">
-            {loop.map(({ id, Component, label, w }, i) => (
-              <span
+            {loop.map(({ id, src, label, w, h }, i) => (
+              // eslint-disable-next-line @next/next/no-img-element
+              <img
                 key={`${id}-${i}`}
-                className="inline-flex items-center mx-6 opacity-50 grayscale transition-all duration-200 hover:opacity-100 hover:grayscale-0"
-                aria-label={label}
-                style={{ width: w }}
-              >
-                <Component
-                  width={w}
-                  height={22}
-                  className="text-[var(--color-foreground)]"
-                />
-              </span>
+                src={src}
+                alt={label}
+                width={w}
+                height={h}
+                loading="lazy"
+                decoding="async"
+                className="mx-6 inline-block opacity-50 grayscale transition-all duration-200 hover:opacity-100 hover:grayscale-0"
+                style={{ height: h, width: "auto" }}
+              />
             ))}
           </div>
         </div>

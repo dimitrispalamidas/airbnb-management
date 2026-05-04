@@ -12,7 +12,7 @@ export default function HeroSection() {
   return (
     <section className="relative overflow-hidden bg-gradient-to-b from-[var(--color-tint-warm)] to-background">
       <div className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-border/60 to-transparent" />
-      <div className="mx-auto w-full max-w-[90rem] px-5 md:px-6 flex min-h-[calc(100svh-14rem)] flex-col justify-center py-14 lg:py-20">
+      <div className="mx-auto w-full max-w-[90rem] px-5 md:px-6 flex min-h-[calc(100svh-15rem)] flex-col justify-center py-12 lg:py-16">
         <div className="flex flex-col items-center gap-10 lg:flex-row lg:items-center lg:gap-16">
           <div className="w-full text-center lg:w-[55%] lg:shrink-0 lg:text-left">
             <p className="mb-4 inline-flex items-center gap-2 rounded-full border border-primary/20 bg-primary/10 px-3 py-1 text-xs font-semibold tracking-wide text-primary">

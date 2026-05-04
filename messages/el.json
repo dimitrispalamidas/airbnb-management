@@ -144,6 +144,9 @@
         "luxury": "Luxury"
       }
     },
+    "logoCloud": {
+      "title": "Διαθέσιμα σε όλες τις μεγάλες πλατφόρμες"
+    },
     "trust": {
       "channels": "Δημοσιεύουμε σε όλα τα μεγάλα κανάλια",
       "aade": "Συμβατοί με ΑΑΔΕ Μητρώο & myDATA"
@@ -156,6 +159,68 @@
         "uplift": { "label": "Τυπική αύξηση εσόδων έναντι self-managed (αγορά Μεσσηνίας)" },
         "channels": { "label": "OTA κανάλια, συγχρονισμένα σε πραγματικό χρόνο" },
         "compliance": { "label": "Συμμόρφωση ΑΑΔΕ & myDATA ανά κράτηση" }
+      }
+    },
+    "servicesMock": {
+      "channel": {
+        "label": "Συγχρονισμένα 24/7",
+        "syncedStatus": "Όλα συγχρονισμένα",
+        "noOverbookings": "Μηδέν διπλοκρατήσεις"
+      },
+      "pricing": {
+        "label": "+30% έσοδα",
+        "tonight": "Απόψε",
+        "price": "€185",
+        "occupancyLabel": "95% πληρότητα"
+      },
+      "photography": {
+        "label": "5★ ποιότητα",
+        "listingTitle": "Παραθαλάσσια Βίλα — Στούπα",
+        "listingSubtitle": "Ολόκληρη βίλα · 3 υπνοδωμάτια · 6 επισκέπτες",
+        "rating": "5.0 (47)",
+        "wifi": "Wi-Fi",
+        "parking": "Παρκινγκ",
+        "pool": "Πισίνα",
+        "kitchen": "Κουζίνα",
+        "price": "€185",
+        "perNight": "/ νύχτα",
+        "badge": "Optimized",
+        "host": "Superhost"
+      },
+      "guests": {
+        "label": "98% ανταπόκριση",
+        "newMessage": "Νέο μήνυμα",
+        "guestMeta": "Επισκέπτης · 1 λεπτό πριν",
+        "replied": "Απαντήθηκε",
+        "guestText": "«Είναι δυνατό νωρίτερο check-in;»",
+        "agentText": "«Φυσικά, σε περιμένουμε στις 14:00. Καλωσήρθες! 🎉»"
+      },
+      "reporting": {
+        "label": "Real-time",
+        "browserUrl": "owner.messinianstays.com",
+        "revenueLabel": "Έσοδα Μαΐου · Καλαμάτα",
+        "revenueValue": "€5.180",
+        "delta": "+14% vs Απρ",
+        "occupancyLabel": "Πληρότητα",
+        "occupancyValue": "79%",
+        "adrLabel": "ADR",
+        "adrValue": "€108",
+        "reviewsLabel": "Reviews",
+        "reviewsValue": "4.94 ★"
+      },
+      "maintenance": {
+        "label": "On-call δίκτυο",
+        "ticket": "Διαρροή — Διαμ. Α2",
+        "status": "Ολοκληρώθηκε"
+      },
+      "cleaning": {
+        "label": "Hotel-grade",
+        "task1": "Καθαρισμός",
+        "task1Status": "Έτοιμο για άφιξη",
+        "task2": "Λινά",
+        "task2Status": "Φρέσκα παραδομένα",
+        "task3": "Έλεγχος ποιότητας",
+        "task3Status": "Πέρασε"
       }
     },
     "services": {
@@ -173,8 +238,8 @@
           "desc": "Καθημερινή αναθεώρηση τιμών βάσει ζήτησης, εποχικότητας και τοπικών δεδομένων."
         },
         "photography": {
-          "title": "Επαγγελματική φωτογράφιση",
-          "desc": "Φωτογραφίσεις ακινήτου, aerial drone και twilight που αυξάνουν τις κρατήσεις."
+          "title": "Επαγγελματική καταχώρηση",
+          "desc": "Επαγγελματική φωτογράφηση και προσεγμένα κείμενα που παρουσιάζουν το ακίνητό σας όπως του αξίζει — και το κάνουν να ξεχωρίζει σε Airbnb, Booking και Vrbo."
         },
         "guests": {
           "title": "Εξυπηρέτηση επισκεπτών 24/7",
@@ -267,6 +332,8 @@
     "faq": {
       "kicker": "Συχνές ερωτήσεις",
       "title": "Όσα ρωτάνε οι owners πριν ξεκινήσουν",
+      "subtitle": "Δεν βρίσκετε αυτό που ψάχνετε; Επικοινωνήστε με",
+      "contactCta": "την ομάδα υποστήριξής μας",
       "items": [
         {
           "q": "Πόσο κρατάτε από τα έσοδα;",

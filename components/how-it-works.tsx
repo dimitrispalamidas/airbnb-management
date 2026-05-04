@@ -42,7 +42,7 @@ const steps = [
 export default function HowItWorks() {
     return (
         <section id="how-it-works" className="py-20 md:py-32">
-            <div className="container-prose">
+            <div className="mx-auto w-full max-w-[90rem] px-5 md:px-6">
                 <div className="mx-auto max-w-2xl space-y-4 text-center">
                     <h2 className="text-balance text-4xl font-semibold lg:text-5xl">
                         Πώς λειτουργεί

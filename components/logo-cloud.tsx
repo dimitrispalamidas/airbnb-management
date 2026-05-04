@@ -1,20 +1,32 @@
-export default function LogoCloud() {
+import { getTranslations } from "next-intl/server";
+import { LOGO_CLOUD_LOGOS } from "@/components/marketing/ota-logos";
+
+export default async function LogoCloud() {
+    const t = await getTranslations("marketing.logoCloud");
+
     return (
-        <section className="bg-background py-10">
+        <section className="bg-background pt-4 pb-8 md:pt-6 md:pb-10">
             <div className="container-prose">
-                <h2 className="text-center text-sm font-medium text-muted-foreground uppercase tracking-wider">
-                    Διαθέσιμα σε όλες τις μεγάλες πλατφόρμες
+                <h2 className="text-center text-xs font-medium text-muted-foreground uppercase tracking-wider md:text-sm">
+                    {t("title")}
                 </h2>
-                <div className="mx-auto mt-10 flex max-w-4xl flex-wrap items-center justify-center gap-x-12 gap-y-6 sm:gap-x-16">
-                    {['Airbnb', 'Booking.com', 'VRBO', 'Google', 'Expedia', 'HomeAway'].map((name) => (
-                        <span
-                            key={name}
-                            className="text-lg font-semibold text-muted-foreground/60 hover:text-foreground transition-colors">
-                            {name}
-                        </span>
+                <div className="mx-auto mt-5 flex max-w-5xl flex-wrap items-center justify-center gap-x-6 gap-y-5 md:mt-7 md:flex-nowrap md:gap-x-8 lg:gap-x-10">
+                    {LOGO_CLOUD_LOGOS.map(({ id, src, label, w, h }) => (
+                        // eslint-disable-next-line @next/next/no-img-element
+                        <img
+                            key={id}
+                            src={src}
+                            alt={label}
+                            width={w}
+                            height={h}
+                            loading="lazy"
+                            decoding="async"
+                            className="h-auto w-auto shrink-0 opacity-50 grayscale transition-all duration-300 ease-out hover:opacity-100 hover:grayscale-0"
+                            style={{ maxHeight: h, maxWidth: w }}
+                        />
                     ))}
                 </div>
             </div>
         </section>
-    )
+    );
 }

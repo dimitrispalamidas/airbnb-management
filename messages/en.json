@@ -144,6 +144,9 @@
         "luxury": "Luxury"
       }
     },
+    "logoCloud": {
+      "title": "Available on every major platform"
+    },
     "trust": {
       "channels": "We publish on every major channel",
       "aade": "AADE Registry & myDATA compliant"
@@ -156,6 +159,68 @@
         "uplift": { "label": "Typical revenue uplift vs. self-managed (Messinia market)" },
         "channels": { "label": "OTA channels, synced in real time" },
         "compliance": { "label": "AADE & myDATA compliance per booking" }
+      }
+    },
+    "servicesMock": {
+      "channel": {
+        "label": "Synced 24/7",
+        "syncedStatus": "All channels synced",
+        "noOverbookings": "Zero double-bookings"
+      },
+      "pricing": {
+        "label": "+30% revenue",
+        "tonight": "Tonight",
+        "price": "€185",
+        "occupancyLabel": "95% occupancy"
+      },
+      "photography": {
+        "label": "5★ quality",
+        "listingTitle": "Seafront Villa — Stoupa",
+        "listingSubtitle": "Entire villa · 3 bedrooms · 6 guests",
+        "rating": "5.0 (47)",
+        "wifi": "Wi-Fi",
+        "parking": "Parking",
+        "pool": "Pool",
+        "kitchen": "Kitchen",
+        "price": "€185",
+        "perNight": "/ night",
+        "badge": "Optimized",
+        "host": "Superhost"
+      },
+      "guests": {
+        "label": "98% response rate",
+        "newMessage": "New message",
+        "guestMeta": "Guest · 1 min ago",
+        "replied": "Replied",
+        "guestText": "“Is early check-in possible?”",
+        "agentText": "“Of course, we'll have you in at 2pm. Welcome! 🎉”"
+      },
+      "reporting": {
+        "label": "Real-time",
+        "browserUrl": "owner.messinianstays.com",
+        "revenueLabel": "May revenue · Kalamata",
+        "revenueValue": "€5,180",
+        "delta": "+14% vs Apr",
+        "occupancyLabel": "Occupancy",
+        "occupancyValue": "79%",
+        "adrLabel": "ADR",
+        "adrValue": "€108",
+        "reviewsLabel": "Reviews",
+        "reviewsValue": "4.94 ★"
+      },
+      "maintenance": {
+        "label": "On-call network",
+        "ticket": "Leak — Apt. A2",
+        "status": "Resolved"
+      },
+      "cleaning": {
+        "label": "Hotel-grade",
+        "task1": "Cleaning",
+        "task1Status": "Ready for check-in",
+        "task2": "Linen",
+        "task2Status": "Fresh delivery",
+        "task3": "Quality check",
+        "task3Status": "Passed"
       }
     },
     "services": {
@@ -173,8 +238,8 @@
           "desc": "Daily price adjustments based on demand, seasonality and local market data."
         },
         "photography": {
-          "title": "Professional photography",
-          "desc": "Property shoots, aerial drone and twilight photos that drive bookings."
+          "title": "Professional listing",
+          "desc": "Professional photography and refined copy that present your property at its best — and make it stand out on Airbnb, Booking and Vrbo."
         },
         "guests": {
           "title": "Guest experience 24/7",
@@ -267,6 +332,8 @@
     "faq": {
       "kicker": "Frequently asked",
       "title": "What owners ask before they start",
+      "subtitle": "Can't find what you're looking for? Contact",
+      "contactCta": "our customer support team",
       "items": [
         {
           "q": "What's your fee?",
