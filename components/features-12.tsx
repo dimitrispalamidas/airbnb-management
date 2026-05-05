@@ -41,7 +41,7 @@ export default async function FeaturesSection() {
       <div className="mx-auto w-full max-w-[90rem] px-5 md:px-6">
         <div className="mx-auto mb-12 max-w-2xl text-center md:mb-16">
           <p className="kicker mb-4">{t("kicker")}</p>
-          <h2 className="display-2 text-balance">
+          <h2 className="text-balance text-[46px] font-semibold leading-tight tracking-tight">
             {t("title")}{" "}
             <span className="text-primary">{t("titleAccent")}</span>
           </h2>

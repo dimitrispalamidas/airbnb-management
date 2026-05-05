@@ -28,10 +28,10 @@ export async function ComplianceSection() {
               </span>
               <div className="text-left">
                 <p className="text-xs uppercase tracking-wider text-[var(--color-muted-foreground)]">
-                  AADE registry
+                  {t("badgeKicker")}
                 </p>
                 <p className="text-sm font-semibold tabular-nums">
-                  AMA #00000476
+                  {t("badgeValue")}
                 </p>
               </div>
             </div>

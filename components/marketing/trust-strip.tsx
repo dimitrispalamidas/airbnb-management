@@ -9,7 +9,7 @@ export async function TrustStrip() {
   return (
     <section className="border-y border-[var(--color-border)] bg-[var(--color-background)]">
       <div className="container-prose flex flex-col gap-8 py-10 md:flex-row md:items-center md:justify-between md:py-12">
-        {/* AADE badge */}
+        {/* Trust badge */}
         <div className="flex items-center gap-3 md:max-w-xs flex-shrink-0">
           <span className="icon-chip flex-shrink-0">
             <ShieldCheck className="h-5 w-5" />

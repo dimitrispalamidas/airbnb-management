@@ -41,16 +41,6 @@ function GuestyLogo() {
   );
 }
 
-function MyDataLogo() {
-  return (
-    <svg viewBox="0 0 80 28" fill="none" width={80} height={22}>
-      <rect x="0" y="3" width="22" height="22" rx="3" fill="#003087" />
-      <text x="3" y="18" fontFamily="Arial" fontWeight="700" fontSize="10" fill="white">AADE</text>
-      <text x="28" y="19" fontFamily="Arial" fontWeight="700" fontSize="13" fill="currentColor">myDATA</text>
-    </svg>
-  );
-}
-
 function VivaLogo() {
   return (
     <svg viewBox="0 0 95 28" fill="none" width={95} height={22}>
@@ -84,7 +74,6 @@ const TOOLS = [
   { id: "smoobu", Logo: SmoobuLogo, label: "Smoobu" },
   { id: "hostaway", Logo: HostawayLogo, label: "Hostaway" },
   { id: "guesty", Logo: GuestyLogo, label: "Guesty" },
-  { id: "mydata", Logo: MyDataLogo, label: "AADE myDATA" },
   { id: "viva", Logo: VivaLogo, label: "Viva Wallet" },
   { id: "stripe", Logo: StripeLogo, label: "Stripe" },
   { id: "supabase", Logo: SupabaseLogo, label: "Supabase" },

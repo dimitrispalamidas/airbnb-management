@@ -85,7 +85,7 @@
       "ctaSecondary": "How we work",
       "ctaExploreServices": "Explore services",
       "trustLine": "Messinia & Peloponnese · No long-term contract",
-      "trustChip": "Registered with AADE · myDATA compliant",
+      "trustChip": "Local team · Clear monthly reporting",
       "chip1": "No setup fee — pay only when you earn",
       "chip2": "Free revenue estimate within 24 hours",
       "chip3": "Live on all channels in 14 days",
@@ -145,11 +145,11 @@
       }
     },
     "logoCloud": {
-      "title": "Available on every major platform"
+      "title": "Visibility on every major platform"
     },
     "trust": {
       "channels": "We publish on every major channel",
-      "aade": "AADE Registry & myDATA compliant"
+      "aade": "Clear booking & revenue visibility"
     },
     "stats": {
       "kicker": "Our commitments",
@@ -158,7 +158,7 @@
         "launch": { "label": "Days from signing to live listing" },
         "uplift": { "label": "Typical revenue uplift vs. self-managed (Messinia market)" },
         "channels": { "label": "OTA channels, synced in real time" },
-        "compliance": { "label": "AADE & myDATA compliance per booking" }
+        "compliance": { "label": "Per-booking reporting" }
       }
     },
     "servicesMock": {
@@ -227,7 +227,7 @@
       "kicker": "What we handle",
       "title": "Everything your property needs,",
       "titleAccent": "in one place",
-      "subtitle": "From photography to AADE registration — one point of contact, one invoice, no surprises.",
+      "subtitle": "From photography to the first booking — one point of contact, one invoice, no surprises.",
       "items": {
         "channel": {
           "title": "Channel management",
@@ -239,7 +239,7 @@
         },
         "photography": {
           "title": "Professional listing",
-          "desc": "Professional photography and refined copy that present your property at its best — and make it stand out on Airbnb, Booking and Vrbo."
+          "desc": "Professional photography and refined copy that present your property at its best — and make it stand out on every major platform."
         },
         "guests": {
           "title": "Guest experience 24/7",
@@ -254,8 +254,8 @@
           "desc": "Minor repairs, plumbing, electrical — vetted technician network on call."
         },
         "compliance": {
-          "title": "AADE & myDATA",
-          "desc": "Short-term rental declarations, city tax, electronic invoicing."
+          "title": "Financial reporting",
+          "desc": "We consolidate bookings, revenue and fees so you have a clear picture every month."
         },
         "reporting": {
           "title": "Owner reports",
@@ -264,8 +264,38 @@
       }
     },
     "process": {
-      "kicker": "How we work",
-      "title": "From first message to first payout in 14 days",
+      "kicker": "Simple Steps to Success.",
+      "title": "How It Works",
+      "titleBase": "How It",
+      "titleAccent": "Works",
+      "cards": {
+        "demo": {
+          "number": "1",
+          "title": "Book Your Free Demo",
+          "desc": "Schedule a quick call where we learn about your property and goals."
+        },
+        "optimize": {
+          "number": "2",
+          "title": "Create Your Listing",
+          "desc": "Professional photos, smart pricing, and market positioning."
+        },
+        "manage": {
+          "number": "3",
+          "title": "Full Rental Management",
+          "desc": "Bookings, guest support, cleaning, and upkeep handled."
+        },
+        "track": {
+          "number": "4",
+          "title": "Track Earnings Easily",
+          "desc": "You monitor results with clear reports and enjoy stress-free hosting."
+        }
+      },
+      "cta": {
+        "titleBase": "Ready to",
+        "titleAccent": "Get Started?",
+        "desc": "Book your free call today and see how Messinian Stays can maximize your rental income.",
+        "button": "Book Your Free Call"
+      },
       "steps": {
         "evaluate": {
           "number": "01",
@@ -275,7 +305,7 @@
         "onboard": {
           "number": "02",
           "title": "Property onboarding",
-          "desc": "Photography, listings, AADE registration, channel sync."
+          "desc": "Photography, listings, descriptions and channel sync."
         },
         "operate": {
           "number": "03",
@@ -317,14 +347,16 @@
       "cta": "Express interest"
     },
     "compliance": {
-      "kicker": "Greek compliance",
-      "title": "Forget AADE, myDATA, taxes and surprises",
-      "subtitle": "We are professional short-term rental providers under Law 4179/2013, 4446/2016 and 5073/2023. Every document, every declaration — handled by us.",
+      "kicker": "Clear partnership",
+      "title": "Everything organized, no surprises",
+      "subtitle": "We keep the property operation organized and provide clear reports, so you and your accountant always have the full picture.",
+      "badgeKicker": "Owner reports",
+      "badgeValue": "Monthly summary",
       "items": {
-        "registry": "Every booking declared in the AADE registry",
-        "mydata": "Electronic invoices & myDATA integration",
-        "city": "Collection & remittance of city tax",
-        "vat": "Calculation of new 2024 fees (Law 5073/2023)",
+        "registry": "Consolidated booking view by channel",
+        "mydata": "Monthly revenue and fee breakdown",
+        "city": "Clean data export for your accountant",
+        "vat": "Payment and document organization",
         "reports": "Monthly income/expense report with breakdown",
         "contract": "Owner-protective contract template"
       }
@@ -530,7 +562,7 @@
         },
         "tech": {
           "title": "Technology that works",
-          "desc": "Dynamic pricing, 8+ channel sync, AADE registry and myDATA — automated, not managed in a spreadsheet."
+          "desc": "Dynamic pricing, 8+ channel calendar sync and clear revenue reporting — automated, not managed in a spreadsheet."
         }
       }
     },
@@ -542,8 +574,8 @@
           "desc": "We know Messinia: seasonality, events, pricing by area. We don't apply an algorithm — we apply experience."
         },
         "legal": {
-          "title": "Legal compliance",
-          "desc": "We handle AMA, AADE registry, city tax and myDATA. The owner doesn't deal with any of it."
+          "title": "Organized documentation",
+          "desc": "We consolidate bookings and revenue into clear monthly reports, so your accountant has the information they need."
         },
         "single": {
           "title": "One invoice, one contact",
