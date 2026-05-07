@@ -19,17 +19,15 @@ export default async function HowItWorks() {
   return (
     <section id="how-it-works" className="bg-muted py-20 md:py-28">
       <div className="mx-auto w-full max-w-[90rem] px-5 md:px-6">
-        <div className="mx-auto flex max-w-2xl flex-col items-center gap-2 text-center">
-          <p className="text-xs font-medium text-foreground">
-            {t("kicker")}
-          </p>
-          <h2 className="text-balance text-[46px] font-semibold leading-tight tracking-tight text-foreground">
+        <div className="mx-auto mb-12 max-w-2xl text-center md:mb-16">
+          <h2 className="text-balance text-[46px] font-semibold leading-tight tracking-tight">
             {t("titleBase")}{" "}
             <span className="text-primary">{t("titleAccent")}</span>
           </h2>
+          <p className="lead mt-5">{t("subtitle")}</p>
         </div>
 
-        <div className="mt-12 grid gap-5 md:grid-cols-12 md:gap-6">
+        <div className="grid gap-5 md:grid-cols-12 md:gap-6">
           {STEP_KEYS.map((step) => (
             <StepCard
               key={step}

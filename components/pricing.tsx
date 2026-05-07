@@ -10,18 +10,19 @@ const included = [
     'Check-in / check-out',
     'Επαγγελματικός καθαρισμός ανά κράτηση',
     'Μηνιαία αναφορά εσόδων',
-    'Σύνδεση Airbnb, Booking.com, VRBO & Google',
+    'Σύνδεση σε όλες τις μεγάλες πλατφόρμες',
 ]
 
 export default function Pricing() {
     return (
         <section id="pricing" className="py-16 md:py-24">
             <div className="container-prose">
-                <div className="mx-auto max-w-2xl space-y-4 text-center">
-                    <h2 className="text-balance text-4xl font-semibold lg:text-5xl">
-                        Απλή, διαφανής τιμολόγηση
+                <div className="mx-auto max-w-2xl text-center">
+                    <h2 className="text-balance text-[46px] font-semibold leading-tight tracking-tight">
+                        Απλή,{" "}
+                        <span className="text-primary">διαφανής τιμολόγηση</span>
                     </h2>
-                    <p className="text-muted-foreground">
+                    <p className="lead mt-5">
                         Δεν υπάρχουν κρυφές χρεώσεις. Πληρώνεις μόνο όταν εισπράττεις.
                     </p>
                 </div>

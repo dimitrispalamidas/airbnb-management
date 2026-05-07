@@ -9,7 +9,6 @@ export async function ProcessSection() {
     <section className="section surface-warm">
       <div className="container-prose">
         <div className="mb-12 max-w-3xl">
-          <p className="kicker mb-4">{t("kicker")}</p>
           <h2 className="display-2 text-balance">{t("title")}</h2>
         </div>
 

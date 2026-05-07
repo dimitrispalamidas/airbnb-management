@@ -6,10 +6,10 @@ export default function CallToAction() {
         <section className="py-16">
             <div className="container-prose">
                 <div className="rounded-3xl border px-6 py-12 text-center md:py-20 lg:py-32">
-                    <h2 className="text-balance text-4xl font-semibold lg:text-5xl">
+                    <h2 className="text-balance text-[46px] font-semibold leading-tight tracking-tight">
                         Έτοιμοι να αυξήσετε τα έσοδά σας;
                     </h2>
-                    <p className="mt-4 text-muted-foreground">
+                    <p className="lead mt-5">
                         Επικοινωνήστε μαζί μας σήμερα για δωρεάν αξιολόγηση του ακινήτου σας.
                     </p>
 

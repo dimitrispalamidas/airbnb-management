@@ -12,7 +12,6 @@ import FeaturesSection from "@/components/features-12";
 import HowItWorks from "@/components/how-it-works";
 import Pricing from "@/components/pricing";
 import FAQs from "@/components/faqs";
-import CallToAction from "@/components/call-to-action";
 import { OrganizationJsonLd, LocalBusinessJsonLd } from "@/components/seo/json-ld";
 
 export async function generateMetadata({
@@ -63,7 +62,6 @@ export default async function MarketingHomePage({
       <HowItWorks />
       <Pricing />
       <FAQs />
-      <CallToAction />
     </>
   );
 }

@@ -36,10 +36,9 @@ export async function ServicesBento() {
     <section className="section">
       <div className="container-prose">
         <div className="mb-12 max-w-3xl md:mb-16">
-          <p className="kicker mb-4">{t("kicker")}</p>
-          <h2 className="display-2 text-balance">
+          <h2 className="text-balance text-[46px] font-semibold leading-tight tracking-tight">
             {t("title")}{" "}
-            <span className="text-[var(--color-accent-deep)]">
+            <span className="text-primary">
               {t("titleAccent")}
             </span>
           </h2>

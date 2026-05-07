@@ -37,10 +37,10 @@ export default function FAQs() {
               <p className="text-primary text-sm font-semibold tracking-wide uppercase">
                 {t("kicker")}
               </p>
-              <h2 className="mt-3 text-3xl font-semibold md:text-4xl">
+              <h2 className="mt-3 text-balance text-[46px] font-semibold leading-tight tracking-tight">
                 {t("title")}
               </h2>
-              <p className="text-muted-foreground mt-4">
+              <p className="lead mt-5">
                 {t("subtitle")}{" "}
                 <Link
                   href="/contact"

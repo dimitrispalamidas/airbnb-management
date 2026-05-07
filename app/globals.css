@@ -368,6 +368,12 @@
     opacity: 0.6;
   }
 
+  .kicker-no-rule::before {
+    content: none;
+    display: none;
+    width: 0;
+  }
+
   .section {
     padding-block: clamp(4rem, 8vw, 7.5rem);
   }

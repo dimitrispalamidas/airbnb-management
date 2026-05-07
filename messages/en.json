@@ -56,6 +56,12 @@
       "valuation": "Free valuation"
     },
     "footer": {
+      "cta": {
+        "title": "Ready to grow your rental income?",
+        "subtitle": "Contact us today for a free property valuation — no commitment, no strings attached.",
+        "primary": "Get Started Today",
+        "secondary": "View Our Properties"
+      },
       "tagline": "End-to-end short-term rental management in Messinia and the wider Peloponnese.",
       "services": "Services",
       "company": "Company",
@@ -196,11 +202,15 @@
         "agentText": "“Of course, we'll have you in at 2pm. Welcome! 🎉”"
       },
       "reporting": {
-        "label": "Real-time",
+        "label": "Live dashboard",
         "browserUrl": "owner.messinianstays.com",
         "revenueLabel": "May revenue · Kalamata",
         "revenueValue": "€5,180",
         "delta": "+14% vs Apr",
+        "bookingsLabel": "May bookings",
+        "bookingsValue": "12",
+        "expensesLabel": "May expenses",
+        "expensesValue": "€842",
         "occupancyLabel": "Occupancy",
         "occupancyValue": "79%",
         "adrLabel": "ADR",
@@ -224,7 +234,6 @@
       }
     },
     "services": {
-      "kicker": "What we handle",
       "title": "Everything your property needs,",
       "titleAccent": "in one place",
       "subtitle": "From photography to the first booking — one point of contact, one invoice, no surprises.",
@@ -258,16 +267,16 @@
           "desc": "We consolidate bookings, revenue and fees so you have a clear picture every month."
         },
         "reporting": {
-          "title": "Owner reports",
-          "desc": "Monthly revenue, bookings and review analysis — full transparency."
+          "title": "Owner live dashboard",
+          "desc": "Live view of bookings and expenses in your Owner Portal — plus revenue, occupancy, and reviews, without chasing anyone for a report."
         }
       }
     },
     "process": {
-      "kicker": "Simple Steps to Success.",
       "title": "How It Works",
       "titleBase": "How It",
       "titleAccent": "Works",
+      "subtitle": "From your first call through day-to-day operations — clear steps and one team beside you.",
       "cards": {
         "demo": {
           "number": "1",
@@ -286,8 +295,8 @@
         },
         "track": {
           "number": "4",
-          "title": "Track Earnings Easily",
-          "desc": "You monitor results with clear reports and enjoy stress-free hosting."
+          "title": "Monitor on your live dashboard",
+          "desc": "Log in to our platform’s Owner Portal to see bookings, expenses and reports in real time — full transparency, less worry."
         }
       },
       "cta": {
@@ -317,7 +326,7 @@
     "dashboard": {
       "kicker": "Owner Portal",
       "title": "See your revenue in real time, from anywhere",
-      "subtitle": "Free owner dashboard for every partner. Bookings, payouts, reviews, KPIs — without asking anyone.",
+      "subtitle": "Free owner dashboard for every partner. Bookings, payouts, expenses, occupancy, and reviews — without asking anyone.",
       "bullets": {
         "live": "Live bookings & occupancy",
         "payouts": "Monthly payouts & reports",
@@ -447,7 +456,7 @@
         },
         "tech": {
           "title": "Tech & Reporting",
-          "desc": "Real-time calendar sync, KPI dashboard and full transparency on every booking."
+          "desc": "Real-time calendar sync, a clear owner dashboard with your key numbers, and full transparency on every booking."
         }
       }
     },
