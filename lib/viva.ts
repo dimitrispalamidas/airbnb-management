@@ -136,8 +136,14 @@ export async function createPaymentOrder(
     throw new Error(`viva_order_failed:${res.status}:${text.slice(0, 200)}`);
   }
 
-  const json = (await res.json()) as { orderCode: number };
-  const orderCode = String(json.orderCode);
+  // Viva orderCode is an int64 (16 digits). Parse from raw JSON text so we keep
+  // exact digits and avoid JS number precision loss (MAX_SAFE_INTEGER issue).
+  const raw = await res.text();
+  const orderCodeMatch = raw.match(/"orderCode"\s*:\s*(\d+)/i);
+  if (!orderCodeMatch?.[1]) {
+    throw new Error(`viva_order_parse_failed:${raw.slice(0, 200)}`);
+  }
+  const orderCode = orderCodeMatch[1];
   return {
     order_code: orderCode,
     checkout_url: `${serverEnv.VIVA_BASE_URL}/web/checkout?ref=${orderCode}`,
