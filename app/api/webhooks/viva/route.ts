@@ -55,11 +55,16 @@ function bookingIdFromMerchantTrns(value?: string): string | null {
 
 export async function POST(request: Request): Promise<NextResponse> {
   const raw = await request.text();
+  console.info("[viva-webhook] POST received", {
+    bytes: raw.length,
+    preview: raw.slice(0, 400),
+  });
 
   let payload: VivaWebhookBody;
   try {
     payload = JSON.parse(raw) as VivaWebhookBody;
-  } catch {
+  } catch (err) {
+    console.error("[viva-webhook] invalid JSON", err);
     return NextResponse.json(
       { ok: false, error: "invalid_json" },
       { status: 400 },
@@ -70,6 +75,13 @@ export async function POST(request: Request): Promise<NextResponse> {
   const eventType = payload.EventTypeId ?? 0;
   const orderCode = event.OrderCode != null ? String(event.OrderCode) : null;
   const merchantBookingId = bookingIdFromMerchantTrns(event.MerchantTrns);
+  console.info("[viva-webhook] parsed", {
+    eventType,
+    orderCode,
+    transactionId: event.TransactionId,
+    merchantBookingId,
+    amount: event.Amount,
+  });
 
   // Viva does not sign webhook POSTs. Per docs we authenticate the event by
   // calling Retrieve Transaction back to Viva and matching orderCode/amount,
@@ -84,12 +96,20 @@ export async function POST(request: Request): Promise<NextResponse> {
       return null;
     });
     if (!tx) {
+      console.warn(
+        "[viva-webhook] transaction unverifiable, returning 401",
+        { transactionId: event.TransactionId },
+      );
       return NextResponse.json(
         { ok: false, error: "transaction_unverifiable" },
         { status: 401 },
       );
     }
     if (orderCode && tx.order_code && tx.order_code !== orderCode) {
+      console.warn("[viva-webhook] order code mismatch", {
+        webhookOrderCode: orderCode,
+        retrievedOrderCode: tx.order_code,
+      });
       return NextResponse.json(
         { ok: false, error: "order_code_mismatch" },
         { status: 401 },
@@ -97,6 +117,11 @@ export async function POST(request: Request): Promise<NextResponse> {
     }
     verifiedAmountEur = tx.amount_eur || verifiedAmountEur;
     transactionVerified = true;
+    console.info("[viva-webhook] transaction verified", {
+      transactionId: tx.transaction_id,
+      orderCode: tx.order_code,
+      stateId: tx.state_id,
+    });
   }
 
   const supabase = createSupabaseServiceRoleClient();
@@ -139,8 +164,16 @@ export async function POST(request: Request): Promise<NextResponse> {
   }
 
   if (!booking) {
+    console.warn("[viva-webhook] booking not found", {
+      merchantBookingId,
+      orderCode,
+    });
     return NextResponse.json({ ok: true, ignored: "booking_not_found" });
   }
+  console.info("[viva-webhook] booking matched", {
+    bookingId: booking.id,
+    status: booking.status,
+  });
 
   if (event.TransactionId && transactionVerified) {
     await supabase.from("payments").insert({
@@ -162,13 +195,19 @@ export async function POST(request: Request): Promise<NextResponse> {
 
   if (eventType === VIVA_EVENT_PAYMENT_CREATED && transactionVerified) {
     if (booking.status === "pending") {
-      await supabase
+      console.info("[viva-webhook] confirming booking", {
+        bookingId: booking.id,
+      });
+      const { error: updErr } = await supabase
         .from("bookings")
         .update({
           status: "confirmed",
           viva_order_code: booking.viva_order_code ?? orderCode,
         })
         .eq("id", booking.id);
+      if (updErr) {
+        console.error("[viva-webhook] booking update failed", updErr);
+      }
 
       const { data: property } = await supabase
         .from("properties")
