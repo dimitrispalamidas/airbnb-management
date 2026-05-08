@@ -17,7 +17,7 @@ import {
   updateBooking,
   type ActionState,
 } from "@/app/actions/bookings";
-import type { Booking } from "@/lib/supabase/types";
+import type { Booking, LocalizedText } from "@/lib/supabase/types";
 import { AD } from "@/lib/admin/strings";
 
 const INITIAL: ActionState = { ok: false };
@@ -30,7 +30,7 @@ const ERROR_MAP: Record<string, string> = {
 
 type Property = {
   id: string;
-  name: { el: string; en: string };
+  name: LocalizedText;
   base_price_eur: number;
   cleaning_fee_eur: number;
 };

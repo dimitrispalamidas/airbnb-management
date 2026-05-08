@@ -6,6 +6,7 @@ import { z } from "zod";
 import { requireRole } from "@/lib/auth";
 import { createSupabaseServerClient } from "@/lib/supabase/server";
 import { nightsBetween } from "@/lib/utils";
+import { pushBookingToBeds24 } from "@/lib/beds24";
 import type {
   BookingStatus,
   Locale,
@@ -143,6 +144,19 @@ export async function createBooking(
     });
   }
 
+  // Push the manual creation to Beds24
+  await pushBookingToBeds24({
+    bookingId: data.id,
+    propertyId: v.property_id,
+    checkIn: v.check_in,
+    checkOut: v.check_out,
+    guestName: v.guest_name,
+    guestEmail: v.guest_email,
+    guestPhone: v.guest_phone,
+    totalEur: total,
+    status: v.status as any,
+  });
+
   revalidatePath("/admin/bookings");
   revalidatePath("/admin/calendar");
   redirect(`/admin/bookings/${data.id}`);
@@ -188,6 +202,18 @@ export async function updateBooking(
 
   if (error) return { ok: false, message: "server_error" };
 
+  await pushBookingToBeds24({
+    bookingId: id,
+    propertyId: v.property_id,
+    checkIn: v.check_in,
+    checkOut: v.check_out,
+    guestName: v.guest_name,
+    guestEmail: v.guest_email,
+    guestPhone: v.guest_phone,
+    totalEur: total,
+    status: v.status as any,
+  });
+
   revalidatePath(`/admin/bookings/${id}`);
   revalidatePath("/admin/bookings");
   revalidatePath("/admin/calendar");
@@ -211,6 +237,27 @@ export async function setBookingStatus(formData: FormData): Promise<void> {
     .from("bookings")
     .update({ status: parsed.data.status as BookingStatus })
     .eq("id", parsed.data.id);
+
+  const { data: booking } = await supabase
+    .from("bookings")
+    .select("*")
+    .eq("id", parsed.data.id)
+    .single();
+
+  if (booking) {
+    await pushBookingToBeds24({
+      bookingId: booking.id,
+      propertyId: booking.property_id,
+      checkIn: booking.check_in,
+      checkOut: booking.check_out,
+      guestName: booking.guest_name,
+      guestEmail: booking.guest_email,
+      guestPhone: booking.guest_phone,
+      totalEur: Number(booking.total_eur),
+      status: parsed.data.status as any,
+    });
+  }
+
   revalidatePath(`/admin/bookings/${parsed.data.id}`);
   revalidatePath("/admin/bookings");
   revalidatePath("/admin/calendar");

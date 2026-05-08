@@ -54,6 +54,16 @@ const propertySchema = z.object({
     .max(500)
     .optional()
     .transform((v) => (v && v.trim() ? v.trim() : null)),
+  beds24_room_id: z
+    .string()
+    .max(50)
+    .optional()
+    .transform((v) => (v && v.trim() ? v.trim() : null)),
+  beds24_property_id: z
+    .string()
+    .max(50)
+    .optional()
+    .transform((v) => (v && v.trim() ? v.trim() : null)),
   name_el: z.string().min(1).max(200),
   name_en: z.string().min(1).max(200),
   short_description_el: z.string().min(1).max(800),
@@ -88,6 +98,12 @@ function fromForm(formData: FormData) {
       : undefined,
     booking_listing_url: formData.get("booking_listing_url")
       ? String(formData.get("booking_listing_url"))
+      : undefined,
+    beds24_room_id: formData.get("beds24_room_id")
+      ? String(formData.get("beds24_room_id"))
+      : undefined,
+    beds24_property_id: formData.get("beds24_property_id")
+      ? String(formData.get("beds24_property_id"))
       : undefined,
     name_el: String(formData.get("name_el") ?? "").trim(),
     name_en: String(formData.get("name_en") ?? "").trim(),
@@ -129,6 +145,8 @@ export async function createProperty(
       min_nights: v.min_nights,
       airbnb_listing_url: v.airbnb_listing_url,
       booking_listing_url: v.booking_listing_url,
+      beds24_room_id: v.beds24_room_id,
+      beds24_property_id: v.beds24_property_id,
       name: { el: v.name_el, en: v.name_en },
       short_description: {
         el: v.short_description_el,
@@ -178,6 +196,8 @@ export async function updateProperty(
       min_nights: v.min_nights,
       airbnb_listing_url: v.airbnb_listing_url,
       booking_listing_url: v.booking_listing_url,
+      beds24_room_id: v.beds24_room_id,
+      beds24_property_id: v.beds24_property_id,
       name: { el: v.name_el, en: v.name_en },
       short_description: {
         el: v.short_description_el,

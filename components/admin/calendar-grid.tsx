@@ -117,9 +117,18 @@ export function CalendarGrid({
           const propBookings = bookings.filter(
             (b) => b.property_id === property.id,
           );
-          const propBlocks = blocks.filter(
-            (b) => b.property_id === property.id,
-          );
+          // Direct bookings also insert `availability_blocks` (iCal + public calendar).
+          // Those rows mirror `bookings` and would paint a second identical bar —
+          // keep blocks for external channels only when we merge here.
+          const propBlocks = blocks.filter((b) => {
+            if (b.property_id !== property.id) return false;
+            if (b.source !== "direct") return true;
+            const shadowedByBooking = propBookings.some(
+              (bk) =>
+                bk.check_in === b.start_date && bk.check_out === b.end_date,
+            );
+            return !shadowedByBooking;
+          });
           const segments: Segment[] = [
             ...propBookings.map((b): Segment => {
               const start = clampDay(b.check_in, days);

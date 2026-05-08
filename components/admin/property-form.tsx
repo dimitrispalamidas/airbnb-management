@@ -343,6 +343,24 @@ export function PropertyForm(props: FormProps) {
               className={adminInputClass}
             />
           </Field>
+          <Field label="Beds24 Room ID" htmlFor="beds24_room_id" hint="API V2 roomId for direct sync">
+            <input
+              id="beds24_room_id"
+              name="beds24_room_id"
+              defaultValue={initial?.beds24_room_id ?? ""}
+              maxLength={50}
+              className={adminInputClass}
+            />
+          </Field>
+          <Field label="Beds24 Property ID" htmlFor="beds24_property_id">
+            <input
+              id="beds24_property_id"
+              name="beds24_property_id"
+              defaultValue={initial?.beds24_property_id ?? ""}
+              maxLength={50}
+              className={adminInputClass}
+            />
+          </Field>
         </div>
       </FormSection>
 

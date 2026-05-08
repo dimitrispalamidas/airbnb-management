@@ -59,6 +59,8 @@ const serverSchema = publicSchema.extend({
   UPSTASH_REDIS_REST_URL: emptyToUndefined(z.string().url().optional()),
   UPSTASH_REDIS_REST_TOKEN: emptyToUndefined(z.string().optional()),
   CRON_SECRET: emptyToUndefined(z.string().optional()),
+  BEDS24_REFRESH_TOKEN: emptyToUndefined(z.string().optional()),
+  BEDS24_WEBHOOK_SECRET: emptyToUndefined(z.string().optional()),
 });
 
 export const publicEnv = publicSchema.parse({

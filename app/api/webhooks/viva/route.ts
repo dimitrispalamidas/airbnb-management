@@ -15,6 +15,7 @@ import {
 } from "@/lib/email";
 import { serverEnv } from "@/lib/env";
 import { localizedField } from "@/lib/queries/properties";
+import { pushBookingToBeds24 } from "@/lib/beds24";
 import type { Locale } from "@/lib/supabase/types";
 
 export const runtime = "nodejs";
@@ -296,6 +297,18 @@ export async function POST(request: Request): Promise<NextResponse> {
       if (blockErr) {
         console.error("[viva-webhook] block summary update failed", blockErr);
       }
+
+      // Sync to Beds24
+      await pushBookingToBeds24({
+        bookingId: booking.id,
+        propertyId: booking.property_id,
+        checkIn: booking.check_in,
+        checkOut: booking.check_out,
+        guestName: booking.guest_name,
+        guestEmail: booking.guest_email,
+        totalEur: booking.total_eur,
+        status: "confirmed",
+      });
 
       const { data: property } = await supabase
         .from("properties")
