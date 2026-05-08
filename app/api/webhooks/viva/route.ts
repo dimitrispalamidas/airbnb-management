@@ -311,7 +311,7 @@ export async function POST(request: Request): Promise<NextResponse> {
           )
         : "";
 
-      await sendEmail({
+      const guestEmailResult = await sendEmail({
         to: booking.guest_email,
         subject:
           booking.locale === "el"
@@ -327,8 +327,14 @@ export async function POST(request: Request): Promise<NextResponse> {
           locale: booking.locale,
         }),
       });
+      if (!guestEmailResult.ok) {
+        console.error("[viva-webhook] guest confirmation email failed", {
+          to: booking.guest_email,
+          error: guestEmailResult.error,
+        });
+      }
 
-      await sendEmail({
+      const adminEmailResult = await sendEmail({
         to: serverEnv.ADMIN_NOTIFY_EMAIL,
         subject: `New booking · ${booking.guest_name} · ${propertyName}`,
         html: bookingConfirmationAdminEmail({
@@ -342,6 +348,12 @@ export async function POST(request: Request): Promise<NextResponse> {
           booking_id: booking.id,
         }),
       });
+      if (!adminEmailResult.ok) {
+        console.error("[viva-webhook] admin notification email failed", {
+          to: serverEnv.ADMIN_NOTIFY_EMAIL,
+          error: adminEmailResult.error,
+        });
+      }
     }
   } else if (
     eventType === VIVA_EVENT_TRANSACTION_FAILED ||
