@@ -60,11 +60,43 @@ export async function POST(request: Request): Promise<NextResponse> {
     preview: raw.slice(0, 400),
   });
 
+  // Persist a forensic log row before any verification so that even rejected
+  // events leave a trail. The handler still runs the normal flow below; this
+  // row gets enriched with the final outcome on the way out.
+  const logSupabase = createSupabaseServiceRoleClient();
+  let logId: number | null = null;
+  try {
+    const inserted = await logSupabase
+      .from("viva_webhook_log")
+      .insert({ raw_body: raw.slice(0, 8000), outcome: "received" })
+      .select("id")
+      .maybeSingle();
+    logId = (inserted.data as { id: number } | null)?.id ?? null;
+  } catch (err) {
+    console.error("[viva-webhook] failed to write initial log row", err);
+  }
+
+  const finalize = async (
+    outcome: string,
+    detail: Record<string, unknown>,
+  ): Promise<void> => {
+    if (logId == null) return;
+    try {
+      await logSupabase
+        .from("viva_webhook_log")
+        .update({ outcome, detail })
+        .eq("id", logId);
+    } catch (err) {
+      console.error("[viva-webhook] failed to update log row", err);
+    }
+  };
+
   let payload: VivaWebhookBody;
   try {
     payload = JSON.parse(raw) as VivaWebhookBody;
   } catch (err) {
     console.error("[viva-webhook] invalid JSON", err);
+    await finalize("invalid_json", { error: String(err) });
     return NextResponse.json(
       { ok: false, error: "invalid_json" },
       { status: 400 },
@@ -82,6 +114,19 @@ export async function POST(request: Request): Promise<NextResponse> {
     merchantBookingId,
     amount: event.Amount,
   });
+  if (logId != null) {
+    await logSupabase
+      .from("viva_webhook_log")
+      .update({
+        event_type_id: eventType,
+        order_code: orderCode,
+        transaction_id: event.TransactionId ?? null,
+        merchant_trns: event.MerchantTrns ?? null,
+        amount_eur:
+          typeof event.Amount === "number" ? Number(event.Amount) : null,
+      })
+      .eq("id", logId);
+  }
 
   // Viva does not sign webhook POSTs. Per docs we authenticate the event by
   // calling Retrieve Transaction back to Viva and matching orderCode/amount,
@@ -100,6 +145,9 @@ export async function POST(request: Request): Promise<NextResponse> {
         "[viva-webhook] transaction unverifiable, returning 401",
         { transactionId: event.TransactionId },
       );
+      await finalize("transaction_unverifiable", {
+        transactionId: event.TransactionId,
+      });
       return NextResponse.json(
         { ok: false, error: "transaction_unverifiable" },
         { status: 401 },
@@ -107,6 +155,10 @@ export async function POST(request: Request): Promise<NextResponse> {
     }
     if (orderCode && tx.order_code && tx.order_code !== orderCode) {
       console.warn("[viva-webhook] order code mismatch", {
+        webhookOrderCode: orderCode,
+        retrievedOrderCode: tx.order_code,
+      });
+      await finalize("order_code_mismatch", {
         webhookOrderCode: orderCode,
         retrievedOrderCode: tx.order_code,
       });
@@ -165,6 +217,10 @@ export async function POST(request: Request): Promise<NextResponse> {
 
   if (!booking) {
     console.warn("[viva-webhook] booking not found", {
+      merchantBookingId,
+      orderCode,
+    });
+    await finalize("booking_not_found", {
       merchantBookingId,
       orderCode,
     });
@@ -309,5 +365,11 @@ export async function POST(request: Request): Promise<NextResponse> {
     }
   }
 
+  await finalize("processed", {
+    eventType,
+    transactionVerified,
+    bookingId: booking.id,
+    bookingStatusBefore: booking.status,
+  });
   return NextResponse.json({ ok: true });
 }
