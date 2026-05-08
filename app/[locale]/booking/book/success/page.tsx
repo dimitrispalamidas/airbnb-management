@@ -9,7 +9,6 @@ import { Button } from "@/components/ui/button";
 import { createSupabaseServiceRoleClient } from "@/lib/supabase/server";
 import { localizedField } from "@/lib/queries/properties";
 import { formatDate } from "@/lib/utils";
-import { getTransaction } from "@/lib/viva";
 import type { Locale } from "@/lib/supabase/types";
 
 export const dynamic = "force-dynamic";
@@ -26,53 +25,6 @@ export async function generateMetadata({
 }
 
 type SearchParams = { s?: string; t?: string };
-
-async function reconcileSuccessfulRedirect(
-  orderCode?: string,
-  transactionId?: string,
-) {
-  if (!orderCode || !transactionId) return;
-
-  const supabase = createSupabaseServiceRoleClient();
-  const { data: booking } = await supabase
-    .from("bookings")
-    .select("id, status, total_eur, viva_order_code")
-    .eq("viva_order_code", orderCode)
-    .maybeSingle();
-  if (!booking) return;
-  if (booking.status === "confirmed") return;
-
-  const tx = await getTransaction(transactionId).catch(() => null);
-  if (!tx) return;
-  if (tx.order_code !== orderCode) return;
-
-  const { data: existingPayment } = await supabase
-    .from("payments")
-    .select("id")
-    .eq("viva_transaction_id", tx.transaction_id)
-    .maybeSingle();
-
-  if (!existingPayment) {
-    await supabase.from("payments").insert({
-      booking_id: booking.id,
-      amount_eur: tx.amount_eur,
-      currency: "EUR",
-      status: "succeeded",
-      viva_transaction_id: tx.transaction_id,
-      raw_webhook: {
-        source: "success_redirect_fallback",
-        order_code: tx.order_code,
-        status_id: tx.status_id,
-        state_id: tx.state_id,
-      },
-    });
-  }
-
-  await supabase
-    .from("bookings")
-    .update({ status: "confirmed", viva_order_code: orderCode })
-    .eq("id", booking.id);
-}
 
 async function findBookingByOrder(orderCode?: string) {
   if (!orderCode) return null;
@@ -103,7 +55,6 @@ export default async function BookingSuccessPage({
   const t = await getTranslations({ locale, namespace: "booking.success" });
   const localeCode = locale === "el" ? "el-GR" : "en-GB";
 
-  await reconcileSuccessfulRedirect(sp.s, sp.t);
   const booking = await findBookingByOrder(sp.s);
   const localeKey = locale as Locale;
 

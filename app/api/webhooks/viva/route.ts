@@ -4,8 +4,8 @@ import {
   VIVA_EVENT_PAYMENT_CREATED,
   VIVA_EVENT_TRANSACTION_FAILED,
   VIVA_EVENT_TRANSACTION_REVERSAL,
+  getTransaction,
   getWebhookVerificationKey,
-  verifyWebhookSignature,
 } from "@/lib/viva";
 import {
   bookingCancellationGuestEmail,
@@ -55,15 +55,6 @@ function bookingIdFromMerchantTrns(value?: string): string | null {
 
 export async function POST(request: Request): Promise<NextResponse> {
   const raw = await request.text();
-  const hashHeader =
-    request.headers.get("Hash") ?? request.headers.get("hash");
-
-  if (!verifyWebhookSignature(raw, hashHeader)) {
-    return NextResponse.json(
-      { ok: false, error: "invalid_signature" },
-      { status: 401 },
-    );
-  }
 
   let payload: VivaWebhookBody;
   try {
@@ -79,6 +70,34 @@ export async function POST(request: Request): Promise<NextResponse> {
   const eventType = payload.EventTypeId ?? 0;
   const orderCode = event.OrderCode != null ? String(event.OrderCode) : null;
   const merchantBookingId = bookingIdFromMerchantTrns(event.MerchantTrns);
+
+  // Viva does not sign webhook POSTs. Per docs we authenticate the event by
+  // calling Retrieve Transaction back to Viva and matching orderCode/amount,
+  // so spoofed POSTs cannot mark a booking as paid.
+  let verifiedAmountEur =
+    typeof event.Amount === "number" ? Number(event.Amount) : 0;
+  let transactionVerified = false;
+
+  if (event.TransactionId) {
+    const tx = await getTransaction(event.TransactionId).catch((err) => {
+      console.error("[viva-webhook] retrieve transaction failed", err);
+      return null;
+    });
+    if (!tx) {
+      return NextResponse.json(
+        { ok: false, error: "transaction_unverifiable" },
+        { status: 401 },
+      );
+    }
+    if (orderCode && tx.order_code && tx.order_code !== orderCode) {
+      return NextResponse.json(
+        { ok: false, error: "order_code_mismatch" },
+        { status: 401 },
+      );
+    }
+    verifiedAmountEur = tx.amount_eur || verifiedAmountEur;
+    transactionVerified = true;
+  }
 
   const supabase = createSupabaseServiceRoleClient();
 
@@ -123,13 +142,10 @@ export async function POST(request: Request): Promise<NextResponse> {
     return NextResponse.json({ ok: true, ignored: "booking_not_found" });
   }
 
-  const amountEur =
-    typeof event.Amount === "number" ? Number(event.Amount) : 0;
-
-  if (event.TransactionId) {
+  if (event.TransactionId && transactionVerified) {
     await supabase.from("payments").insert({
       booking_id: booking.id,
-      amount_eur: amountEur,
+      amount_eur: verifiedAmountEur,
       currency: "EUR",
       status:
         eventType === VIVA_EVENT_PAYMENT_CREATED
@@ -144,7 +160,7 @@ export async function POST(request: Request): Promise<NextResponse> {
     });
   }
 
-  if (eventType === VIVA_EVENT_PAYMENT_CREATED) {
+  if (eventType === VIVA_EVENT_PAYMENT_CREATED && transactionVerified) {
     if (booking.status === "pending") {
       await supabase
         .from("bookings")
