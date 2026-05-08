@@ -172,8 +172,26 @@ export async function POST(request: Request): Promise<NextResponse> {
     console.info("[viva-webhook] transaction verified", {
       transactionId: tx.transaction_id,
       orderCode: tx.order_code,
+      statusId: tx.status_id,
       stateId: tx.state_id,
     });
+    // For payment-success events Viva uses statusId "F" (Finished). If we get
+    // a 1796 event but the API says the transaction is not in F, we refuse to
+    // flip the booking to confirmed.
+    if (eventType === VIVA_EVENT_PAYMENT_CREATED && tx.status_id !== "F") {
+      console.warn(
+        "[viva-webhook] unexpected statusId for payment_created event",
+        { statusId: tx.status_id },
+      );
+      await finalize("status_id_mismatch", {
+        statusId: tx.status_id,
+        eventType,
+      });
+      return NextResponse.json(
+        { ok: false, error: "status_id_mismatch" },
+        { status: 400 },
+      );
+    }
   }
 
   const supabase = createSupabaseServiceRoleClient();

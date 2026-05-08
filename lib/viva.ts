@@ -181,21 +181,42 @@ export async function getTransaction(
     const text = await res.text().catch(() => "");
     throw new Error(`viva_tx_failed:${res.status}:${text.slice(0, 200)}`);
   }
-  const json = (await res.json()) as {
-    Email?: string;
-    Amount?: number;
-    OrderCode?: number;
-    StatusId?: string;
-    StateId?: number;
-    TransactionId?: string;
+  // Viva /checkout/v2/transactions returns camelCase keys (e.g. `orderCode`,
+  // `statusId`, `amount`) and notably does NOT echo back `transactionId` in
+  // the body. Webhook payloads use PascalCase, so accept either. Parse
+  // orderCode from raw text since it is an int64 (16 digits) and would lose
+  // precision through JSON.parse for values above MAX_SAFE_INTEGER.
+  const raw = await res.text();
+  let json: Record<string, unknown>;
+  try {
+    json = JSON.parse(raw) as Record<string, unknown>;
+  } catch {
+    return null;
+  }
+  const get = <T = unknown>(...keys: string[]): T | undefined => {
+    for (const k of keys) {
+      const v = json[k];
+      if (v !== undefined && v !== null) return v as T;
+    }
+    return undefined;
   };
-  if (!json.TransactionId) return null;
+
+  const orderCodeFromRaw = raw.match(/"orderCode"\s*:\s*(\d+)/i)?.[1];
+  const orderCode =
+    orderCodeFromRaw ??
+    (get("OrderCode", "orderCode") != null
+      ? String(get("OrderCode", "orderCode"))
+      : "");
+  const amount = get<number>("Amount", "amount");
+  const statusId = get<string>("StatusId", "statusId") ?? "";
+  const stateId = get<number>("StateId", "stateId") ?? 0;
+
   return {
-    transaction_id: json.TransactionId,
-    amount_eur: typeof json.Amount === "number" ? json.Amount : 0,
-    order_code: String(json.OrderCode ?? ""),
-    status_id: json.StatusId ?? "",
-    state_id: json.StateId ?? 0,
+    transaction_id: transactionId,
+    amount_eur: typeof amount === "number" ? amount : 0,
+    order_code: orderCode,
+    status_id: statusId,
+    state_id: stateId,
   };
 }
 
