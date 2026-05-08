@@ -70,7 +70,6 @@ export function NavMenu({
 
         {[
           { href: "/#services", label: servicesLabel },
-          { href: "/#about", label: aboutLabel },
           { href: "/blog", label: blogLabel },
           { href: "/contact", label: contactLabel },
         ].map((link) => (
@@ -131,7 +130,7 @@ export function HeaderRight({ valuationLabel }: { valuationLabel: string }) {
       <Button
         asChild
         variant="default"
-        className="h-10 rounded-full px-5 text-sm font-semibold shadow-sm"
+        className="h-10 rounded-full px-5 text-sm font-semibold shadow-sm hover:bg-primary hover:text-primary-foreground"
       >
         <Link href="/contact">
           {valuationLabel}

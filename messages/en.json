@@ -32,6 +32,8 @@
     "journalSubtitle": "Notes, tips and dispatches from the field.",
     "blogReadMore": "Read",
     "blogFeatured": "Featured",
+    "blogBack": "Back to Journal",
+    "blogMoreArticles": "More from the journal",
     "blogCatAll": "All",
     "blogCatNews": "News",
     "blogCatMarket": "Market",
@@ -57,8 +59,11 @@
     },
     "footer": {
       "cta": {
-        "title": "Ready to grow your rental income?",
-        "subtitle": "Contact us today for a free property valuation — no commitment, no strings attached.",
+        "kicker": "It's Time to Earn More.",
+        "title": "Ready to Unlock Your Property's Potential?",
+        "titleBase": "Ready to Unlock",
+        "titleAccent": "Your Property's Potential?",
+        "subtitle": "Earn more with our stress-free short-term rental management. Higher income, zero hassle.",
         "primary": "Get Started Today",
         "secondary": "View Our Properties"
       },

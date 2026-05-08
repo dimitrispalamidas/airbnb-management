@@ -43,7 +43,7 @@ export async function DashboardPreview() {
               ))}
             </ul>
 
-            <Button asChild variant="default" size="default" className="mt-8">
+            <Button asChild variant="default" size="lg" className="mt-8 rounded-full px-7">
               <Link href="/contact">
                 {t("cta")}
                 <ArrowRight className="h-4 w-4" />

@@ -29,13 +29,13 @@ export default function HeroSection() {
             </p>
 
             <div className="mt-8 flex flex-col items-stretch gap-3 sm:flex-row sm:flex-wrap sm:justify-center lg:justify-start">
-              <Button size="lg" className="rounded-full px-7 shadow-sm" asChild>
+              <Button size="lg" className="rounded-full px-7 shadow-sm hover:bg-primary hover:text-primary-foreground" asChild>
                 <Link href="/contact">
                   {t("ctaPrimary")}
                   <ArrowRight className="ml-1 size-4" />
                 </Link>
               </Button>
-              <Button size="lg" variant="outline" className="rounded-full border-border/80 bg-background/80 px-7 backdrop-blur-sm" asChild>
+              <Button size="lg" variant="outline" className="rounded-full border-border/80 bg-background/80 px-7 backdrop-blur-sm hover:bg-primary hover:text-primary-foreground hover:border-primary" asChild>
                 <Link href="/#services">{t("ctaExploreServices")}</Link>
               </Button>
             </div>

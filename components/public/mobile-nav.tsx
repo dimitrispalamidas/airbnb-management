@@ -94,6 +94,7 @@ export function MobileNav({
               asChild
               variant="default"
               size="lg"
+              className="rounded-full px-7"
               onClick={() => setOpen(false)}
             >
               <Link href="/contact">

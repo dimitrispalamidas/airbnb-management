@@ -58,7 +58,8 @@ export default async function HowItWorks() {
             <CardFooter className="p-6 pt-0 md:p-7 md:pt-0">
               <Button
                 asChild
-                className="h-14 px-10 text-[16px] transition-colors duration-300 hover:bg-primary-foreground hover:text-primary"
+                size="lg"
+                className="rounded-full px-7 transition-colors duration-300 hover:bg-primary-foreground hover:text-primary"
               >
                 <Link href="/contact">{t("cta.button")}</Link>
               </Button>

@@ -39,7 +39,6 @@ export function ContactBlock({
     <section className="bg-background py-16 md:py-24">
       <div className="container-prose">
         <div className="flex flex-col gap-3">
-          <p className="kicker">{kicker}</p>
           <h1 className="editorial-h1 max-w-2xl text-balance">{title}</h1>
           <p className="lead max-w-xl text-balance">{subtitle}</p>
         </div>

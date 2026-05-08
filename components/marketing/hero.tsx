@@ -70,13 +70,13 @@ export async function MarketingHero() {
             <p className="lead mt-6 max-w-xl">{t("hero.subtitle")}</p>
 
             <div className="mt-8 flex flex-wrap items-center gap-3">
-              <Button asChild size="lg">
+              <Button asChild size="lg" className="rounded-full px-7">
                 <Link href="/contact">
                   {t("hero.ctaPrimary")}
                   <ArrowRight data-icon="inline-end" />
                 </Link>
               </Button>
-              <Button asChild variant="outline" size="lg">
+              <Button asChild variant="outline" size="lg" className="rounded-full px-7">
                 <Link href="/services">{t("hero.ctaSecondary")}</Link>
               </Button>
             </div>

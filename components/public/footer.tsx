@@ -16,13 +16,11 @@ export async function Footer() {
     { href: "/#services", label: "Υπηρεσίες" },
     { href: "/#how-it-works", label: "Πώς λειτουργεί" },
     { href: "/#pricing", label: "Τιμολόγηση" },
-    { href: "/#about", label: "Συχνές ερωτήσεις" },
-    { href: "/blog", label: "Blog" },
     { href: "/contact", label: "Επικοινωνία" },
   ] as const;
 
   return (
-    <footer className="bg-background px-3 pb-3">
+    <footer className="bg-background p-10">
       <div className="mx-auto w-full max-w-[96rem] rounded-[1.75rem] bg-muted p-3 md:p-4">
         {/* ── CTA card (dark, rounded, with image) ── */}
         <div
@@ -30,7 +28,7 @@ export async function Footer() {
           style={{
             backgroundImage: `url(${CTA_BG})`,
             backgroundSize: "cover",
-            backgroundPosition: "center",
+            backgroundPosition: "center 75%",
           }}
         >
           <div
@@ -39,13 +37,13 @@ export async function Footer() {
           />
           <div className="relative grid min-h-[220px] items-center gap-6 px-6 py-10 md:min-h-[260px] md:grid-cols-12 md:px-12 md:py-12">
             <div className="md:col-span-7 lg:col-span-6">
-              <p className="text-[11px] font-semibold uppercase tracking-[0.2em] text-background/65">
-                It's Time to Earn More.
-              </p>
-              <h2 className="mt-3 text-balance text-[30px] font-semibold leading-[1.1] tracking-tight md:text-[38px] lg:text-[42px]">
-                {t("marketing.footer.cta.title")}
+              <h2 className="mb-3 text-balance text-[30px] font-semibold leading-[1.1] tracking-tight text-white md:text-[38px] lg:text-[42px]">
+                {t("marketing.footer.cta.titleBase")}{" "}
+                <span className="text-primary">
+                  {t("marketing.footer.cta.titleAccent")}
+                </span>
               </h2>
-              <p className="mt-3 max-w-md text-[15px] leading-relaxed text-background/75">
+              <p className="mt-9 max-w-md text-[clamp(1rem,1.2vw,1.125rem)] leading-[1.65] text-white">
                 {t("marketing.footer.cta.subtitle")}
               </p>
 
@@ -53,7 +51,7 @@ export async function Footer() {
                 <Button
                   asChild
                   size="lg"
-                  className="h-12 rounded-full bg-background px-7 text-foreground hover:bg-background/90"
+                  className="rounded-full bg-background px-7 text-foreground hover:bg-primary hover:text-primary-foreground"
                 >
                   <Link href="/contact">
                     {t("marketing.footer.cta.primary")}
@@ -141,8 +139,8 @@ export async function Footer() {
             </ul>
           </div>
 
-          {/* Newsletter */}
-          <div className="md:col-span-3">
+          {/* Newsletter — disabled until Brevo integration is set up */}
+          {/* <div className="md:col-span-3">
             <p className="mb-4 text-[15px] font-semibold text-foreground">
               {t("marketing.footer.newsletter.title")}
             </p>
@@ -166,7 +164,7 @@ export async function Footer() {
             <p className="mt-3 text-[12px] leading-relaxed text-muted-foreground">
               {t("marketing.footer.newsletter.consent")}
             </p>
-          </div>
+          </div> */}
         </div>
 
         {/* ── Bottom bar ── */}

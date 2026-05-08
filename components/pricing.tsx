@@ -53,7 +53,7 @@ export default function Pricing() {
                             ))}
                         </ul>
 
-                        <Button asChild size="lg" className="mt-8 w-full rounded-full">
+                        <Button asChild size="lg" className="mt-8 w-full rounded-full hover:bg-primary hover:text-primary-foreground">
                             <Link href="/contact">Ξεκινήστε σήμερα</Link>
                         </Button>
 

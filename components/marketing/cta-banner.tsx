@@ -35,7 +35,7 @@ export async function CtaBanner() {
               <Button
                 asChild
                 size="lg"
-                className="bg-primary-foreground text-primary shadow-sm hover:bg-primary-foreground/90"
+                className="rounded-full px-7 bg-primary-foreground text-primary shadow-sm hover:bg-primary-foreground/90"
               >
                 <Link href="/contact">
                   {t("ctaPrimary")}
@@ -46,7 +46,7 @@ export async function CtaBanner() {
                 asChild
                 variant="outline"
                 size="lg"
-                className="border-primary-foreground/35 bg-transparent text-primary-foreground hover:bg-primary-foreground/10"
+                className="rounded-full px-7 border-primary-foreground/35 bg-transparent text-primary-foreground hover:bg-primary-foreground/10"
               >
                 <a
                   href={`tel:${publicEnv.NEXT_PUBLIC_COMPANY_PHONE.replace(/\s/g, "")}`}
