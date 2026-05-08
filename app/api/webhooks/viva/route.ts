@@ -283,6 +283,20 @@ export async function POST(request: Request): Promise<NextResponse> {
         console.error("[viva-webhook] booking update failed", updErr);
       }
 
+      // Refresh the matching availability block label so admin views and the
+      // outbound iCal feed stop saying "Pending booking" for an already paid
+      // reservation.
+      const { error: blockErr } = await supabase
+        .from("availability_blocks")
+        .update({ summary: `Confirmed booking · ${booking.guest_name}` })
+        .eq("property_id", booking.property_id)
+        .eq("source", "direct")
+        .eq("start_date", booking.check_in)
+        .eq("end_date", booking.check_out);
+      if (blockErr) {
+        console.error("[viva-webhook] block summary update failed", blockErr);
+      }
+
       const { data: property } = await supabase
         .from("properties")
         .select("name, slug, city")
