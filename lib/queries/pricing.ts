@@ -1,7 +1,14 @@
 import "server-only";
 
 import { addDays, format, parseISO } from "date-fns";
-import { createSupabaseServerClient } from "@/lib/supabase/server";
+import { createSupabaseServiceRoleClient } from "@/lib/supabase/server";
+
+// These helpers run from the public booking flow, where the request hits
+// Supabase as the anon role. RLS on `bookings`, `availability_blocks` and
+// `pricing_rules` only exposes rows to staff, so the anon client would silently
+// see zero conflicts and zero pricing rules — quoting the wrong price and
+// allowing double bookings. Service-role bypasses RLS; we never return raw
+// rows, only quotes / date ranges / a boolean, so no PII is leaked.
 
 export type PriceQuote = {
   ok: true;
@@ -43,7 +50,7 @@ export async function quoteStay(input: {
     return { ok: false, reason: "range_invalid" };
   }
 
-  const supabase = await createSupabaseServerClient();
+  const supabase = createSupabaseServiceRoleClient();
   const { data: property } = await supabase
     .from("properties")
     .select("id, base_price_eur, cleaning_fee_eur, min_nights, max_guests, status")
@@ -129,7 +136,7 @@ export async function getUnavailableRanges(input: {
   from: string;
   to: string;
 }): Promise<UnavailableRange[]> {
-  const supabase = await createSupabaseServerClient();
+  const supabase = createSupabaseServiceRoleClient();
 
   const [bookingsRes, blocksRes] = await Promise.all([
     supabase
@@ -172,7 +179,7 @@ export async function isPropertyAvailable(input: {
   check_out: string;
   ignore_booking_id?: string;
 }): Promise<boolean> {
-  const supabase = await createSupabaseServerClient();
+  const supabase = createSupabaseServiceRoleClient();
 
   let bookingsQ = supabase
     .from("bookings")
