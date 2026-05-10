@@ -78,9 +78,16 @@ export async function pushBookingToBeds24(params: PushBookingParams) {
   const roomId = Number(property.beds24_room_id);
   const token = await getBeds24Token();
 
-  // API V2 Bookings Payload
-  // A status of "1" is confirmed. "0" is cancelled. "2" is new/unconfirmed.
-  const beds24Status = params.status === "cancelled" ? "0" : "1";
+  // Beds24 V2 status mapping:
+  //   0 = cancelled, 1 = confirmed, 2 = new (pending), 3 = request
+  // Both Airbnb and Booking.com accept these via Beds24 channel sync.
+  const beds24StatusMap: Record<typeof params.status, string> = {
+    pending: "2",
+    confirmed: "1",
+    completed: "1",
+    cancelled: "0",
+  };
+  const beds24Status = beds24StatusMap[params.status] ?? "1";
   
   // Splitting full name into first/last for Beds24
   const nameParts = params.guestName.trim().split(" ");
