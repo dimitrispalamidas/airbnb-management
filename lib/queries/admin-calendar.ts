@@ -22,6 +22,7 @@ export type CalendarBooking = {
   check_in: string;
   check_out: string;
   total_eur: number;
+  channel: string | null;
 };
 
 export type CalendarBlock = {
@@ -61,7 +62,7 @@ export async function getCalendarMonth(
         .order("created_at", { ascending: true }),
       supabase
         .from("bookings")
-        .select("id, property_id, guest_name, status, check_in, check_out, total_eur")
+        .select("id, property_id, guest_name, status, check_in, check_out, total_eur, channel")
         .lte("check_in", endStr)
         .gte("check_out", startStr)
         .neq("status", "cancelled"),

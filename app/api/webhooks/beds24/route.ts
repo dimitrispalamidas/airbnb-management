@@ -65,6 +65,16 @@ export async function POST(req: Request) {
       // V2 name fields: firstName / lastName (same as V1)
       const guestName = [b.firstName, b.lastName].filter(Boolean).join(" ");
       const apiSource = b.apiSource || b.channel || "beds24";
+      // Map Beds24 apiSource to our channel values
+      const channelMap: Record<string, string> = {
+        airbnb: "airbnb",
+        "booking.com": "booking",
+        bookingcom: "booking",
+        booking: "booking",
+        direct: "direct",
+        manual: "manual",
+      };
+      const channel = channelMap[apiSource.toLowerCase()] ?? "manual";
 
       // V2 date fields: arrival / departure (firstNight+1 for checkout in some contexts)
       // Beds24 V2: arrival = first night, departure = day after last night (checkout day)
@@ -104,6 +114,7 @@ export async function POST(req: Request) {
             deposit_eur: 0,
             status: localStatus,
             payment_provider: "external",
+            channel,
             notes: `Auto-synced from Beds24 (${apiSource})`,
             locale: "en",
           },

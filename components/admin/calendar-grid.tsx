@@ -133,7 +133,8 @@ export function CalendarGrid({
             ...propBookings.map((b): Segment => {
               const start = clampDay(b.check_in, days);
               const end = clampDay(b.check_out, days, true);
-              const s = statusBar(b.status);
+              // Use channel color if available, fall back to status color
+              const s = b.channel ? sourceBar(b.channel) : statusBar(b.status);
               return {
                 key: `b-${b.id}`,
                 href: `/admin/bookings/${b.id}`,
