@@ -27,18 +27,20 @@ export async function POST(req: Request) {
 
   try {
     const payload = await req.json();
-    console.info("[beds24-webhook] Received payload:", payload);
+    console.info("[beds24-webhook] Received payload:", JSON.stringify(payload));
 
-    // Beds24 may send an array of bookings or a single object.
+    // Beds24 may send an array of bookings or a single object (both V1 and V2).
     const bookings = Array.isArray(payload) ? payload : [payload];
 
     const supabase = createSupabaseServiceRoleClient();
 
     for (const b of bookings) {
-      const bookId = String(b.bookId || b.id);
-      const roomId = String(b.roomId);
-      
-      if (!bookId || !roomId) {
+      // V2 uses "bookId", V1 may also use "id"
+      const bookId = String(b.bookId || b.id || "");
+      // V2 uses "roomId", V1 same
+      const roomId = String(b.roomId || b.propId || "");
+
+      if (!bookId || bookId === "0" || !roomId) {
         console.warn("[beds24-webhook] Missing bookId or roomId", b);
         continue;
       }
@@ -60,12 +62,29 @@ export async function POST(req: Request) {
       if (b.status === "1" || b.status === 1) localStatus = "confirmed";
       else if (b.status === "0" || b.status === 0) localStatus = "cancelled";
 
-      // Combine names
+      // V2 name fields: firstName / lastName (same as V1)
       const guestName = [b.firstName, b.lastName].filter(Boolean).join(" ");
-      const apiSource = b.apiSource || "beds24";
+      const apiSource = b.apiSource || b.channel || "beds24";
 
-      // Upsert the booking based on beds24_book_id
-      // For checkIn/checkOut, Beds24 sends ISO strings (e.g. "2026-05-01")
+      // V2 date fields: arrival / departure (firstNight+1 for checkout in some contexts)
+      // Beds24 V2: arrival = first night, departure = day after last night (checkout day)
+      const checkIn = b.arrival || b.firstNight || b.checkIn;
+      const checkOut = b.departure || b.lastNight || b.checkOut;
+
+      if (!checkIn || !checkOut) {
+        console.warn(`[beds24-webhook] Missing dates for booking ${bookId}`, b);
+        continue;
+      }
+
+      // Calculate nights from dates
+      const msPerDay = 86400000;
+      const nights = Math.round(
+        (new Date(checkOut).getTime() - new Date(checkIn).getTime()) / msPerDay,
+      );
+
+      const totalEur = Number(b.price || b.totalPrice || 0);
+      const guestsCount = Number(b.numAdult || 0) + Number(b.numChild || 0) || 1;
+
       const { error: upsertErr } = await supabase
         .from("bookings")
         .upsert(
@@ -75,13 +94,13 @@ export async function POST(req: Request) {
             guest_name: guestName || "External Guest",
             guest_email: b.email || null,
             guest_phone: b.phone || null,
-            check_in: b.arrival || b.checkIn,
-            check_out: b.departure || b.checkOut,
-            guests_count: Number(b.numAdult) + Number(b.numChild) || 1,
-            nights: 0, // In a real system, compute difference between dates here
-            nightly_avg_eur: 0,
+            check_in: checkIn,
+            check_out: checkOut,
+            guests_count: guestsCount,
+            nights: nights > 0 ? nights : 1,
+            nightly_avg_eur: nights > 0 ? Math.round(totalEur / nights) : totalEur,
             cleaning_fee_eur: 0,
-            total_eur: Number(b.price) || 0,
+            total_eur: totalEur,
             deposit_eur: 0,
             status: localStatus,
             payment_provider: "external",
