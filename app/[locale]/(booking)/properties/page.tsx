@@ -11,7 +11,7 @@ import { BreadcrumbJsonLd } from "@/components/seo/json-ld";
 import { Button } from "@/components/ui/button";
 import { Link } from "@/i18n/navigation";
 import { listCities, listProperties } from "@/lib/queries/properties";
-import { bookingUrl } from "@/lib/urls";
+import { siteUrl } from "@/lib/urls";
 
 export async function generateMetadata({
   params,
@@ -25,10 +25,10 @@ export async function generateMetadata({
     title: t("title"),
     description: t("subtitle"),
     alternates: {
-      canonical: bookingUrl(locale, "/properties"),
+      canonical: siteUrl(locale, "/properties"),
       languages: {
-        el: bookingUrl("el", "/properties"),
-        en: bookingUrl("en", "/properties"),
+        el: siteUrl("el", "/properties"),
+        en: siteUrl("en", "/properties"),
       },
     },
   };

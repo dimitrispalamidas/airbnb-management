@@ -17,12 +17,6 @@ const publicSchema = z.object({
   NEXT_PUBLIC_COMPANY_PHONE: emptyToUndefined(
     z.string().default("+30 210 0000000"),
   ),
-  NEXT_PUBLIC_MARKETING_ORIGIN: emptyToUndefined(
-    z.string().url().default("http://localhost:3000"),
-  ),
-  NEXT_PUBLIC_BOOKING_ORIGIN: emptyToUndefined(
-    z.string().url().default("http://book.localhost:3000"),
-  ),
   NEXT_PUBLIC_SUPABASE_URL: emptyToUndefined(z.string().url().optional()),
   NEXT_PUBLIC_SUPABASE_ANON_KEY: emptyToUndefined(z.string().optional()),
   NEXT_PUBLIC_PLAUSIBLE_DOMAIN: emptyToUndefined(z.string().optional()),
@@ -68,8 +62,6 @@ export const publicEnv = publicSchema.parse({
   NEXT_PUBLIC_SITE_NAME: process.env.NEXT_PUBLIC_SITE_NAME,
   NEXT_PUBLIC_COMPANY_EMAIL: process.env.NEXT_PUBLIC_COMPANY_EMAIL,
   NEXT_PUBLIC_COMPANY_PHONE: process.env.NEXT_PUBLIC_COMPANY_PHONE,
-  NEXT_PUBLIC_MARKETING_ORIGIN: process.env.NEXT_PUBLIC_MARKETING_ORIGIN,
-  NEXT_PUBLIC_BOOKING_ORIGIN: process.env.NEXT_PUBLIC_BOOKING_ORIGIN,
   NEXT_PUBLIC_SUPABASE_URL: process.env.NEXT_PUBLIC_SUPABASE_URL,
   NEXT_PUBLIC_SUPABASE_ANON_KEY: process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY,
   NEXT_PUBLIC_PLAUSIBLE_DOMAIN: process.env.NEXT_PUBLIC_PLAUSIBLE_DOMAIN,

@@ -4,7 +4,7 @@ import { getTranslations } from "next-intl/server";
 import { hasLocale } from "next-intl";
 import { notFound } from "next/navigation";
 import { routing } from "@/i18n/routing";
-import { marketingUrl } from "@/lib/urls";
+import { siteUrl } from "@/lib/urls";
 
 import HeroSection from "@/components/hero-section";
 import LogoCloud from "@/components/logo-cloud";
@@ -26,11 +26,11 @@ export async function generateMetadata({
     title: `${t("title")} ${t("titleAccent")}`,
     description: t("subtitle"),
     alternates: {
-      canonical: marketingUrl(locale),
+      canonical: siteUrl(locale),
       languages: {
-        el: marketingUrl("el"),
-        en: marketingUrl("en"),
-        "x-default": marketingUrl("el"),
+        el: siteUrl("el"),
+        en: siteUrl("en"),
+        "x-default": siteUrl("el"),
       },
     },
     openGraph: {
@@ -38,7 +38,7 @@ export async function generateMetadata({
       description: t("subtitle"),
       type: "website",
       locale: locale === "el" ? "el_GR" : "en_GB",
-      url: marketingUrl(locale),
+      url: siteUrl(locale),
     },
   };
 }

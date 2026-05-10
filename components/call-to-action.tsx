@@ -1,5 +1,5 @@
 import { Button } from '@/components/ui/button'
-import Link from 'next/link'
+import { Link } from '@/i18n/navigation'
 
 export default function CallToAction() {
     return (
@@ -17,7 +17,7 @@ export default function CallToAction() {
                         <Button
                             asChild
                             size="lg">
-                            <Link href="/el/marketing/contact">
+                            <Link href="/contact">
                                 <span>Ξεκινήστε Σήμερα</span>
                             </Link>
                         </Button>
@@ -26,7 +26,7 @@ export default function CallToAction() {
                             asChild
                             size="lg"
                             variant="outline">
-                            <Link href="/el/booking/properties">
+                            <Link href="/properties">
                                 <span>Δείτε τα Ακίνητά μας</span>
                             </Link>
                         </Button>

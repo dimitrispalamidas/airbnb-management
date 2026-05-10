@@ -6,7 +6,7 @@ import { notFound } from "next/navigation";
 import { ContactBlock } from "@/components/contact-1";
 import { BreadcrumbJsonLd } from "@/components/seo/json-ld";
 import { publicEnv } from "@/lib/env";
-import { marketingUrl } from "@/lib/urls";
+import { siteUrl } from "@/lib/urls";
 import { routing } from "@/i18n/routing";
 
 export async function generateMetadata({
@@ -21,10 +21,10 @@ export async function generateMetadata({
     title: t("title"),
     description: t("subtitle"),
     alternates: {
-      canonical: marketingUrl(locale, "/contact"),
+      canonical: siteUrl(locale, "/contact"),
       languages: {
-        el: marketingUrl("el", "/contact"),
-        en: marketingUrl("en", "/contact"),
+        el: siteUrl("el", "/contact"),
+        en: siteUrl("en", "/contact"),
       },
     },
   };

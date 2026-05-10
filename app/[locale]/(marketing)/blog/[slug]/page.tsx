@@ -8,7 +8,7 @@ import { routing } from "@/i18n/routing";
 import { Link } from "@/i18n/navigation";
 import { getPost, listPosts } from "@/content/blog/posts";
 import { formatDate } from "@/lib/utils";
-import { marketingUrl } from "@/lib/urls";
+import { siteUrl } from "@/lib/urls";
 import { Badge } from "@/components/ui/badge";
 import type { Locale } from "@/lib/supabase/types";
 
@@ -33,10 +33,10 @@ export async function generateMetadata({
     title: post.title[localeKey],
     description: post.excerpt[localeKey],
     alternates: {
-      canonical: marketingUrl(locale, `/blog/${slug}`),
+      canonical: siteUrl(locale, `/blog/${slug}`),
       languages: {
-        el: marketingUrl("el", `/blog/${slug}`),
-        en: marketingUrl("en", `/blog/${slug}`),
+        el: siteUrl("el", `/blog/${slug}`),
+        en: siteUrl("en", `/blog/${slug}`),
       },
     },
     openGraph: {
@@ -76,7 +76,6 @@ export default async function BlogPostPage({
   return (
     <>
       <article className="pb-24 pt-12 md:pt-16">
-        {/* Back link */}
         <div className="container-prose max-w-3xl">
           <Link
             href="/blog"
@@ -87,7 +86,6 @@ export default async function BlogPostPage({
           </Link>
         </div>
 
-        {/* Cover image */}
         {post.coverImage ? (
           <div className="container-prose mt-8 max-w-5xl">
             <div className="relative aspect-[21/9] w-full overflow-hidden rounded-2xl shadow-card">
@@ -104,7 +102,6 @@ export default async function BlogPostPage({
           </div>
         ) : null}
 
-        {/* Article header */}
         <header className="container-prose mt-10 max-w-3xl border-b border-border pb-10">
           <div className="flex flex-wrap items-center gap-2">
             <Badge
@@ -123,7 +120,6 @@ export default async function BlogPostPage({
           </p>
         </header>
 
-        {/* MDX content */}
         <div className="container-prose mt-12 max-w-3xl">
           <Content />
         </div>

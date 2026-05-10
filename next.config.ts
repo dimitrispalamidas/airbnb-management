@@ -55,6 +55,29 @@ const nextConfig: NextConfig = {
       },
     ];
   },
+  async redirects() {
+    // Legacy URLs from the previous dual-host setup. The `/marketing` and
+    // `/booking` namespaces were internal route folders that briefly leaked
+    // into URLs during the transition; map them back to their clean public
+    // paths so any external links continue to work.
+    return [
+      {
+        source: "/:locale(el|en)/marketing/:path*",
+        destination: "/:locale/:path*",
+        permanent: true,
+      },
+      {
+        source: "/:locale(el|en)/booking",
+        destination: "/:locale/properties",
+        permanent: true,
+      },
+      {
+        source: "/:locale(el|en)/booking/:path*",
+        destination: "/:locale/:path*",
+        permanent: true,
+      },
+    ];
+  },
   experimental: {
     optimizePackageImports: ["lucide-react", "framer-motion", "date-fns"],
   },

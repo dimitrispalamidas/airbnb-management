@@ -1,5 +1,4 @@
 import type { Metadata, Viewport } from "next";
-import { headers } from "next/headers";
 import { Geist_Mono, Inter, Plus_Jakarta_Sans } from "next/font/google";
 import { NextIntlClientProvider, hasLocale } from "next-intl";
 import { getMessages, getTranslations, setRequestLocale } from "next-intl/server";
@@ -7,11 +6,7 @@ import { notFound } from "next/navigation";
 import { Toaster } from "sonner";
 import { routing } from "@/i18n/routing";
 import { publicEnv } from "@/lib/env";
-import {
-  BOOKING_ORIGIN,
-  MARKETING_ORIGIN,
-  surfaceForHost,
-} from "@/lib/urls";
+import { SITE_ORIGIN } from "@/lib/urls";
 import { CookieConsentClient } from "@/components/public/cookie-consent-mount";
 import { ConsentAwareAnalytics } from "@/components/public/analytics";
 import "../globals.css";
@@ -47,12 +42,8 @@ export const viewport: Viewport = {
 };
 
 export async function generateMetadata(): Promise<Metadata> {
-  const reqHeaders = await headers();
-  const surface = surfaceForHost(reqHeaders.get("host"));
-  const origin = surface === "booking" ? BOOKING_ORIGIN : MARKETING_ORIGIN;
-
   return {
-    metadataBase: new URL(origin),
+    metadataBase: new URL(SITE_ORIGIN),
     title: {
       default: publicEnv.NEXT_PUBLIC_SITE_NAME,
       template: `%s · ${publicEnv.NEXT_PUBLIC_SITE_NAME}`,

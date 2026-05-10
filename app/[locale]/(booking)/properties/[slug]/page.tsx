@@ -19,7 +19,7 @@ import {
   localizedField,
 } from "@/lib/queries/properties";
 import { publicImageUrl } from "@/lib/storage";
-import { bookingUrl } from "@/lib/urls";
+import { siteUrl } from "@/lib/urls";
 import type { Locale } from "@/lib/supabase/types";
 import { Bath, BedDouble, MapPin, Maximize2, Users } from "lucide-react";
 
@@ -53,10 +53,10 @@ export async function generateMetadata({
     title: name,
     description,
     alternates: {
-      canonical: bookingUrl(locale, `/properties/${slug}`),
+      canonical: siteUrl(locale, `/properties/${slug}`),
       languages: {
-        el: bookingUrl("el", `/properties/${slug}`),
-        en: bookingUrl("en", `/properties/${slug}`),
+        el: siteUrl("el", `/properties/${slug}`),
+        en: siteUrl("en", `/properties/${slug}`),
       },
     },
     openGraph: {
