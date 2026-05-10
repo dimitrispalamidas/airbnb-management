@@ -13,6 +13,7 @@ import {
 import { Button } from "@/components/ui/button";
 import { PageHeader } from "@/components/admin/page-header";
 import { CalendarGrid } from "@/components/admin/calendar-grid";
+import { BlockDatesDialog } from "@/components/admin/block-dates-dialog";
 import { AD } from "@/lib/admin/strings";
 
 export const metadata: Metadata = { title: AD.meta.calendar };
@@ -53,12 +54,15 @@ export default async function CalendarPage({
         title={AD.calendar.title}
         description={AD.calendar.description}
         actions={
-          <Button asChild size="sm" variant="cta">
-            <Link href="/admin/bookings/new">
-              <Plus className="h-4 w-4" />
-              {AD.calendar.newBooking}
-            </Link>
-          </Button>
+          <div className="flex flex-wrap items-center gap-2">
+            <BlockDatesDialog properties={data.properties} />
+            <Button asChild size="sm" variant="cta">
+              <Link href="/admin/bookings/new">
+                <Plus className="h-4 w-4" />
+                {AD.calendar.newBooking}
+              </Link>
+            </Button>
+          </div>
         }
       />
 

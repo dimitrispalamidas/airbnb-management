@@ -159,6 +159,113 @@ export async function pushBookingToBeds24(params: PushBookingParams) {
   console.info(`[beds24] Pushed booking ${params.bookingId} to Room ${roomId}`, responseText);
 }
 
+type PushBlockParams = {
+  blockId: string; // Our Supabase availability_block UUID
+  propertyId: string;
+  startDate: string; // YYYY-MM-DD
+  endDate: string; // YYYY-MM-DD
+  reason?: string | null;
+  beds24BookId?: string | null; // Set when updating an existing block
+};
+
+/**
+ * Pushes an availability block to Beds24 as a "black" booking, which propagates
+ * to Airbnb / Booking.com as a date block (no guest, no price).
+ * Returns the Beds24 bookId if a new block was created.
+ */
+export async function pushBlockToBeds24(
+  params: PushBlockParams,
+): Promise<string | null> {
+  if (!serverEnv.BEDS24_REFRESH_TOKEN) return null;
+
+  const supabase = createSupabaseServiceRoleClient();
+
+  const { data: property } = await supabase
+    .from("properties")
+    .select("beds24_room_id")
+    .eq("id", params.propertyId)
+    .single();
+
+  if (!property?.beds24_room_id) {
+    console.warn(`[beds24] No room id for property ${params.propertyId}, skipping block sync.`);
+    return null;
+  }
+
+  const roomId = Number(property.beds24_room_id);
+  const token = await getBeds24Token();
+
+  const payload = [
+    {
+      ...(params.beds24BookId ? { id: Number(params.beds24BookId) } : {}),
+      ...(params.beds24BookId ? {} : { roomId }),
+      arrival: params.startDate,
+      departure: params.endDate,
+      status: "black", // Beds24 special status: blocks dates without a real guest
+      apiReference: params.blockId,
+      notes: params.reason || "Blocked from Messinian Stays dashboard",
+    },
+  ];
+
+  const res = await fetch("https://api.beds24.com/v2/bookings", {
+    method: "POST",
+    headers: {
+      accept: "application/json",
+      "content-type": "application/json",
+      token,
+    },
+    body: JSON.stringify(payload),
+    cache: "no-store",
+  });
+
+  const responseText = await res.text();
+  if (!res.ok) {
+    console.error("[beds24] Failed to push block", responseText);
+    return null;
+  }
+
+  if (!params.beds24BookId) {
+    try {
+      const resData = JSON.parse(responseText);
+      const first = Array.isArray(resData) ? resData[0] : resData;
+      const newId =
+        first?.new?.bookId ??
+        first?.new?.id ??
+        first?.bookId ??
+        first?.id;
+      if (newId) {
+        console.info(`[beds24] Created block ${newId} for property ${params.propertyId}`);
+        return String(newId);
+      }
+    } catch {
+      console.warn("[beds24] Could not parse block response");
+    }
+  }
+  return null;
+}
+
+/**
+ * Cancels an existing Beds24 block by setting its status to cancelled.
+ */
+export async function removeBeds24Block(beds24BookId: string): Promise<void> {
+  if (!serverEnv.BEDS24_REFRESH_TOKEN) return;
+  const token = await getBeds24Token();
+
+  const res = await fetch("https://api.beds24.com/v2/bookings", {
+    method: "POST",
+    headers: {
+      accept: "application/json",
+      "content-type": "application/json",
+      token,
+    },
+    body: JSON.stringify([{ id: Number(beds24BookId), status: "0" }]),
+    cache: "no-store",
+  });
+
+  if (!res.ok) {
+    console.error("[beds24] Failed to remove block", await res.text());
+  }
+}
+
 export type Beds24Message = {
   id: number;
   bookingId: number;

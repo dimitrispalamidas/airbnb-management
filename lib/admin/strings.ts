@@ -162,6 +162,7 @@ export const AD = {
     description:
       "Διαθεσιμότητα πολλαπλών καταλυμάτων: κρατήσεις και συγχρονισμένα κανάλια.",
     newBooking: "Νέα κράτηση",
+    blockDates: "Κλείδωμα ημερομηνιών",
     today: "Σήμερα",
     prevMonth: "Προηγούμενος μήνας",
     nextMonth: "Επόμενος μήνας",
@@ -174,6 +175,23 @@ export const AD = {
     colProperty: "Κατάλυμα",
     emptyProperties:
       "Ενεργοποίησε τουλάχιστον ένα κατάλυμα για να εμφανιστεί στο ημερολόγιο.",
+  },
+
+  block: {
+    dialogTitle: "Κλείδωμα ημερομηνιών",
+    dialogDescription:
+      "Κλείνει τις επιλεγμένες ημερομηνίες σε όλα τα κανάλια (Airbnb, Booking.com).",
+    propertyLabel: "Κατάλυμα",
+    startLabel: "Από",
+    endLabel: "Έως",
+    reasonLabel: "Αιτιολογία (προαιρετικό)",
+    reasonPlaceholder: "π.χ. συντήρηση, οικογένεια, προσωπική χρήση",
+    cancel: "Ακύρωση",
+    submit: "Κλείδωμα",
+    submitting: "Κλείδωμα…",
+    success: "Οι ημερομηνίες κλειδώθηκαν.",
+    errorEndBeforeStart: "Η ημερομηνία λήξης πρέπει να είναι μετά την έναρξη.",
+    errorGeneric: "Δεν ολοκληρώθηκε. Δοκίμασε ξανά.",
   },
 
   properties: {
