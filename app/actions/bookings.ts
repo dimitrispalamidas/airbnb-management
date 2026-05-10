@@ -245,6 +245,13 @@ export async function updateBooking(
     }
   }
 
+  // Fetch beds24_book_id to update existing instead of creating duplicate
+  const { data: existingBooking } = await supabase
+    .from("bookings")
+    .select("beds24_book_id")
+    .eq("id", id)
+    .maybeSingle();
+
   await pushBookingToBeds24({
     bookingId: id,
     propertyId: v.property_id,
@@ -255,6 +262,7 @@ export async function updateBooking(
     guestPhone: v.guest_phone,
     totalEur: total,
     status: v.status as any,
+    beds24BookId: existingBooking?.beds24_book_id ?? null,
   });
 
   revalidatePath(`/admin/bookings/${id}`);
@@ -299,6 +307,7 @@ export async function setBookingStatus(formData: FormData): Promise<void> {
       guestPhone: booking.guest_phone,
       totalEur: Number(booking.total_eur),
       status: parsed.data.status as any,
+      beds24BookId: booking.beds24_book_id ?? null,
     });
 
     const { data: existingTask } = await supabase

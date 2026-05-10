@@ -52,6 +52,7 @@ type PushBookingParams = {
   guestPhone?: string | null;
   totalEur: number;
   status: "pending" | "confirmed" | "cancelled" | "completed";
+  beds24BookId?: string | null; // If set, updates existing Beds24 booking instead of creating new
 };
 
 /**
@@ -88,6 +89,8 @@ export async function pushBookingToBeds24(params: PushBookingParams) {
 
   const payload = [
     {
+      // Include bookId to UPDATE existing booking; omit to CREATE new one
+      ...(params.beds24BookId ? { bookId: Number(params.beds24BookId) } : {}),
       roomId,
       arrival: params.checkIn,
       departure: params.checkOut,
@@ -97,7 +100,7 @@ export async function pushBookingToBeds24(params: PushBookingParams) {
       email: params.guestEmail || undefined,
       phone: params.guestPhone || undefined,
       price: params.totalEur,
-      apiReference: params.bookingId, // Store our Supabase UUID as reference
+      apiReference: params.bookingId,
     }
   ];
 
@@ -116,6 +119,23 @@ export async function pushBookingToBeds24(params: PushBookingParams) {
   if (!res.ok) {
     console.error("[beds24] Failed to push booking", responseText);
     return;
+  }
+
+  // If this was a CREATE (no beds24BookId), store the returned Beds24 booking ID
+  if (!params.beds24BookId) {
+    try {
+      const resData = JSON.parse(responseText);
+      const newBeds24Id = resData?.[0]?.bookId ?? resData?.bookId;
+      if (newBeds24Id) {
+        await supabase
+          .from("bookings")
+          .update({ beds24_book_id: String(newBeds24Id) })
+          .eq("id", params.bookingId);
+        console.info(`[beds24] Stored beds24_book_id ${newBeds24Id} for booking ${params.bookingId}`);
+      }
+    } catch {
+      console.warn("[beds24] Could not parse response to extract bookId");
+    }
   }
 
   console.info(`[beds24] Pushed booking ${params.bookingId} to Room ${roomId}`, responseText);
