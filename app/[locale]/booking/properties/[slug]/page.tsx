@@ -91,6 +91,21 @@ export default async function PropertyDetailPage({
     property.short_description,
     localeKey,
   );
+  const space = localizedField(property.space, localeKey);
+  const guestAccess = localizedField(property.guest_access, localeKey);
+  const guestInteraction = localizedField(property.guest_interaction, localeKey);
+  const neighborhoodOverview = localizedField(property.neighborhood_overview, localeKey);
+  const gettingAround = localizedField(property.getting_around, localeKey);
+  const otherNotes = localizedField(property.other_notes, localeKey);
+
+  const cancellationKey = {
+    flexible: "cancellationFlexible",
+    moderate: "cancellationModerate",
+    firm_14: "cancellationFirm",
+    better_strict_with_grace_period: "cancellationStrict",
+    super_strict_30: "cancellationStrict",
+    super_strict_60: "cancellationStrict",
+  }[property.cancellation_policy ?? ""] ?? null;
 
   const galleryImages = property.images.map((img) => ({
     src: publicImageUrl(img.storage_path),
@@ -156,6 +171,33 @@ export default async function PropertyDetailPage({
             </div>
           </div>
 
+          {space ? (
+            <div>
+              <h2 className="font-serif text-3xl tracking-tight">{t("space")}</h2>
+              <div className="prose prose-sm mt-5 max-w-none whitespace-pre-line text-base leading-relaxed text-[var(--color-muted-foreground)]">
+                {space}
+              </div>
+            </div>
+          ) : null}
+
+          {guestAccess ? (
+            <div>
+              <h2 className="font-serif text-3xl tracking-tight">{t("guestAccess")}</h2>
+              <div className="prose prose-sm mt-5 max-w-none whitespace-pre-line text-base leading-relaxed text-[var(--color-muted-foreground)]">
+                {guestAccess}
+              </div>
+            </div>
+          ) : null}
+
+          {guestInteraction ? (
+            <div>
+              <h2 className="font-serif text-3xl tracking-tight">{t("guestInteraction")}</h2>
+              <div className="prose prose-sm mt-5 max-w-none whitespace-pre-line text-base leading-relaxed text-[var(--color-muted-foreground)]">
+                {guestInteraction}
+              </div>
+            </div>
+          ) : null}
+
           {property.amenities.length > 0 ? (
             <div>
               <h2 className="font-serif text-3xl tracking-tight">
@@ -164,6 +206,81 @@ export default async function PropertyDetailPage({
               <div className="mt-6">
                 <AmenityList amenities={property.amenities} />
               </div>
+            </div>
+          ) : null}
+
+          {(property.discount_7_day_pct || property.discount_28_day_pct) ? (
+            <div>
+              <h2 className="font-serif text-3xl tracking-tight">{t("discounts")}</h2>
+              <ul className="mt-4 space-y-2 text-sm text-[var(--color-muted-foreground)]">
+                {property.discount_7_day_pct ? (
+                  <li className="flex items-center gap-2">
+                    <span className="inline-flex items-center rounded-full bg-[var(--color-primary)]/10 px-3 py-1 text-xs font-medium text-[var(--color-primary)]">
+                      {property.discount_7_day_pct}% {t("discount7day")}
+                    </span>
+                  </li>
+                ) : null}
+                {property.discount_28_day_pct ? (
+                  <li className="flex items-center gap-2">
+                    <span className="inline-flex items-center rounded-full bg-[var(--color-primary)]/10 px-3 py-1 text-xs font-medium text-[var(--color-primary)]">
+                      {property.discount_28_day_pct}% {t("discount28day")}
+                    </span>
+                  </li>
+                ) : null}
+              </ul>
+            </div>
+          ) : null}
+
+          {neighborhoodOverview ? (
+            <div>
+              <h2 className="font-serif text-3xl tracking-tight">{t("neighborhood")}</h2>
+              <div className="prose prose-sm mt-5 max-w-none whitespace-pre-line text-base leading-relaxed text-[var(--color-muted-foreground)]">
+                {neighborhoodOverview}
+              </div>
+            </div>
+          ) : null}
+
+          {gettingAround ? (
+            <div>
+              <h2 className="font-serif text-3xl tracking-tight">{t("gettingAround")}</h2>
+              <div className="prose prose-sm mt-5 max-w-none whitespace-pre-line text-base leading-relaxed text-[var(--color-muted-foreground)]">
+                {gettingAround}
+              </div>
+            </div>
+          ) : null}
+
+          {otherNotes ? (
+            <div>
+              <h2 className="font-serif text-3xl tracking-tight">{t("otherNotes")}</h2>
+              <div className="prose prose-sm mt-5 max-w-none whitespace-pre-line text-base leading-relaxed text-[var(--color-muted-foreground)]">
+                {otherNotes}
+              </div>
+            </div>
+          ) : null}
+
+          {(property.checkin_time_start || property.checkout_time || cancellationKey) ? (
+            <div>
+              <h2 className="font-serif text-3xl tracking-tight">{t("houseRules")}</h2>
+              <ul className="mt-5 space-y-3 text-sm text-[var(--color-muted-foreground)]">
+                {property.checkin_time_start ? (
+                  <li className="flex items-center gap-3">
+                    <span className="w-36 font-medium text-[var(--color-foreground)]">{t("checkinTime")}</span>
+                    <span>{property.checkin_time_start}:00{property.checkin_time_end && property.checkin_time_end !== "NOT_SELECTED" ? ` – ${property.checkin_time_end}:00` : "+"}</span>
+                  </li>
+                ) : null}
+                {property.checkout_time ? (
+                  <li className="flex items-center gap-3">
+                    <span className="w-36 font-medium text-[var(--color-foreground)]">{t("checkoutTime")}</span>
+                    <span>{property.checkout_time}:00</span>
+                  </li>
+                ) : null}
+                {cancellationKey ? (
+                  <li className="flex items-start gap-3">
+                    <span className="w-36 shrink-0 font-medium text-[var(--color-foreground)]">{t("cancellationPolicy")}</span>
+                    <span>{t(cancellationKey as Parameters<typeof t>[0])}</span>
+                  </li>
+                ) : null}
+              </ul>
             </div>
           ) : null}
 

@@ -447,16 +447,33 @@ export type Database = {
           cleaning_fee_eur: number
           cover_image_path: string | null
           created_at: string
+          cancellation_policy: string | null
+          checkin_type: string | null
+          checkin_time_end: string | null
+          checkin_time_start: string | null
+          checkout_time: string | null
           description: LocalizedText
+          discount_28_day_pct: number | null
+          discount_7_day_pct: number | null
+          extra_person_price_eur: number | null
+          getting_around: LocalizedText | null
+          guest_access: LocalizedText | null
+          guest_interaction: LocalizedText | null
+          guests_included: number | null
           id: string
           lat: number | null
           lng: number | null
+          lodging_tax_pct: number | null
           max_guests: number
           min_nights: number
           name: LocalizedText
+          neighborhood_overview: LocalizedText | null
+          other_notes: LocalizedText | null
+          pet_fee_eur: number | null
           short_description: LocalizedText
           size_sqm: number | null
           slug: string
+          space: LocalizedText | null
           status: Database["public"]["Enums"]["property_status"]
           updated_at: string
         }
@@ -471,20 +488,37 @@ export type Database = {
           beds24_property_id?: string | null
           beds24_room_id?: string | null
           booking_listing_url?: string | null
+          cancellation_policy?: string | null
+          checkin_type?: string | null
+          checkin_time_end?: string | null
+          checkin_time_start?: string | null
+          checkout_time?: string | null
           city: string
           cleaning_fee_eur?: number
           cover_image_path?: string | null
           created_at?: string
           description?: LocalizedText
+          discount_28_day_pct?: number | null
+          discount_7_day_pct?: number | null
+          extra_person_price_eur?: number | null
+          getting_around?: LocalizedText | null
+          guest_access?: LocalizedText | null
+          guest_interaction?: LocalizedText | null
+          guests_included?: number | null
           id?: string
           lat?: number | null
           lng?: number | null
+          lodging_tax_pct?: number | null
           max_guests?: number
           min_nights?: number
           name?: LocalizedText
+          neighborhood_overview?: LocalizedText | null
+          other_notes?: LocalizedText | null
+          pet_fee_eur?: number | null
           short_description?: LocalizedText
           size_sqm?: number | null
           slug: string
+          space?: LocalizedText | null
           status?: Database["public"]["Enums"]["property_status"]
           updated_at?: string
         }
@@ -499,20 +533,37 @@ export type Database = {
           beds24_property_id?: string | null
           beds24_room_id?: string | null
           booking_listing_url?: string | null
+          cancellation_policy?: string | null
+          checkin_type?: string | null
+          checkin_time_end?: string | null
+          checkin_time_start?: string | null
+          checkout_time?: string | null
           city?: string
           cleaning_fee_eur?: number
           cover_image_path?: string | null
           created_at?: string
           description?: LocalizedText
+          discount_28_day_pct?: number | null
+          discount_7_day_pct?: number | null
+          extra_person_price_eur?: number | null
+          getting_around?: LocalizedText | null
+          guest_access?: LocalizedText | null
+          guest_interaction?: LocalizedText | null
+          guests_included?: number | null
           id?: string
           lat?: number | null
           lng?: number | null
+          lodging_tax_pct?: number | null
           max_guests?: number
           min_nights?: number
           name?: LocalizedText
+          neighborhood_overview?: LocalizedText | null
+          other_notes?: LocalizedText | null
+          pet_fee_eur?: number | null
           short_description?: LocalizedText
           size_sqm?: number | null
           slug?: string
+          space?: LocalizedText | null
           status?: Database["public"]["Enums"]["property_status"]
           updated_at?: string
         }

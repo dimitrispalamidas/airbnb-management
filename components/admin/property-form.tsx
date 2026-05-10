@@ -163,6 +163,47 @@ export function PropertyForm(props: FormProps) {
         </div>
       </FormSection>
 
+      <FormSection title={AD.propertyForm.sectionsTitle} description={AD.propertyForm.sectionsDesc}>
+        <div className="grid gap-4 sm:grid-cols-2">
+          <Field label={AD.propertyForm.spaceEl} htmlFor="space_el" className="sm:col-span-2">
+            <textarea id="space_el" name="space_el" defaultValue={initial?.space?.el ?? ""} maxLength={8000} className={adminTextareaClass + " min-h-32"} />
+          </Field>
+          <Field label={AD.propertyForm.spaceEn} htmlFor="space_en" className="sm:col-span-2">
+            <textarea id="space_en" name="space_en" defaultValue={initial?.space?.en ?? ""} maxLength={8000} className={adminTextareaClass + " min-h-32"} />
+          </Field>
+          <Field label={AD.propertyForm.neighborhoodEl} htmlFor="neighborhood_overview_el">
+            <textarea id="neighborhood_overview_el" name="neighborhood_overview_el" defaultValue={initial?.neighborhood_overview?.el ?? ""} maxLength={2000} className={adminTextareaClass + " min-h-24"} />
+          </Field>
+          <Field label={AD.propertyForm.neighborhoodEn} htmlFor="neighborhood_overview_en">
+            <textarea id="neighborhood_overview_en" name="neighborhood_overview_en" defaultValue={initial?.neighborhood_overview?.en ?? ""} maxLength={2000} className={adminTextareaClass + " min-h-24"} />
+          </Field>
+          <Field label={AD.propertyForm.gettingAroundEl} htmlFor="getting_around_el">
+            <textarea id="getting_around_el" name="getting_around_el" defaultValue={initial?.getting_around?.el ?? ""} maxLength={2000} className={adminTextareaClass + " min-h-24"} />
+          </Field>
+          <Field label={AD.propertyForm.gettingAroundEn} htmlFor="getting_around_en">
+            <textarea id="getting_around_en" name="getting_around_en" defaultValue={initial?.getting_around?.en ?? ""} maxLength={2000} className={adminTextareaClass + " min-h-24"} />
+          </Field>
+          <Field label={AD.propertyForm.guestAccessEl} htmlFor="guest_access_el">
+            <textarea id="guest_access_el" name="guest_access_el" defaultValue={initial?.guest_access?.el ?? ""} maxLength={2000} className={adminTextareaClass + " min-h-20"} />
+          </Field>
+          <Field label={AD.propertyForm.guestAccessEn} htmlFor="guest_access_en">
+            <textarea id="guest_access_en" name="guest_access_en" defaultValue={initial?.guest_access?.en ?? ""} maxLength={2000} className={adminTextareaClass + " min-h-20"} />
+          </Field>
+          <Field label={AD.propertyForm.guestInteractionEl} htmlFor="guest_interaction_el">
+            <textarea id="guest_interaction_el" name="guest_interaction_el" defaultValue={initial?.guest_interaction?.el ?? ""} maxLength={2000} className={adminTextareaClass + " min-h-20"} />
+          </Field>
+          <Field label={AD.propertyForm.guestInteractionEn} htmlFor="guest_interaction_en">
+            <textarea id="guest_interaction_en" name="guest_interaction_en" defaultValue={initial?.guest_interaction?.en ?? ""} maxLength={2000} className={adminTextareaClass + " min-h-20"} />
+          </Field>
+          <Field label={AD.propertyForm.otherNotesEl} htmlFor="other_notes_el">
+            <textarea id="other_notes_el" name="other_notes_el" defaultValue={initial?.other_notes?.el ?? ""} maxLength={2000} className={adminTextareaClass + " min-h-20"} />
+          </Field>
+          <Field label={AD.propertyForm.otherNotesEn} htmlFor="other_notes_en">
+            <textarea id="other_notes_en" name="other_notes_en" defaultValue={initial?.other_notes?.en ?? ""} maxLength={2000} className={adminTextareaClass + " min-h-20"} />
+          </Field>
+        </div>
+      </FormSection>
+
       <FormSection title={AD.propertyForm.locationTitle} description={AD.propertyForm.locationDesc}>
         <div className="grid gap-4 sm:grid-cols-2">
           <Field label={AD.propertyForm.city} htmlFor="city">
@@ -317,6 +358,41 @@ export function PropertyForm(props: FormProps) {
               defaultValue={initial?.cleaning_fee_eur ?? 0}
               className={adminInputClass}
             />
+          </Field>
+          <Field label={AD.propertyForm.guestsIncluded} htmlFor="guests_included">
+            <input id="guests_included" name="guests_included" type="number" min="1" max="40" defaultValue={initial?.guests_included ?? ""} className={adminInputClass} />
+          </Field>
+          <Field label={AD.propertyForm.extraPersonPrice} htmlFor="extra_person_price_eur">
+            <input id="extra_person_price_eur" name="extra_person_price_eur" type="number" min="0" step="0.01" defaultValue={initial?.extra_person_price_eur ?? ""} className={adminInputClass} />
+          </Field>
+          <Field label={AD.propertyForm.petFee} htmlFor="pet_fee_eur">
+            <input id="pet_fee_eur" name="pet_fee_eur" type="number" min="0" step="0.01" defaultValue={initial?.pet_fee_eur ?? ""} className={adminInputClass} />
+          </Field>
+          <Field label={AD.propertyForm.lodgingTax} htmlFor="lodging_tax_pct">
+            <input id="lodging_tax_pct" name="lodging_tax_pct" type="number" min="0" max="100" step="0.01" defaultValue={initial?.lodging_tax_pct ?? ""} className={adminInputClass} />
+          </Field>
+          <Field label={AD.propertyForm.discount7day} htmlFor="discount_7_day_pct">
+            <input id="discount_7_day_pct" name="discount_7_day_pct" type="number" min="0" max="100" defaultValue={initial?.discount_7_day_pct ?? ""} className={adminInputClass} />
+          </Field>
+          <Field label={AD.propertyForm.discount28day} htmlFor="discount_28_day_pct">
+            <input id="discount_28_day_pct" name="discount_28_day_pct" type="number" min="0" max="100" defaultValue={initial?.discount_28_day_pct ?? ""} className={adminInputClass} />
+          </Field>
+          <Field label={AD.propertyForm.cancellationPolicy} htmlFor="cancellation_policy">
+            <select id="cancellation_policy" name="cancellation_policy" defaultValue={initial?.cancellation_policy ?? ""} className={adminInputClass}>
+              <option value="">—</option>
+              <option value="flexible">Flexible</option>
+              <option value="moderate">Moderate</option>
+              <option value="strict">Strict</option>
+            </select>
+          </Field>
+          <Field label={AD.propertyForm.checkinType} htmlFor="checkin_type">
+            <select id="checkin_type" name="checkin_type" defaultValue={initial?.checkin_type ?? ""} className={adminInputClass}>
+              <option value="">—</option>
+              <option value="lockbox">Lockbox</option>
+              <option value="smart_lock">Smart lock</option>
+              <option value="host">Host meets guest</option>
+              <option value="building_staff">Building staff</option>
+            </select>
           </Field>
         </div>
       </FormSection>
