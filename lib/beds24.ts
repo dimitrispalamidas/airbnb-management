@@ -87,11 +87,12 @@ export async function pushBookingToBeds24(params: PushBookingParams) {
   const firstName = nameParts[0] || "Guest";
   const lastName = nameParts.length > 1 ? nameParts.slice(1).join(" ") : "-";
 
+  // Beds24 V2 POST /bookings: include `id` to UPDATE; omit to CREATE.
+  // (The webhook payload uses `bookId`, but the request body uses `id` — confusing but per V2 docs.)
   const payload = [
     {
-      // Include bookId to UPDATE existing booking; omit to CREATE new one
-      ...(params.beds24BookId ? { bookId: Number(params.beds24BookId) } : {}),
-      roomId,
+      ...(params.beds24BookId ? { id: Number(params.beds24BookId) } : {}),
+      ...(params.beds24BookId ? {} : { roomId }),
       arrival: params.checkIn,
       departure: params.checkOut,
       status: beds24Status,
