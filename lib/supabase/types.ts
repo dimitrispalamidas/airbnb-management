@@ -654,7 +654,7 @@ export type Database = {
       locale_code: "el" | "en"
       payment_provider: "viva" | "external"
       property_status: "draft" | "active" | "paused"
-      user_role: "admin" | "staff" | "cleaner"
+      user_role: "admin" | "staff" | "cleaner" | "owner"
     }
     CompositeTypes: {
       [_ in never]: never

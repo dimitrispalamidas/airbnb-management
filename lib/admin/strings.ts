@@ -13,6 +13,7 @@ export const AD = {
     bookingNew: "Νέα κράτηση",
     bookingDetail: "Κράτηση",
     inquiries: "Αιτήματα",
+    messages: "Μηνύματα",
     users: "Χρήστες",
     tasks: "Καθαρισμοί",
     audit: "Αρχείο ενεργειών",
@@ -34,6 +35,7 @@ export const AD = {
     properties: "Καταλύματα",
     bookings: "Κρατήσεις",
     inquiries: "Αιτήματα",
+    messages: "Μηνύματα",
     cleaning: "Καθαρισμοί",
     users: "Χρήστες",
     auditLog: "Αρχείο ενεργειών",
@@ -95,6 +97,7 @@ export const AD = {
     admin: "Διαχειριστής",
     staff: "Προσωπικό",
     cleaner: "Καθαριστής",
+    owner: "Ιδιοκτήτης",
   },
 
   status: {
@@ -643,6 +646,20 @@ export const AD = {
     mfaDisabledHint:
       "Δεν έχεις ενεργοποιήσει ακόμη 2FA. Συνιστάται για όλους τους διαχειριστές.",
     enable2faLink: "Ενεργοποίηση 2FA",
+  },
+
+  messages: {
+    title: "Μηνύματα",
+    description: "Συνομιλίες επισκεπτών από Airbnb, Booking.com και άλλες πλατφόρμες μέσω Beds24.",
+    empty: "Δεν υπάρχουν μηνύματα τις τελευταίες 90 ημέρες.",
+    linked: "Κράτηση",
+    back: "Πίσω στα μηνύματα",
+    viewBooking: "Κράτηση",
+    noMessages: "Δεν υπάρχουν μηνύματα σε αυτή τη συνομιλία.",
+    replyPlaceholder: "Γράψε μήνυμα…",
+    send: "Αποστολή",
+    sending: "Αποστολή…",
+    sendError: "Αποτυχία αποστολής. Δοκίμασε ξανά.",
   },
 } as const;
 

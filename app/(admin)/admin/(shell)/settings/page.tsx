@@ -1,12 +1,8 @@
 import type { Metadata } from "next";
-import Link from "next/link";
-import { ShieldCheck } from "lucide-react";
 
 import { requireUser } from "@/lib/auth";
-import { Button } from "@/components/ui/button";
 import { ProfileForm } from "@/components/admin/profile-form";
 import { ChangePasswordForm } from "@/components/admin/change-password-form";
-import { DisableMfaButton } from "@/components/admin/disable-mfa-form";
 import { AD, adminRoleLabel } from "@/lib/admin/strings";
 
 export const metadata: Metadata = { title: AD.meta.settings };
@@ -46,36 +42,6 @@ export default async function SettingsPage() {
           description={AD.settings.passwordDesc}
         >
           <ChangePasswordForm />
-        </Section>
-
-        <Section
-          title={AD.settings.mfaTitle}
-          description={AD.settings.mfaDesc}
-        >
-          {user.hasMfa ? (
-            <div className="space-y-4">
-              <div className="flex items-center gap-2 rounded-lg border border-[var(--color-success)]/30 bg-[var(--color-success)]/10 px-3 py-2 text-sm text-[var(--color-success)]">
-                <ShieldCheck className="h-4 w-4" />
-                {AD.settingsPage.mfaEnabledBanner}
-              </div>
-              <div className="flex justify-end">
-                <DisableMfaButton />
-              </div>
-            </div>
-          ) : (
-            <div className="space-y-4">
-              <p className="text-sm text-muted-foreground">
-                {AD.settingsPage.mfaDisabledHint}
-              </p>
-              <div className="flex justify-end">
-                <Button asChild size="sm" variant="cta">
-                  <Link href="/admin/2fa/setup">
-                    {AD.settingsPage.enable2faLink}
-                  </Link>
-                </Button>
-              </div>
-            </div>
-          )}
         </Section>
 
         <Section

@@ -142,6 +142,14 @@ export async function createBooking(
       end_date: v.check_out,
       summary: `Booking ${v.guest_name}`,
     });
+
+    await supabase.from("cleaning_tasks").insert({
+      booking_id: data.id,
+      property_id: v.property_id,
+      scheduled_date: v.check_out,
+      status: "scheduled",
+      notes: `Check-out: ${v.guest_name}`,
+    });
   }
 
   // Push the manual creation to Beds24
@@ -202,6 +210,41 @@ export async function updateBooking(
 
   if (error) return { ok: false, message: "server_error" };
 
+  const { data: existingTask } = await supabase
+    .from("cleaning_tasks")
+    .select("id, status")
+    .eq("booking_id", id)
+    .maybeSingle();
+
+  if (v.status === "cancelled") {
+    if (existingTask) {
+      await supabase
+        .from("cleaning_tasks")
+        .update({ status: "skipped" })
+        .eq("id", existingTask.id);
+    }
+  } else {
+    if (existingTask) {
+      await supabase
+        .from("cleaning_tasks")
+        .update({
+          scheduled_date: v.check_out,
+          property_id: v.property_id,
+          notes: `Check-out: ${v.guest_name}`,
+          ...(existingTask.status === "skipped" ? { status: "scheduled" } : {}),
+        })
+        .eq("id", existingTask.id);
+    } else {
+      await supabase.from("cleaning_tasks").insert({
+        booking_id: id,
+        property_id: v.property_id,
+        scheduled_date: v.check_out,
+        status: "scheduled",
+        notes: `Check-out: ${v.guest_name}`,
+      });
+    }
+  }
+
   await pushBookingToBeds24({
     bookingId: id,
     propertyId: v.property_id,
@@ -217,6 +260,7 @@ export async function updateBooking(
   revalidatePath(`/admin/bookings/${id}`);
   revalidatePath("/admin/bookings");
   revalidatePath("/admin/calendar");
+  revalidatePath("/admin/tasks");
   return { ok: true, bookingId: id };
 }
 
@@ -256,11 +300,42 @@ export async function setBookingStatus(formData: FormData): Promise<void> {
       totalEur: Number(booking.total_eur),
       status: parsed.data.status as any,
     });
+
+    const { data: existingTask } = await supabase
+      .from("cleaning_tasks")
+      .select("id, status")
+      .eq("booking_id", parsed.data.id)
+      .maybeSingle();
+
+    if (parsed.data.status === "cancelled") {
+      if (existingTask) {
+        await supabase
+          .from("cleaning_tasks")
+          .update({ status: "skipped" })
+          .eq("id", existingTask.id);
+      }
+    } else {
+      if (existingTask && existingTask.status === "skipped") {
+        await supabase
+          .from("cleaning_tasks")
+          .update({ status: "scheduled" })
+          .eq("id", existingTask.id);
+      } else if (!existingTask) {
+        await supabase.from("cleaning_tasks").insert({
+          booking_id: booking.id,
+          property_id: booking.property_id,
+          scheduled_date: booking.check_out,
+          status: "scheduled",
+          notes: `Check-out: ${booking.guest_name}`,
+        });
+      }
+    }
   }
 
   revalidatePath(`/admin/bookings/${parsed.data.id}`);
   revalidatePath("/admin/bookings");
   revalidatePath("/admin/calendar");
+  revalidatePath("/admin/tasks");
 }
 
 export async function deleteBooking(formData: FormData): Promise<void> {

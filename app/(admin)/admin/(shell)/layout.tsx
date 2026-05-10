@@ -42,19 +42,10 @@ export default async function AdminShellLayout({
             {publicEnv.NEXT_PUBLIC_SITE_NAME}
           </Link>
           <div className="ml-auto flex items-center gap-3">
-            {!user.hasMfa ? (
-              <Link
-                href="/admin/2fa/setup"
-                className="hidden rounded-full border border-primary/25 bg-primary/5 px-3 py-1.5 text-[11px] font-semibold text-primary transition-colors hover:bg-primary/10 md:inline-flex"
-              >
-                {AD.shell.enable2fa}
-              </Link>
-            ) : null}
             <UserMenu
               email={user.email}
               fullName={user.profile.full_name}
               role={user.profile.role}
-              hasMfa={user.hasMfa}
             />
           </div>
         </header>

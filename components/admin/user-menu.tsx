@@ -2,7 +2,7 @@
 
 import * as React from "react";
 import * as Dropdown from "@radix-ui/react-dropdown-menu";
-import { LogOut, ShieldCheck, User } from "lucide-react";
+import { LogOut, User } from "lucide-react";
 import Link from "next/link";
 import { toast } from "sonner";
 import { signOut } from "@/app/actions/auth";
@@ -12,12 +12,10 @@ export function UserMenu({
   email,
   fullName,
   role,
-  hasMfa,
 }: {
   email: string;
   fullName: string | null;
   role: string;
-  hasMfa: boolean;
 }) {
   const initials = (fullName ?? email)
     .split(/[\s.@_-]+/)
@@ -85,15 +83,6 @@ export function UserMenu({
             >
               <User className="h-4 w-4" />
               {AD.userMenu.profileSettings}
-            </Link>
-          </Dropdown.Item>
-          <Dropdown.Item asChild>
-            <Link
-              href="/admin/2fa/setup"
-              className="flex cursor-pointer items-center gap-2 rounded-md px-3 py-2 outline-none transition-colors hover:bg-muted/80 focus:bg-muted/80"
-            >
-              <ShieldCheck className="h-4 w-4" />
-              {hasMfa ? AD.userMenu.manage2fa : AD.userMenu.enable2fa}
             </Link>
           </Dropdown.Item>
 

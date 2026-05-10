@@ -120,3 +120,94 @@ export async function pushBookingToBeds24(params: PushBookingParams) {
 
   console.info(`[beds24] Pushed booking ${params.bookingId} to Room ${roomId}`, responseText);
 }
+
+export type Beds24Message = {
+  id: number;
+  bookingId: number;
+  read: boolean;
+  message: string;
+  attachment?: string;
+  attachmentName?: string;
+  attachmentMimeType?: string;
+  source: "host" | "guest" | "internalNote" | "system";
+  roomId: number;
+  propertyId: number;
+  time: string;
+};
+
+type GetMessagesParams = {
+  bookingId?: number;
+  filter?: "read" | "unread";
+  maxAge?: number;
+  page?: number;
+};
+
+export async function getBeds24Messages(
+  params: GetMessagesParams = {},
+): Promise<Beds24Message[]> {
+  if (!serverEnv.BEDS24_REFRESH_TOKEN) return [];
+  const token = await getBeds24Token();
+
+  const qs = new URLSearchParams();
+  if (params.bookingId) qs.set("bookingId", String(params.bookingId));
+  if (params.filter) qs.set("filter", params.filter);
+  if (params.maxAge) qs.set("maxAge", String(params.maxAge));
+  if (params.page) qs.set("page", String(params.page));
+
+  const url = `https://api.beds24.com/v2/bookings/messages${qs.toString() ? `?${qs}` : ""}`;
+  const res = await fetch(url, {
+    headers: { accept: "application/json", token },
+    cache: "no-store",
+  });
+
+  if (!res.ok) {
+    console.error("[beds24] Failed to fetch messages", await res.text());
+    return [];
+  }
+
+  const data = await res.json();
+  return (data.data ?? []) as Beds24Message[];
+}
+
+export async function sendBeds24Message(
+  beds24BookingId: number,
+  message: string,
+): Promise<boolean> {
+  if (!serverEnv.BEDS24_REFRESH_TOKEN) return false;
+  const token = await getBeds24Token();
+
+  const res = await fetch("https://api.beds24.com/v2/bookings/messages", {
+    method: "POST",
+    headers: {
+      accept: "application/json",
+      "content-type": "application/json",
+      token,
+    },
+    body: JSON.stringify([{ bookingId: beds24BookingId, message }]),
+    cache: "no-store",
+  });
+
+  if (!res.ok) {
+    console.error("[beds24] Failed to send message", await res.text());
+    return false;
+  }
+  return true;
+}
+
+export async function markBeds24MessageRead(
+  messageId: number,
+): Promise<void> {
+  if (!serverEnv.BEDS24_REFRESH_TOKEN) return;
+  const token = await getBeds24Token();
+
+  await fetch("https://api.beds24.com/v2/bookings/messages", {
+    method: "POST",
+    headers: {
+      accept: "application/json",
+      "content-type": "application/json",
+      token,
+    },
+    body: JSON.stringify([{ id: messageId, read: true }]),
+    cache: "no-store",
+  });
+}

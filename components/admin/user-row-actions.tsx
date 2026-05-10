@@ -42,7 +42,7 @@ export function UserRoleSelect({
     }
   }, [state]);
 
-  const roles: UserRole[] = ["admin", "staff", "cleaner"];
+  const roles: UserRole[] = ["admin", "staff", "cleaner", "owner"];
 
   return (
     <form ref={formRef} action={formAction} className="inline-flex">

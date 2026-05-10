@@ -59,9 +59,10 @@ export const getCurrentUser = cache(async (): Promise<AuthUser | null> => {
 });
 
 const ROLE_RANK: Record<UserRole, number> = {
-  cleaner: 1,
-  staff: 2,
-  admin: 3,
+  owner: 1,
+  cleaner: 2,
+  staff: 3,
+  admin: 4,
 };
 
 export function hasRole(role: UserRole, required: UserRole): boolean {

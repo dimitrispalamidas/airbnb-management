@@ -38,7 +38,7 @@ export function InviteUserDialog() {
     }
   }, [state]);
 
-  const roles: UserRole[] = ["admin", "staff", "cleaner"];
+  const roles: UserRole[] = ["admin", "staff", "cleaner", "owner"];
 
   return (
     <Dialog.Root open={open} onOpenChange={setOpen}>
