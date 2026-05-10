@@ -121,20 +121,30 @@ export async function pushBookingToBeds24(params: PushBookingParams) {
     return;
   }
 
-  // If this was a CREATE (no beds24BookId), store the returned Beds24 booking ID
+  // If this was a CREATE (no beds24BookId), store the returned Beds24 booking ID.
+  // Beds24 V2 response shape: [{ success: true, new: { bookId: 123, ... } }]
+  // For updates: [{ success: true, modified: { bookId: 123, ... } }]
   if (!params.beds24BookId) {
     try {
       const resData = JSON.parse(responseText);
-      const newBeds24Id = resData?.[0]?.bookId ?? resData?.bookId;
+      const first = Array.isArray(resData) ? resData[0] : resData;
+      const newBeds24Id =
+        first?.new?.bookId ??
+        first?.new?.id ??
+        first?.modified?.bookId ??
+        first?.bookId ??
+        first?.id;
       if (newBeds24Id) {
         await supabase
           .from("bookings")
           .update({ beds24_book_id: String(newBeds24Id) })
           .eq("id", params.bookingId);
         console.info(`[beds24] Stored beds24_book_id ${newBeds24Id} for booking ${params.bookingId}`);
+      } else {
+        console.warn("[beds24] Created booking but couldn't extract bookId from response", responseText);
       }
-    } catch {
-      console.warn("[beds24] Could not parse response to extract bookId");
+    } catch (err) {
+      console.warn("[beds24] Could not parse response to extract bookId", err);
     }
   }
 
