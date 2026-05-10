@@ -57,10 +57,11 @@ export async function POST(req: Request) {
         continue;
       }
 
-      // Status mapping: "0" = cancelled, "1" = confirmed, "2" = pending/new
+      // Status mapping — Beds24 V1 sends text ("new","modify","cancel"), V2 sends numeric (0,1,2)
+      const rawStatus = String(b.status ?? "").toLowerCase();
       let localStatus = "pending";
-      if (b.status === "1" || b.status === 1) localStatus = "confirmed";
-      else if (b.status === "0" || b.status === 0) localStatus = "cancelled";
+      if (rawStatus === "1" || rawStatus === "new") localStatus = "confirmed";
+      else if (rawStatus === "0" || rawStatus === "cancel" || rawStatus === "cancelled") localStatus = "cancelled";
 
       // V2 name fields: firstName / lastName (same as V1)
       const guestName = [b.firstName, b.lastName].filter(Boolean).join(" ");
