@@ -127,6 +127,18 @@ export async function POST(req: Request) {
       } else {
         console.info(`[beds24-webhook] Upserted booking ${bookId} for property ${property.id}`);
       }
+
+      // If the booking was cancelled, also remove the matching availability block
+      // so the calendar/iCal/public availability free up the dates.
+      if (localStatus === "cancelled") {
+        await supabase
+          .from("availability_blocks")
+          .delete()
+          .eq("property_id", property.id)
+          .eq("source", "direct")
+          .eq("start_date", checkIn)
+          .eq("end_date", checkOut);
+      }
     }
 
     return NextResponse.json({ ok: true });

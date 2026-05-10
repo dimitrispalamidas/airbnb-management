@@ -223,6 +223,15 @@ export async function updateBooking(
         .update({ status: "skipped" })
         .eq("id", existingTask.id);
     }
+    // Remove the availability block that was created with this booking so the
+    // dates free up across the system (calendar, public availability, iCal).
+    await supabase
+      .from("availability_blocks")
+      .delete()
+      .eq("property_id", v.property_id)
+      .eq("source", "direct")
+      .eq("start_date", v.check_in)
+      .eq("end_date", v.check_out);
   } else {
     if (existingTask) {
       await supabase
@@ -323,6 +332,13 @@ export async function setBookingStatus(formData: FormData): Promise<void> {
           .update({ status: "skipped" })
           .eq("id", existingTask.id);
       }
+      await supabase
+        .from("availability_blocks")
+        .delete()
+        .eq("property_id", booking.property_id)
+        .eq("source", "direct")
+        .eq("start_date", booking.check_in)
+        .eq("end_date", booking.check_out);
     } else {
       if (existingTask && existingTask.status === "skipped") {
         await supabase
