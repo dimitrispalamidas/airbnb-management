@@ -118,7 +118,14 @@ export async function BookingFooter() {
           <span className="flex items-center gap-3">
             <CookieSettingsButton />
             <span aria-hidden>·</span>
-            <span>Made with care in Greece</span>
+            <a
+              href="https://www.dimitrispalamidas.com"
+              target="_blank"
+              rel="noopener"
+              className="hover:text-[var(--color-foreground)] transition-colors"
+            >
+              Built by Dimitris Palamidas
+            </a>
           </span>
         </div>
       </div>
