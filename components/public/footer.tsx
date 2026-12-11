@@ -186,6 +186,14 @@ export async function Footer() {
               {t("footer.terms")}
             </Link>
             <CookieSettingsButton />
+            <a
+              href="https://www.dimitrispalamidas.com"
+              target="_blank"
+              rel="noopener"
+              className="hover:text-foreground transition-colors"
+            >
+              Built by Dimitris Palamidas
+            </a>
           </span>
         </div>
       </div>
